@@ -92,8 +92,8 @@ public class MainActivity extends Activity {
     private static final String[] COLOR_NAMES = {"蓝色", "橙色", "红色", "绿色", "紫色", "粉色", "天蓝", "深橙"};
     private static final String[] WEEK = {"星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"};
 
-    static final int VERSION_CODE = 45;
-    static final String VERSION_NAME = "6.8";
+    static final int VERSION_CODE = 46;
+    static final String VERSION_NAME = "6.9";
     // v6.7: all fetched in parallel, first newer wins immediately.
     // GitHub API source must be exactly .../contents/version.json?ref=main
     // (no extra &t= cache-buster appended: buildUpdateUrl leaves it untouched).
@@ -107,7 +107,7 @@ public class MainActivity extends Activity {
         if (base.contains("api.github.com")) return base; // already ?ref=main, append nothing
         return base + (base.contains("?") ? "&" : "?") + "t=" + stamp;
     }
-    static final String CHANGELOG = "v6.8：快速新增弹窗改版（一句话添加、浅底细边、右上×、识别并继续后确认页、遮罩调浅、字体跟主题）；更新提示加速：打开APP立即并行检查（不等启动页和延迟）、最快源拿到新版立马弹窗、连接/读取超时缩短、删掉慢的重定向源、重试间隔缩短。\nv6.7：修复打开APP不弹窗提醒更新：GitHub接口源地址改正确参数（?ref=main，不再乱拼时间戳）、删掉缓存严重滞后的更新源、多源并行任一源拿到新版立马弹窗、只拿到旧缓存时自动重试不再误判已是最新。\nv6.6：弹窗底色改为当前主题底色，不再是白底（含快速新增、更新弹窗和全部弹窗），和主题配色成一套。\nv6.5：修复打开APP不弹窗提醒更新：更新源改多源并行检查、国内加速源优先、短超时，谁先拿到新版谁立刻弹窗；点稍后下次打开还会提醒。\nv6.4：所有弹窗跟随主题配色（底色、卡片、主色、圆角），含快速新增和更新弹窗。\nv6.3：修复打开APP不弹窗提醒更新（更新源加GitHub官方接口防缓存、失败自动重试多次、打开和回到APP都检查，有新版必弹居中卡片）。\nv6.2：设置里删掉归档与隐藏、备份导出/导入、密码保护（应用锁）；新增17套主题（松烟青、酒红梅、靛灰蓝、焦糖棕、紫藤灰、孔雀蓝绿、樱花粉、天空蓝、抹茶绿、葡萄紫、石板灰、柠檬黄、珊瑚橙、湖水青、玫瑰红、靛青蓝、奶茶棕），低饱和深主色、白卡，在换皮肤色板预览选择。\nv6.1：更新提醒改为居中弹出小卡片，不再贴在页面顶部；点「稍后」关闭小卡片，点「立即更新」直接下载安装。\nv6.0：首页改轻快色块风（分类Chip横滑、双列柔和色块网格、图标，颜色控制在蓝/粉/绿/杏四组）；旅行事件显示为票根卡；设置可切换时间轴视图、详情页进度环可开关。\nv5.9：删除夜间模式主题（其余18套主题保留，午夜墨蓝、深海蓝深色主题不变；原来选了夜间模式的自动切回雾紫默认）。\nv5.8：再新增8套主题（梅子灰紫、陶土红、橄榄绿、雾霭蓝、柚子黄绿、墨灰极简、午夜墨蓝深色、深海蓝深色）。\nv5.7：新增6套主题（薄荷绿、莓果粉、蜂蜜金、鸢尾紫、云朵蓝、青瓷绿），白卡，在换皮肤色板预览选择。\nv5.6：设置新增苹果玻璃通透度滑杆，拖动实时改变卡片、导航、按钮毛玻璃透明度并保存。\nv5.5：删除工具箱入口及页面，我的页快捷入口只保留热点；修复自动更新提醒：打开/回到APP必查新版，有新版弹窗+顶部条提醒，不再被稍后记录挡住，更新源提速。\nv5.4：新增五套主题（雾紫默认、森林绿、暖杏橘、海盐蓝、夜间模式），在设置「换皮肤」里选择，全APP底色、主色、卡片和文字同步生效并保存。\nv5.3：打开APP自动检查新版，有新版在页面顶部显示提醒条，可点「立即更新」下载安装，或点「稍后」当天不再提醒（手动检查更新不受影响）。\nv5.2：周期算法明确（每周/每月/每年/农历每年）；每月固定日（如发薪日31号）遇到当月没有该日可选提前到月末或顺延下月1日，编辑页可选并说明，每年2月29日同理；首页排序默认按日期，可选置顶优先/最近优先/名称/新建优先。\nv5.1：单位切换加分钟、提醒30/7/1/当天/自定义、导入系统日历去重可撤销、自然日与精确时刻计算说明。\nv5.0：事件模板、农历标注、置顶最多3个+分类筛选、只读分享文本、提前一周/一天/当天提醒。\nv4.9：详情页大字完整日期提醒备注照片、快速新增一句话识别日期、今天/归档/重复下一次状态、分享卡片3套模板；检查更新多源防缓存。\nv4.8：检查更新换多源（国内加速源优先、原源备用），防缓存，确保能刷到新版。\nv4.7：日历每格下方显示农历小字，登记的纪念日标点和名称；日历下方显示选中日的农历与纪念日内容，点日期切换。\nv4.6：「我的」页重排（只留一个标题、横向个人信息卡与统计、账号管理两行、隐藏未开放的QQ/微信登录、工具箱/热点并排、设置改列表行；暖白底白卡、深灰正文、统一线性图标与16–20圆角，去掉大面积浅紫渐变和彩色表情）。\nv4.5：配色对比度修正（小字辅助色加深、蓝紫小字改深蓝紫，浅蓝紫只留大数字和装饰，日期提醒更清楚）。\nv4.4：添加/编辑界面简化（事件名、目标日公历农历切换、倒数本分类、置顶开关、重复点选、进阶设置折叠收纳颜色备注提醒等、大保存按钮，删掉单选框堆叠）。\nv4.3：温柔日记风试版（暖白底、蓝紫主色、淡杏辅助、白圆角卡、主视觉大卡、接下来的日子列表、圆形添加按钮；苹果式大圆角毛玻璃通透柔和阴影；底部改为倒数日/日历/我的，工具箱和热点移到我的页，功能不丢；设置删掉没用/重复项，只留真有用有反应的；v4.2已保留可回退）。\nv4.2：按新版预览重做首页（圆角卡片极淡底色边框、等宽大数字底衬、emoji角落、细进度条+进度环、分类Chip与双列封面网格）；详情页相框大数字、单位切换（天/周/月/小时）、进度环、生成分享海报；入场交错淡入、点击脉冲、按压回弹、添加按钮旋转展开、数字滚动计数；删掉桌面小部件；设置删掉震动反馈、屏幕常亮、意见反馈、隐私说明、提醒时间。\nv4.1：首页固定蓝顶栏双列白卡彩色顶条大数字底部米色日期农历条；国外新闻多源翻译重试，失败不显示英文；透明度滑杆在蓝白风下明显生效；删掉没用或点了没反应的设置项。\nv4.0：热点正文彻底清洗网页标签只留纯文本段落；国外新闻标题、摘要、正文自动翻译成中文，来源名和日期全中文，界面不出现英文；换皮肤和事件库移到设置里，首页顶部只留日历和排序；修复透明度滑杆在蓝白风下没用，现在卡片、导航、按钮实时生效。\nv3.9：热点重做（卡片带图、点开APP内详情看正文不跳浏览器，刷新真拉最新多源打散，国内中新网/科技之家+国外BBC/卫报/NPR/半岛电视台）；全APP UI精修（统一间距字阶配色圆角阴影，导航选中态、各页卡片一致）。\nv3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/科技之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
+    static final String CHANGELOG = "v6.9：布局收紧：分类标签横滑加右侧渐隐和›提示、首页改全宽事件列表不再单卡靠左、日历选中日显示当天事件卡片（没事件可点＋添加日子并预填日期）、我的页收紧间距统一图标行高并加版本检查更新行。\nv6.8：快速新增弹窗改版（一句话添加、浅底细边、右上×、识别并继续后确认页、遮罩调浅、字体跟主题）；更新提示加速：打开APP立即并行检查（不等启动页和延迟）、最快源拿到新版立马弹窗、连接/读取超时缩短、删掉慢的重定向源、重试间隔缩短。\nv6.7：修复打开APP不弹窗提醒更新：GitHub接口源地址改正确参数（?ref=main，不再乱拼时间戳）、删掉缓存严重滞后的更新源、多源并行任一源拿到新版立马弹窗、只拿到旧缓存时自动重试不再误判已是最新。\nv6.6：弹窗底色改为当前主题底色，不再是白底（含快速新增、更新弹窗和全部弹窗），和主题配色成一套。\nv6.5：修复打开APP不弹窗提醒更新：更新源改多源并行检查、国内加速源优先、短超时，谁先拿到新版谁立刻弹窗；点稍后下次打开还会提醒。\nv6.4：所有弹窗跟随主题配色（底色、卡片、主色、圆角），含快速新增和更新弹窗。\nv6.3：修复打开APP不弹窗提醒更新（更新源加GitHub官方接口防缓存、失败自动重试多次、打开和回到APP都检查，有新版必弹居中卡片）。\nv6.2：设置里删掉归档与隐藏、备份导出/导入、密码保护（应用锁）；新增17套主题（松烟青、酒红梅、靛灰蓝、焦糖棕、紫藤灰、孔雀蓝绿、樱花粉、天空蓝、抹茶绿、葡萄紫、石板灰、柠檬黄、珊瑚橙、湖水青、玫瑰红、靛青蓝、奶茶棕），低饱和深主色、白卡，在换皮肤色板预览选择。\nv6.1：更新提醒改为居中弹出小卡片，不再贴在页面顶部；点「稍后」关闭小卡片，点「立即更新」直接下载安装。\nv6.0：首页改轻快色块风（分类Chip横滑、双列柔和色块网格、图标，颜色控制在蓝/粉/绿/杏四组）；旅行事件显示为票根卡；设置可切换时间轴视图、详情页进度环可开关。\nv5.9：删除夜间模式主题（其余18套主题保留，午夜墨蓝、深海蓝深色主题不变；原来选了夜间模式的自动切回雾紫默认）。\nv5.8：再新增8套主题（梅子灰紫、陶土红、橄榄绿、雾霭蓝、柚子黄绿、墨灰极简、午夜墨蓝深色、深海蓝深色）。\nv5.7：新增6套主题（薄荷绿、莓果粉、蜂蜜金、鸢尾紫、云朵蓝、青瓷绿），白卡，在换皮肤色板预览选择。\nv5.6：设置新增苹果玻璃通透度滑杆，拖动实时改变卡片、导航、按钮毛玻璃透明度并保存。\nv5.5：删除工具箱入口及页面，我的页快捷入口只保留热点；修复自动更新提醒：打开/回到APP必查新版，有新版弹窗+顶部条提醒，不再被稍后记录挡住，更新源提速。\nv5.4：新增五套主题（雾紫默认、森林绿、暖杏橘、海盐蓝、夜间模式），在设置「换皮肤」里选择，全APP底色、主色、卡片和文字同步生效并保存。\nv5.3：打开APP自动检查新版，有新版在页面顶部显示提醒条，可点「立即更新」下载安装，或点「稍后」当天不再提醒（手动检查更新不受影响）。\nv5.2：周期算法明确（每周/每月/每年/农历每年）；每月固定日（如发薪日31号）遇到当月没有该日可选提前到月末或顺延下月1日，编辑页可选并说明，每年2月29日同理；首页排序默认按日期，可选置顶优先/最近优先/名称/新建优先。\nv5.1：单位切换加分钟、提醒30/7/1/当天/自定义、导入系统日历去重可撤销、自然日与精确时刻计算说明。\nv5.0：事件模板、农历标注、置顶最多3个+分类筛选、只读分享文本、提前一周/一天/当天提醒。\nv4.9：详情页大字完整日期提醒备注照片、快速新增一句话识别日期、今天/归档/重复下一次状态、分享卡片3套模板；检查更新多源防缓存。\nv4.8：检查更新换多源（国内加速源优先、原源备用），防缓存，确保能刷到新版。\nv4.7：日历每格下方显示农历小字，登记的纪念日标点和名称；日历下方显示选中日的农历与纪念日内容，点日期切换。\nv4.6：「我的」页重排（只留一个标题、横向个人信息卡与统计、账号管理两行、隐藏未开放的QQ/微信登录、工具箱/热点并排、设置改列表行；暖白底白卡、深灰正文、统一线性图标与16–20圆角，去掉大面积浅紫渐变和彩色表情）。\nv4.5：配色对比度修正（小字辅助色加深、蓝紫小字改深蓝紫，浅蓝紫只留大数字和装饰，日期提醒更清楚）。\nv4.4：添加/编辑界面简化（事件名、目标日公历农历切换、倒数本分类、置顶开关、重复点选、进阶设置折叠收纳颜色备注提醒等、大保存按钮，删掉单选框堆叠）。\nv4.3：温柔日记风试版（暖白底、蓝紫主色、淡杏辅助、白圆角卡、主视觉大卡、接下来的日子列表、圆形添加按钮；苹果式大圆角毛玻璃通透柔和阴影；底部改为倒数日/日历/我的，工具箱和热点移到我的页，功能不丢；设置删掉没用/重复项，只留真有用有反应的；v4.2已保留可回退）。\nv4.2：按新版预览重做首页（圆角卡片极淡底色边框、等宽大数字底衬、emoji角落、细进度条+进度环、分类Chip与双列封面网格）；详情页相框大数字、单位切换（天/周/月/小时）、进度环、生成分享海报；入场交错淡入、点击脉冲、按压回弹、添加按钮旋转展开、数字滚动计数；删掉桌面小部件；设置删掉震动反馈、屏幕常亮、意见反馈、隐私说明、提醒时间。\nv4.1：首页固定蓝顶栏双列白卡彩色顶条大数字底部米色日期农历条；国外新闻多源翻译重试，失败不显示英文；透明度滑杆在蓝白风下明显生效；删掉没用或点了没反应的设置项。\nv4.0：热点正文彻底清洗网页标签只留纯文本段落；国外新闻标题、摘要、正文自动翻译成中文，来源名和日期全中文，界面不出现英文；换皮肤和事件库移到设置里，首页顶部只留日历和排序；修复透明度滑杆在蓝白风下没用，现在卡片、导航、按钮实时生效。\nv3.9：热点重做（卡片带图、点开APP内详情看正文不跳浏览器，刷新真拉最新多源打散，国内中新网/科技之家+国外BBC/卫报/NPR/半岛电视台）；全APP UI精修（统一间距字阶配色圆角阴影，导航选中态、各页卡片一致）。\nv3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/科技之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
 
     private final ArrayList<Event> events = new ArrayList<Event>();
     private final ArrayList<String> categories = new ArrayList<String>();
@@ -125,6 +125,7 @@ public class MainActivity extends Activity {
     private int toolReq = 0; private String toolArg = "";
     private MediaRecorder recorder; private File recordFile;
     private String filterCategory = null;
+    private String presetEditorDate = null;
     private String searchQuery = "";
     private boolean showCalendar = false;
     private boolean showSearch = false;
@@ -965,34 +966,35 @@ public class MainActivity extends Activity {
     private View blockCard(final Event e) {
         long d = daysDiff(e); int bi = blockIndex(e);
         int accent = d == 0 ? rgb(34,130,70) : BLOCK_ACCENT[bi];
-        LinearLayout card = new LinearLayout(this); card.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout card = new LinearLayout(this); card.setOrientation(LinearLayout.HORIZONTAL);
+        card.setGravity(Gravity.CENTER_VERTICAL);
         GradientDrawable bg = new GradientDrawable();
-        bg.setColor(alphaColor(BLOCK_BG[bi])); bg.setCornerRadius(dp(24));
+        bg.setColor(alphaColor(BLOCK_BG[bi])); bg.setCornerRadius(dp(22));
         bg.setStroke(Math.max(1, dp(1)), Color.argb(160, 255, 255, 255));
         card.setBackground(bg); card.setElevation(dp(2));
         card.setPadding(dp(16), dp(14), dp(16), dp(14));
-        LinearLayout top = new LinearLayout(this); top.setOrientation(LinearLayout.HORIZONTAL);
-        top.setGravity(Gravity.CENTER_VERTICAL);
         TextView icon = text(emojiFor(e), 20, accent, false); icon.setGravity(Gravity.CENTER);
         GradientDrawable ib = new GradientDrawable(); ib.setShape(GradientDrawable.OVAL);
         ib.setColor(Color.argb(200, 255, 255, 255)); icon.setBackground(ib);
-        icon.setLayoutParams(new LinearLayout.LayoutParams(dp(40), dp(40))); top.addView(icon);
-        TextView tag = text(e.category == null ? "" : e.category, 12, accent, true);
-        tag.setPadding(dp(8), 0, 0, 0); top.addView(tag);
-        if (e.pinned) { TextView pin = text(" 📌", 12, accent, false); top.addView(pin); }
-        card.addView(top);
+        icon.setLayoutParams(new LinearLayout.LayoutParams(dp(44), dp(44))); card.addView(icon);
+        LinearLayout mid = new LinearLayout(this); mid.setOrientation(LinearLayout.VERTICAL);
+        mid.setPadding(dp(12), 0, dp(8), 0);
+        mid.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        TextView tag = text((e.category == null ? "" : e.category) + (e.pinned ? " 📌" : ""), 12, accent, true);
+        mid.addView(tag);
         TextView name = text(e.name, 17, rgb(51,51,51), true);
         name.setSingleLine(true); name.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        name.setPadding(0, dp(10), 0, 0); card.addView(name);
+        name.setPadding(0, dp(2), 0, 0); mid.addView(name);
         Calendar eff = effectiveDate(e);
-        TextView date = text(fmtShort(eff) + " " + WEEK[eff.get(Calendar.DAY_OF_WEEK)-1].substring(2), 12, rgb(108,111,121), false);
-        date.setPadding(0, dp(3), 0, 0); card.addView(date);
-        View sp = new View(this); sp.setLayoutParams(new LinearLayout.LayoutParams(1, 0, 1f)); card.addView(sp);
+        TextView date = text(fmt(eff) + " " + WEEK[eff.get(Calendar.DAY_OF_WEEK)-1] + " · 农历" + lunarStr(eff), 12, rgb(108,111,121), false);
+        date.setSingleLine(true); date.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        date.setPadding(0, dp(3), 0, 0); mid.addView(date);
+        card.addView(mid);
         LinearLayout numRow = new LinearLayout(this); numRow.setOrientation(LinearLayout.HORIZONTAL);
         numRow.setGravity(Gravity.BOTTOM);
         String verb = diaryVerb(d);
         if (!verb.isEmpty()) numRow.addView(text(verb + " ", 13, rgb(51,51,51), false));
-        TextView num = text(String.valueOf(Math.abs(d)), 36, accent, true);
+        TextView num = text(String.valueOf(Math.abs(d)), 34, accent, true);
         num.setTypeface(numTypeface()); num.setIncludeFontPadding(false); numRow.addView(num);
         numRow.addView(text(" 天", 13, rgb(51,51,51), false));
         card.addView(numRow);
@@ -1102,9 +1104,25 @@ public class MainActivity extends Activity {
         }
         Button tpl = btn("模板", false, new Act(){ public void run(){ showEventLibrary(); }});
         chips.addView(tpl);
-        HorizontalScrollView chipScroll = new HorizontalScrollView(this);
-        chipScroll.setHorizontalScrollBarEnabled(false); chipScroll.addView(chips);
-        chipScroll.setLayoutParams(lpMatch(12)); root.addView(chipScroll);
+        final HorizontalScrollView chipScroll = new HorizontalScrollView(this);
+        chipScroll.setHorizontalScrollBarEnabled(false);
+        chipScroll.setHorizontalFadingEdgeEnabled(true); chipScroll.setFadingEdgeLength(dp(36));
+        chips.setPadding(0, 0, dp(34), 0); chipScroll.addView(chips);
+        FrameLayout chipWrap = new FrameLayout(this);
+        chipScroll.setLayoutParams(new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT));
+        chipWrap.addView(chipScroll);
+        final TextView chipHint = text("›", 22, themePrimary(), true);
+        chipHint.setGravity(Gravity.CENTER);
+        GradientDrawable hintBg = new GradientDrawable(); hintBg.setShape(GradientDrawable.OVAL);
+        hintBg.setColor(alphaColor(themeCard())); hintBg.setStroke(Math.max(1, dp(1)), tint(themePrimary(), 0.35f));
+        chipHint.setBackground(hintBg); chipHint.setElevation(dp(3));
+        FrameLayout.LayoutParams hintLp = new FrameLayout.LayoutParams(dp(30), dp(30), Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+        chipHint.setLayoutParams(hintLp);
+        chipHint.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { chipScroll.smoothScrollBy(dp(180), 0); }
+        });
+        chipWrap.addView(chipHint);
+        chipWrap.setLayoutParams(lpMatch(12)); root.addView(chipWrap);
         View mood = moodBanner(); if (mood != null) root.addView(mood);
         if (showSearch) {
             LinearLayout srow = new LinearLayout(this);
@@ -1166,38 +1184,15 @@ public class MainActivity extends Activity {
                 root.addView(row);
             }
         } else {
-            int i = 0;
-            while (i < list.size()) {
+            for (int i = 0; i < list.size(); i++) {
                 Event e = list.get(i);
-                if (isTravel(e)) {
-                    View ticket = ticketCard(e);
-                    ticket.setLayoutParams(lpMatch(12));
-                    ticket.setAlpha(0f); ticket.setTranslationY(dp(14));
-                    final View ft = ticket;
-                    ticket.postDelayed(new Runnable() { public void run() {
-                        ft.animate().alpha(1f).translationY(0f).setDuration(300).start(); } }, i * 50);
-                    root.addView(ticket); i++;
-                } else {
-                    LinearLayout row = new LinearLayout(this); row.setOrientation(LinearLayout.HORIZONTAL);
-                    View c1 = blockCard(e);
-                    LinearLayout.LayoutParams p1 = new LinearLayout.LayoutParams(0, dp(168), 1f);
-                    p1.rightMargin = dp(6); c1.setLayoutParams(p1); row.addView(c1);
-                    if (i + 1 < list.size() && !isTravel(list.get(i + 1))) {
-                        View c2 = blockCard(list.get(i + 1));
-                        LinearLayout.LayoutParams p2 = new LinearLayout.LayoutParams(0, dp(168), 1f);
-                        p2.leftMargin = dp(6); c2.setLayoutParams(p2); row.addView(c2); i += 2;
-                    } else {
-                        View sp = new View(this);
-                        LinearLayout.LayoutParams p2 = new LinearLayout.LayoutParams(0, dp(168), 1f);
-                        p2.leftMargin = dp(6); sp.setLayoutParams(p2); row.addView(sp); i += 1;
-                    }
-                    row.setLayoutParams(lpMatch(12));
-                    row.setAlpha(0f); row.setTranslationY(dp(14));
-                    final View frow = row; final int delay = i * 40;
-                    row.postDelayed(new Runnable() { public void run() {
-                        frow.animate().alpha(1f).translationY(0f).setDuration(300).start(); } }, delay);
-                    root.addView(row);
-                }
+                View card = isTravel(e) ? ticketCard(e) : blockCard(e);
+                card.setLayoutParams(lpMatch(10));
+                card.setAlpha(0f); card.setTranslationY(dp(14));
+                final View fc = card; final int delay = i * 40;
+                card.postDelayed(new Runnable() { public void run() {
+                    fc.animate().alpha(1f).translationY(0f).setDuration(300).start(); } }, delay);
+                root.addView(card);
             }
         }
     }
@@ -1606,15 +1601,25 @@ public class MainActivity extends Activity {
         lunarFull.setPadding(0, dp(4), 0, dp(8)); detail.addView(lunarFull);
         ArrayList<Event> selEvents = eventsOnDay(calYear, calMonth, calSelDay);
         if (selEvents.isEmpty()) {
-            detail.addView(text("这一天没有登记的纪念日", 14, themeSub(), false));
+            TextView none = text("这一天还没有日子", 14, themeSub(), false);
+            none.setPadding(0, 0, 0, dp(10)); detail.addView(none);
+            Button addDay = btn("＋ 添加日子", true, new Act() { public void run() {
+                presetEditorDate = calYear + "-" + (calMonth + 1) + "-" + calSelDay;
+                showEditor(null);
+            }});
+            addDay.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+            detail.addView(addDay);
         } else {
             long diff = (sel.getTimeInMillis() - today().getTimeInMillis()) / 86400000L;
             String when = diff == 0 ? "就是今天" : (diff > 0 ? "还有 " + diff + " 天" : "已过 " + (-diff) + " 天");
             for (final Event e : selEvents) {
                 LinearLayout line = new LinearLayout(this);
                 line.setOrientation(LinearLayout.VERTICAL);
-                line.setPadding(0, dp(8), 0, dp(8));
-                line.addView(text("● " + e.name + " · " + when, 16, themeText(), true));
+                line.setBackground(glass(16));
+                line.setPadding(dp(14), dp(10), dp(14), dp(10));
+                LinearLayout.LayoutParams llp2 = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+                llp2.bottomMargin = dp(8); line.setLayoutParams(llp2);
+                line.addView(text(emojiFor(e) + " " + e.name + " · " + when, 16, themeText(), true));
                 String meta = e.category + (e.note == null || e.note.isEmpty() ? "" : " · " + e.note);
                 line.addView(text(meta, 13, themeSub(), false));
                 line.setOnClickListener(new View.OnClickListener() {
@@ -1622,6 +1627,12 @@ public class MainActivity extends Activity {
                 });
                 detail.addView(line);
             }
+            Button addDay2 = btn("＋ 添加日子", false, new Act() { public void run() {
+                presetEditorDate = calYear + "-" + (calMonth + 1) + "-" + calSelDay;
+                showEditor(null);
+            }});
+            addDay2.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+            detail.addView(addDay2);
         }
         root.addView(detail);
     }
@@ -1825,17 +1836,17 @@ public class MainActivity extends Activity {
     }
     private TextView mineSection(String title) {
         TextView t = mineText(title, 14, themeSub(), true);
-        t.setPadding(dp(2), dp(16), 0, dp(8));
+        t.setPadding(dp(2), dp(12), 0, dp(6));
         return t;
     }
     private LinearLayout mineRow(String icon, String label, String value, final Act act, boolean divider) {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL); row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(dp(16), 0, dp(14), 0);
-        row.setMinimumHeight(dp(56));
+        row.setMinimumHeight(dp(52));
         TextView ic = mineText(icon, 18, themePrimary(), false);
         ic.setGravity(Gravity.CENTER);
-        ic.setLayoutParams(new LinearLayout.LayoutParams(dp(28), dp(40)));
+        ic.setLayoutParams(new LinearLayout.LayoutParams(dp(28), dp(36)));
         row.addView(ic);
         TextView name = mineText(label, 16, themeText(), false);
         name.setPadding(dp(8), 0, 0, 0);
@@ -1880,20 +1891,20 @@ public class MainActivity extends Activity {
         if (frame != null) frame.setBackgroundColor(themeBg());
         if (bgImage != null) bgImage.setVisibility(View.GONE);
         if (bgOverlay != null) bgOverlay.setVisibility(View.GONE);
-        root.setPadding(dp(16), dp(8), dp(16), dp(28));
+        root.setPadding(dp(16), dp(6), dp(16), dp(16));
 
         String displayName = currentAccount.isEmpty() ? prefs().getString("display_name", "东东") : currentAccount;
         LinearLayout profile = new LinearLayout(this);
         profile.setOrientation(LinearLayout.HORIZONTAL); profile.setGravity(Gravity.CENTER_VERTICAL);
         profile.setBackground(mineCardBg()); profile.setElevation(dp(1));
-        profile.setPadding(dp(16), dp(16), dp(16), dp(16));
+        profile.setPadding(dp(14), dp(13), dp(14), dp(13));
         profile.setLayoutParams(lpMatch(0));
         TextView avatar = mineText(displayName.substring(0, 1), 22, Color.WHITE, true);
         avatar.setGravity(Gravity.CENTER);
         GradientDrawable avatarBg = new GradientDrawable();
         avatarBg.setShape(GradientDrawable.OVAL); avatarBg.setColor(themePrimary());
         avatar.setBackground(avatarBg);
-        avatar.setLayoutParams(new LinearLayout.LayoutParams(dp(52), dp(52)));
+        avatar.setLayoutParams(new LinearLayout.LayoutParams(dp(48), dp(48)));
         profile.addView(avatar);
         LinearLayout profileText = new LinearLayout(this);
         profileText.setOrientation(LinearLayout.VERTICAL);
@@ -1926,6 +1937,9 @@ public class MainActivity extends Activity {
         LinearLayout settingsGroup = mineGroup();
         settingsGroup.addView(mineRow("○", "设置", "", new Act() {
             public void run() { showSettings = true; render(); }
+        }, true));
+        settingsGroup.addView(mineRow("↻", "检查更新", "v" + VERSION_NAME, new Act() {
+            public void run() { checkUpdate(); }
         }, false));
         root.addView(settingsGroup);
     }
@@ -3121,7 +3135,8 @@ public class MainActivity extends Activity {
         if (isNew) {
             e.id = System.currentTimeMillis();
             Calendar c = today(); c.add(Calendar.DAY_OF_MONTH, 7);
-            e.date = c.get(Calendar.YEAR) + "-" + (c.get(Calendar.MONTH) + 1) + "-" + c.get(Calendar.DAY_OF_MONTH);
+            e.date = presetEditorDate != null ? presetEditorDate : c.get(Calendar.YEAR) + "-" + (c.get(Calendar.MONTH) + 1) + "-" + c.get(Calendar.DAY_OF_MONTH);
+            presetEditorDate = null;
             if (filterCategory != null) e.category = filterCategory;
         }
         final String[] dateHolder = {e.date};

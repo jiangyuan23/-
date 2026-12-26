@@ -1,6 +1,6 @@
 {
-  "versionCode": 45,
-  "versionName": "6.8",
-  "changelog": "v6.8：快速新增弹窗改版（一句话添加、浅底细边、右上×、识别并继续后确认页、遮罩调浅、字体跟主题）；更新提示加速（打开立即并行检查、最快源立马弹窗、超时缩短）。",
+  "versionCode": 46,
+  "versionName": "6.9",
+  "changelog": "v6.9：布局收紧：分类标签横滑加右侧渐隐和›提示、首页改全宽事件列表、日历选中日显示当天事件卡片（没事件可点＋添加日子并预填日期）、我的页收紧间距统一图标行高并加检查更新行。",
   "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
