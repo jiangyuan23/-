@@ -1,6 +1,6 @@
 {
-  "versionCode": 41,
-  "versionName": "6.4",
-  "changelog": "v6.4：所有弹窗跟随主题配色（底色、卡片、主色、圆角），含快速新增和更新弹窗。",
-  "download_url": "https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
+  "versionCode": 42,
+  "versionName": "6.5",
+  "changelog": "v6.5：修复打开APP不弹窗提醒更新（更新源多源并行、国内加速源优先、短超时，谁先拿到新版谁立刻弹窗；点稍后下次打开还会提醒）。",
+  "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
