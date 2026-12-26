@@ -1,6 +1,6 @@
 {
-  "versionCode": 29,
-  "versionName": "5.2",
-  "changelog": "v5.2：周期算法明确（每周/每月/每年/农历每年）；每月固定日无该日可选提前月末或顺延下月1日；首页排序默认按日期，可选置顶优先。",
+  "versionCode": 30,
+  "versionName": "5.3",
+  "changelog": "v5.3：打开APP自动检查新版，有新版在页面顶部显示提醒条，可点「立即更新」升级，或点「稍后」当天不再提醒。",
   "download_url": "https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }

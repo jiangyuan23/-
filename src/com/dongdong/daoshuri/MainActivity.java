@@ -90,19 +90,23 @@ public class MainActivity extends Activity {
     private static final String[] COLOR_NAMES = {"蓝色", "橙色", "红色", "绿色", "紫色", "粉色", "天蓝", "深橙"};
     private static final String[] WEEK = {"星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"};
 
-    static final int VERSION_CODE = 29;
-    static final String VERSION_NAME = "5.2";
+    static final int VERSION_CODE = 30;
+    static final String VERSION_NAME = "5.3";
     static final String[] UPDATE_URLS = {
         "https://rawcdn.githack.com/jiangyuan23/-/main/version.json",
         "https://raw.githubusercontent.com/jiangyuan23/-/main/version.json",
         "https://cdn.jsdelivr.net/gh/jiangyuan23/-@main/version.json"};
-    static final String CHANGELOG = "v5.2：周期算法明确（每周/每月/每年/农历每年）；每月固定日（如发薪日31号）遇到当月没有该日可选提前到月末或顺延下月1日，编辑页可选并说明，每年2月29日同理；首页排序默认按日期，可选置顶优先/最近优先/名称/新建优先。\nv5.1：单位切换加分钟、提醒30/7/1/当天/自定义、导入系统日历去重可撤销、自然日与精确时刻计算说明。\nv5.0：事件模板、农历标注、置顶最多3个+分类筛选、只读分享文本、提前一周/一天/当天提醒。\nv4.9：详情页大字完整日期提醒备注照片、快速新增一句话识别日期、今天/归档/重复下一次状态、分享卡片3套模板；检查更新多源防缓存。\nv4.8：检查更新换多源（国内加速源优先、原源备用），防缓存，确保能刷到新版。\nv4.7：日历每格下方显示农历小字，登记的纪念日标点和名称；日历下方显示选中日的农历与纪念日内容，点日期切换。\nv4.6：「我的」页重排（只留一个标题、横向个人信息卡与统计、账号管理两行、隐藏未开放的QQ/微信登录、工具箱/热点并排、设置改列表行；暖白底白卡、深灰正文、统一线性图标与16–20圆角，去掉大面积浅紫渐变和彩色表情）。\nv4.5：配色对比度修正（小字辅助色加深、蓝紫小字改深蓝紫，浅蓝紫只留大数字和装饰，日期提醒更清楚）。\nv4.4：添加/编辑界面简化（事件名、目标日公历农历切换、倒数本分类、置顶开关、重复点选、进阶设置折叠收纳颜色备注提醒等、大保存按钮，删掉单选框堆叠）。\nv4.3：温柔日记风试版（暖白底、蓝紫主色、淡杏辅助、白圆角卡、主视觉大卡、接下来的日子列表、圆形添加按钮；苹果式大圆角毛玻璃通透柔和阴影；底部改为倒数日/日历/我的，工具箱和热点移到我的页，功能不丢；设置删掉没用/重复项，只留真有用有反应的；v4.2已保留可回退）。\nv4.2：按新版预览重做首页（圆角卡片极淡底色边框、等宽大数字底衬、emoji角落、细进度条+进度环、分类Chip与双列封面网格）；详情页相框大数字、单位切换（天/周/月/小时）、进度环、生成分享海报；入场交错淡入、点击脉冲、按压回弹、添加按钮旋转展开、数字滚动计数；删掉桌面小部件；设置删掉震动反馈、屏幕常亮、意见反馈、隐私说明、提醒时间。\nv4.1：首页固定蓝顶栏双列白卡彩色顶条大数字底部米色日期农历条；国外新闻多源翻译重试，失败不显示英文；透明度滑杆在蓝白风下明显生效；删掉没用或点了没反应的设置项。\nv4.0：热点正文彻底清洗网页标签只留纯文本段落；国外新闻标题、摘要、正文自动翻译成中文，来源名和日期全中文，界面不出现英文；换皮肤和事件库移到设置里，首页顶部只留日历和排序；修复透明度滑杆在蓝白风下没用，现在卡片、导航、按钮实时生效。\nv3.9：热点重做（卡片带图、点开APP内详情看正文不跳浏览器，刷新真拉最新多源打散，国内中新网/科技之家+国外BBC/卫报/NPR/半岛电视台）；全APP UI精修（统一间距字阶配色圆角阴影，导航选中态、各页卡片一致）。\nv3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/科技之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
+    static final String CHANGELOG = "v5.3：打开APP自动检查新版，有新版在页面顶部显示提醒条，可点「立即更新」下载安装，或点「稍后」当天不再提醒（手动检查更新不受影响）。\nv5.2：周期算法明确（每周/每月/每年/农历每年）；每月固定日（如发薪日31号）遇到当月没有该日可选提前到月末或顺延下月1日，编辑页可选并说明，每年2月29日同理；首页排序默认按日期，可选置顶优先/最近优先/名称/新建优先。\nv5.1：单位切换加分钟、提醒30/7/1/当天/自定义、导入系统日历去重可撤销、自然日与精确时刻计算说明。\nv5.0：事件模板、农历标注、置顶最多3个+分类筛选、只读分享文本、提前一周/一天/当天提醒。\nv4.9：详情页大字完整日期提醒备注照片、快速新增一句话识别日期、今天/归档/重复下一次状态、分享卡片3套模板；检查更新多源防缓存。\nv4.8：检查更新换多源（国内加速源优先、原源备用），防缓存，确保能刷到新版。\nv4.7：日历每格下方显示农历小字，登记的纪念日标点和名称；日历下方显示选中日的农历与纪念日内容，点日期切换。\nv4.6：「我的」页重排（只留一个标题、横向个人信息卡与统计、账号管理两行、隐藏未开放的QQ/微信登录、工具箱/热点并排、设置改列表行；暖白底白卡、深灰正文、统一线性图标与16–20圆角，去掉大面积浅紫渐变和彩色表情）。\nv4.5：配色对比度修正（小字辅助色加深、蓝紫小字改深蓝紫，浅蓝紫只留大数字和装饰，日期提醒更清楚）。\nv4.4：添加/编辑界面简化（事件名、目标日公历农历切换、倒数本分类、置顶开关、重复点选、进阶设置折叠收纳颜色备注提醒等、大保存按钮，删掉单选框堆叠）。\nv4.3：温柔日记风试版（暖白底、蓝紫主色、淡杏辅助、白圆角卡、主视觉大卡、接下来的日子列表、圆形添加按钮；苹果式大圆角毛玻璃通透柔和阴影；底部改为倒数日/日历/我的，工具箱和热点移到我的页，功能不丢；设置删掉没用/重复项，只留真有用有反应的；v4.2已保留可回退）。\nv4.2：按新版预览重做首页（圆角卡片极淡底色边框、等宽大数字底衬、emoji角落、细进度条+进度环、分类Chip与双列封面网格）；详情页相框大数字、单位切换（天/周/月/小时）、进度环、生成分享海报；入场交错淡入、点击脉冲、按压回弹、添加按钮旋转展开、数字滚动计数；删掉桌面小部件；设置删掉震动反馈、屏幕常亮、意见反馈、隐私说明、提醒时间。\nv4.1：首页固定蓝顶栏双列白卡彩色顶条大数字底部米色日期农历条；国外新闻多源翻译重试，失败不显示英文；透明度滑杆在蓝白风下明显生效；删掉没用或点了没反应的设置项。\nv4.0：热点正文彻底清洗网页标签只留纯文本段落；国外新闻标题、摘要、正文自动翻译成中文，来源名和日期全中文，界面不出现英文；换皮肤和事件库移到设置里，首页顶部只留日历和排序；修复透明度滑杆在蓝白风下没用，现在卡片、导航、按钮实时生效。\nv3.9：热点重做（卡片带图、点开APP内详情看正文不跳浏览器，刷新真拉最新多源打散，国内中新网/科技之家+国外BBC/卫报/NPR/半岛电视台）；全APP UI精修（统一间距字阶配色圆角阴影，导航选中态、各页卡片一致）。\nv3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/科技之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
 
     private final ArrayList<Event> events = new ArrayList<Event>();
     private final ArrayList<String> categories = new ArrayList<String>();
     private LinearLayout root;          // scrollable content
     private LinearLayout navBar;
     private LinearLayout topBar;
+    private LinearLayout updateBanner;
+    private int pendingUpdateCode = 0;
+    private String pendingUpdateUrl = "";
+    private boolean autoUpdateChecked = false;
     private FrameLayout frame;
     private ImageView bgImage;
     private View bgOverlay;
@@ -298,6 +302,12 @@ public class MainActivity extends Activity {
         topBar.setOrientation(LinearLayout.HORIZONTAL);
         main.addView(topBar, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, dp(58)));
+        updateBanner = new LinearLayout(this);
+        updateBanner.setOrientation(LinearLayout.HORIZONTAL);
+        updateBanner.setGravity(Gravity.CENTER_VERTICAL);
+        updateBanner.setVisibility(View.GONE);
+        main.addView(updateBanner, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         ScrollView scroll = new ScrollView(this);
         root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -327,6 +337,10 @@ public class MainActivity extends Activity {
         applyBackground();
         render();
         checkAppLock();
+        // v5.3: silently check for a new version on launch; banner only, no toast on failure
+        new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
+            public void run() { autoCheckUpdate(); }
+        }, 900);
     }
 
     @Override
@@ -4058,25 +4072,100 @@ public class MainActivity extends Activity {
             public void run() { Toast.makeText(MainActivity.this, msg, Toast.LENGTH_LONG).show(); }
         });
     }
+    // Fetch latest version.json from all sources (cache-busted), highest versionCode wins.
+    private JSONObject fetchLatestUpdate() throws Exception {
+        JSONObject o = null; Exception lastErr = null;
+        for (int attempt = 1; attempt <= 3 && o == null; attempt++) {
+            for (String base : UPDATE_URLS) {
+                try {
+                    String u = base + "?t=" + System.currentTimeMillis() + "_" + attempt;
+                    JSONObject cand = new JSONObject(httpGet(u));
+                    if (o == null || cand.optInt("versionCode",0) > o.optInt("versionCode",0)) o = cand;
+                    if (o.optInt("versionCode",0) > VERSION_CODE) break;
+                } catch (Exception e) { lastErr = e; }
+            }
+            if (o != null && o.optInt("versionCode",0) > VERSION_CODE) break;
+            // o may be a stale cached copy (<= current): retry to beat CDN cache
+            if (attempt < 3) { o = null; try { Thread.sleep(600L * attempt); } catch (Exception ignored) {} }
+        }
+        if (o == null) throw lastErr == null ? new Exception("no response") : lastErr;
+        return o;
+    }
+    private String todayKey() {
+        return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new java.util.Date());
+    }
+    private boolean isUpdateSnoozed(int code) {
+        SharedPreferences sp = getSharedPreferences("daoshuri", MODE_PRIVATE);
+        return code == sp.getInt("update_snooze_code", 0)
+                && todayKey().equals(sp.getString("update_snooze_date", ""));
+    }
+    private void snoozeUpdate() {
+        getSharedPreferences("daoshuri", MODE_PRIVATE).edit()
+                .putInt("update_snooze_code", pendingUpdateCode)
+                .putString("update_snooze_date", todayKey()).apply();
+        if (updateBanner != null) updateBanner.setVisibility(View.GONE);
+    }
+    // Top-of-page banner: shown on launch when a newer version exists.
+    private void showUpdateBanner(final int code, final String name, final String log, final String dl) {
+        if (updateBanner == null) return;
+        pendingUpdateCode = code; pendingUpdateUrl = dl;
+        updateBanner.removeAllViews();
+        updateBanner.setBackgroundColor(Color.rgb(238, 240, 250));
+        updateBanner.setPadding(dp(16), dp(10), dp(12), dp(10));
+        LinearLayout texts = new LinearLayout(this);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        TextView title = new TextView(this);
+        title.setText("发现新版 v" + name + "，点「立即更新」升级");
+        title.setTextSize(15); title.setTextColor(DIARY_TEXT);
+        title.setTypeface(Typeface.DEFAULT_BOLD);
+        texts.addView(title);
+        String brief = log == null ? "" : log.trim();
+        if (brief.length() > 56) brief = brief.substring(0, 56) + "…";
+        if (!brief.isEmpty()) {
+            TextView sub = new TextView(this);
+            sub.setText(brief); sub.setTextSize(12); sub.setTextColor(DIARY_SUB);
+            sub.setPadding(0, dp(2), dp(8), 0);
+            texts.addView(sub);
+        }
+        texts.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        updateBanner.addView(texts);
+        Button later = btn("稍后", false, new Act() { public void run() { snoozeUpdate(); } });
+        later.setTextSize(14);
+        later.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(44)));
+        updateBanner.addView(later);
+        Button now = btn("立即更新", true, new Act() { public void run() { downloadAndInstall(pendingUpdateUrl); } });
+        now.setTextSize(14);
+        LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(44));
+        nlp.setMargins(dp(8), 0, 0, 0); now.setLayoutParams(nlp);
+        updateBanner.addView(now);
+        updateBanner.setVisibility(View.VISIBLE);
+    }
+    // Silent launch check: banner only, never toast/dialog on failure or when up to date.
+    private void autoCheckUpdate() {
+        if (autoUpdateChecked) return;
+        autoUpdateChecked = true;
+        new Thread(new Runnable() {
+            public void run() {
+                try {
+                    final JSONObject o = fetchLatestUpdate();
+                    final int code = o.optInt("versionCode", 0);
+                    if (code <= VERSION_CODE || isUpdateSnoozed(code)) return;
+                    final String name = o.optString("versionName", "");
+                    final String log = o.optString("changelog", "");
+                    final String dl = o.optString("download_url", "");
+                    new Handler(Looper.getMainLooper()).post(new Runnable() {
+                        public void run() { showUpdateBanner(code, name, log, dl); }
+                    });
+                } catch (Exception ignored) { /* silent on launch */ }
+            }
+        }).start();
+    }
     private void checkUpdate() {
         Toast.makeText(this, "正在检查更新…", Toast.LENGTH_SHORT).show();
         new Thread(new Runnable() {
             public void run() {
-                JSONObject o = null; Exception lastErr = null;
-                for (int attempt = 1; attempt <= 3 && o == null; attempt++) {
-                    for (String base : UPDATE_URLS) {
-                        try {
-                            String u = base + "?t=" + System.currentTimeMillis() + "_" + attempt;
-                            JSONObject cand = new JSONObject(httpGet(u));
-                            if (o == null || cand.optInt("versionCode",0) > o.optInt("versionCode",0)) o = cand;
-                            if (o.optInt("versionCode",0) > VERSION_CODE) break;
-                        } catch (Exception e) { lastErr = e; }
-                    }
-                    if (o != null && o.optInt("versionCode",0) > VERSION_CODE) break;
-                    try { Thread.sleep(600L * attempt); } catch (Exception ignored) {}
-                }
                 try {
-                    if (o == null) throw lastErr == null ? new Exception("no response") : lastErr;
+                    final JSONObject o = fetchLatestUpdate();
                     final int code = o.optInt("versionCode", 0);
                     final String name = o.optString("versionName", "");
                     final String log = o.optString("changelog", "");
@@ -4084,13 +4173,16 @@ public class MainActivity extends Activity {
                     new Handler(Looper.getMainLooper()).post(new Runnable() {
                         public void run() {
                             if (code > VERSION_CODE) {
+                                showUpdateBanner(code, name, log, dl);
                                 new AlertDialog.Builder(MainActivity.this)
                                         .setTitle("发现新版 v" + name)
                                         .setMessage(log)
-                                        .setPositiveButton("下载安装", new DialogInterface.OnClickListener() {
+                                        .setPositiveButton("立即更新", new DialogInterface.OnClickListener() {
                                             public void onClick(DialogInterface d, int w) { downloadAndInstall(dl); }
                                         })
-                                        .setNegativeButton("以后再说", null).show();
+                                        .setNegativeButton("稍后", new DialogInterface.OnClickListener() {
+                                            public void onClick(DialogInterface d, int w) { snoozeUpdate(); }
+                                        }).show();
                             } else {
                                 Toast.makeText(MainActivity.this, "已是最新版 v" + VERSION_NAME, Toast.LENGTH_LONG).show();
                             }
