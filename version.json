@@ -1,6 +1,6 @@
 {
-  "versionCode": 55,
-  "versionName": "7.8",
-  "changelog": "v7.8：日历农历简洁版；今日卡动态文案+桌宠（点跳动说话、长按相册选图做2D小人持久化），配色跟主题。",
+  "versionCode": 56,
+  "versionName": "7.9",
+  "changelog": "v7.9：今日桌宠卡从首页顶部挪到事件列表下方，改紧凑横条（左桌宠、中间今天日期农历、右侧最近事件），桌宠放大明显可点、长按换形象。",
   "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
