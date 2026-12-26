@@ -1,6 +1,6 @@
 {
-  "versionCode": 4,
-  "versionName": "1.3",
-  "changelog": "v1.3：修复检查更新地址，改连实际更新仓库，点检查更新即可升级。含苹果通透UI、7套皮肤+自定义皮肤。",
+  "versionCode": 5,
+  "versionName": "2.0",
+  "changelog": "v2.0 大更新：底部导航、双列卡片、倒数本分类、日历、日期计算器、里程碑、归档隐藏、事件库、农历、搜索；皮肤支持相册选图背景。",
   "download_url": "https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
