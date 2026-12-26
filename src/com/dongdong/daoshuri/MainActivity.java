@@ -42,7 +42,9 @@ import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.ScrollView;
+import android.widget.NumberPicker;
 import android.widget.SeekBar;
+import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -87,10 +89,10 @@ public class MainActivity extends Activity {
     private static final String[] COLOR_NAMES = {"蓝色", "橙色", "红色", "绿色", "紫色", "粉色", "天蓝", "深橙"};
     private static final String[] WEEK = {"星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"};
 
-    static final int VERSION_CODE = 20;
-    static final String VERSION_NAME = "4.3";
+    static final int VERSION_CODE = 21;
+    static final String VERSION_NAME = "4.4";
     static final String UPDATE_URL = "https://raw.githubusercontent.com/jiangyuan23/-/main/version.json";
-    static final String CHANGELOG = "v4.3：温柔日记风试版（暖白底、蓝紫主色、淡杏辅助、白圆角卡、主视觉大卡、接下来的日子列表、圆形添加按钮；苹果式大圆角毛玻璃通透柔和阴影；底部改为倒数日/日历/我的，工具箱和热点移到我的页，功能不丢；设置删掉没用/重复项，只留真有用有反应的；v4.2已保留可回退）。\nv4.2：按新版预览重做首页（圆角卡片极淡底色边框、等宽大数字底衬、emoji角落、细进度条+进度环、分类Chip与双列封面网格）；详情页相框大数字、单位切换（天/周/月/小时）、进度环、生成分享海报；入场交错淡入、点击脉冲、按压回弹、添加按钮旋转展开、数字滚动计数；删掉桌面小部件；设置删掉震动反馈、屏幕常亮、意见反馈、隐私说明、提醒时间。\nv4.1：首页固定蓝顶栏双列白卡彩色顶条大数字底部米色日期农历条；国外新闻多源翻译重试，失败不显示英文；透明度滑杆在蓝白风下明显生效；删掉没用或点了没反应的设置项。\nv4.0：热点正文彻底清洗网页标签只留纯文本段落；国外新闻标题、摘要、正文自动翻译成中文，来源名和日期全中文，界面不出现英文；换皮肤和事件库移到设置里，首页顶部只留日历和排序；修复透明度滑杆在蓝白风下没用，现在卡片、导航、按钮实时生效。\nv3.9：热点重做（卡片带图、点开APP内详情看正文不跳浏览器，刷新真拉最新多源打散，国内中新网/科技之家+国外BBC/卫报/NPR/半岛电视台）；全APP UI精修（统一间距字阶配色圆角阴影，导航选中态、各页卡片一致）。\nv3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/科技之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
+    static final String CHANGELOG = "v4.4：添加/编辑界面简化（事件名、目标日公历农历切换、倒数本分类、置顶开关、重复点选、进阶设置折叠收纳颜色备注提醒等、大保存按钮，删掉单选框堆叠）。\nv4.3：温柔日记风试版（暖白底、蓝紫主色、淡杏辅助、白圆角卡、主视觉大卡、接下来的日子列表、圆形添加按钮；苹果式大圆角毛玻璃通透柔和阴影；底部改为倒数日/日历/我的，工具箱和热点移到我的页，功能不丢；设置删掉没用/重复项，只留真有用有反应的；v4.2已保留可回退）。\nv4.2：按新版预览重做首页（圆角卡片极淡底色边框、等宽大数字底衬、emoji角落、细进度条+进度环、分类Chip与双列封面网格）；详情页相框大数字、单位切换（天/周/月/小时）、进度环、生成分享海报；入场交错淡入、点击脉冲、按压回弹、添加按钮旋转展开、数字滚动计数；删掉桌面小部件；设置删掉震动反馈、屏幕常亮、意见反馈、隐私说明、提醒时间。\nv4.1：首页固定蓝顶栏双列白卡彩色顶条大数字底部米色日期农历条；国外新闻多源翻译重试，失败不显示英文；透明度滑杆在蓝白风下明显生效；删掉没用或点了没反应的设置项。\nv4.0：热点正文彻底清洗网页标签只留纯文本段落；国外新闻标题、摘要、正文自动翻译成中文，来源名和日期全中文，界面不出现英文；换皮肤和事件库移到设置里，首页顶部只留日历和排序；修复透明度滑杆在蓝白风下没用，现在卡片、导航、按钮实时生效。\nv3.9：热点重做（卡片带图、点开APP内详情看正文不跳浏览器，刷新真拉最新多源打散，国内中新网/科技之家+国外BBC/卫报/NPR/半岛电视台）；全APP UI精修（统一间距字阶配色圆角阴影，导航选中态、各页卡片一致）。\nv3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/科技之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
 
     private final ArrayList<Event> events = new ArrayList<Event>();
     private final ArrayList<String> categories = new ArrayList<String>();
@@ -2650,7 +2652,40 @@ public class MainActivity extends Activity {
     }
 
 
-    // ---- editor ----
+    // ---- editor (v4.4 simplified, row style) ----
+    private LinearLayout editorRow(String icon, String label) {
+        LinearLayout r = new LinearLayout(this);
+        r.setOrientation(LinearLayout.HORIZONTAL);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.setPadding(dp(18), dp(14), dp(18), dp(14));
+        TextView i = text(icon, 19, DIARY_SUB, false);
+        i.setLayoutParams(new LinearLayout.LayoutParams(dp(42), LinearLayout.LayoutParams.WRAP_CONTENT));
+        r.addView(i);
+        r.addView(text(label, 17, DIARY_TEXT, false));
+        View sp = new View(this);
+        sp.setLayoutParams(new LinearLayout.LayoutParams(0, 1, 1f));
+        r.addView(sp);
+        return r;
+    }
+    private TextView editorValue(String s) {
+        TextView t = text(s, 16, BW_BLUE, false);
+        t.setGravity(Gravity.RIGHT);
+        return t;
+    }
+    private View editorDivider() {
+        View v = new View(this);
+        v.setBackgroundColor(Color.rgb(238, 238, 238));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, Math.max(1, dp(1)));
+        lp.leftMargin = dp(60);
+        v.setLayoutParams(lp);
+        return v;
+    }
+    private LinearLayout editorSwitchRow(String icon, String label, Switch sw) {
+        LinearLayout r = editorRow(icon, label);
+        r.addView(sw);
+        return r;
+    }
+
     private void showEditor(final Event existing) {
         final Event e = existing == null ? new Event() : existing;
         final boolean isNew = existing == null;
@@ -2660,140 +2695,351 @@ public class MainActivity extends Activity {
             e.date = c.get(Calendar.YEAR) + "-" + (c.get(Calendar.MONTH) + 1) + "-" + c.get(Calendar.DAY_OF_MONTH);
             if (filterCategory != null) e.category = filterCategory;
         }
+        final String[] dateHolder = {e.date};
+        final boolean[] lunarMode = {e.repeatMode == 4};
+        final int[] colorIdx = {Math.abs(e.color) % COLORS.length};
+        final int[] catIdx = {Math.max(0, categories.indexOf(e.category))};
+        final int[] repMode = {e.repeatMode == 0 && e.repeatYearly ? 3 : e.repeatMode};
+        final int[] remind = {e.remindDays};
+        final String[] repNames = {"不重复", "每周", "每月", "每年", "农历每年"};
+        final String[] remNames = {"关闭", "当天", "提前1天"};
+
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(Color.WHITE);
+
+        // header bar like reference: back / title / save
+        LinearLayout header = new LinearLayout(this);
+        header.setOrientation(LinearLayout.HORIZONTAL);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        header.setBackgroundColor(Color.rgb(74, 144, 217));
+        header.setPadding(dp(8), dp(10), dp(8), dp(10));
+        final AlertDialog[] holder = new AlertDialog[1];
+        TextView back = text("‹", 30, Color.WHITE, false);
+        back.setGravity(Gravity.CENTER);
+        back.setLayoutParams(new LinearLayout.LayoutParams(dp(48), LinearLayout.LayoutParams.WRAP_CONTENT));
+        back.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (holder[0] != null) holder[0].dismiss(); } });
+        header.addView(back);
+        TextView title = text(isNew ? "添加新日子" : "编辑日子", 20, Color.WHITE, true);
+        title.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        header.addView(title);
+        final TextView headerSave = text("保存", 17, Color.WHITE, false);
+        headerSave.setGravity(Gravity.CENTER);
+        headerSave.setLayoutParams(new LinearLayout.LayoutParams(dp(64), LinearLayout.LayoutParams.WRAP_CONTENT));
+        header.addView(headerSave);
+        root.addView(header);
+
         LinearLayout form = new LinearLayout(this);
         form.setOrientation(LinearLayout.VERTICAL);
-        form.setPadding(dp(20), dp(8), dp(20), 0);
 
-        form.addView(text("名称", 14, Color.GRAY, false));
+        // event name
+        LinearLayout nameRow = editorRow("💼", "");
         final EditText nameInput = new EditText(this);
-        nameInput.setText(e.name); nameInput.setHint("例如：毕业答辩");
-        form.addView(nameInput);
+        nameInput.setText(e.name);
+        nameInput.setHint("输入事件名称");
+        nameInput.setTextSize(18 * fontScale());
+        nameInput.setBackgroundColor(Color.TRANSPARENT);
+        nameInput.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        nameRow.addView(nameInput);
+        form.addView(nameRow);
+        form.addView(editorDivider());
 
-        form.addView(text("目标日期", 14, Color.GRAY, false));
-        final String[] dateHolder = {e.date};
-        final Button dateBtn = new Button(this);
-        dateBtn.setText(fmt(parseDate(e.date)) + " · " + lunarStr(parseDate(e.date)));
-        styleButton(dateBtn, false);
-        dateBtn.setOnClickListener(new View.OnClickListener() {
+        // target date + solar/lunar toggle
+        LinearLayout dateLabelRow = editorRow("🗓", "目标日");
+        TextView dateHint = text("未来为倒数，过去为正数", 12, DIARY_SUB, false);
+        dateLabelRow.addView(dateHint);
+        form.addView(dateLabelRow);
+        LinearLayout dateRow = new LinearLayout(this);
+        dateRow.setOrientation(LinearLayout.HORIZONTAL);
+        dateRow.setGravity(Gravity.CENTER_VERTICAL);
+        dateRow.setPadding(dp(60), dp(2), dp(18), dp(14));
+        final TextView dateValue = text("", 18, BW_BLUE, false);
+        dateValue.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        dateRow.addView(dateValue);
+        final TextView solarBtn = text("公历", 15, BW_BLUE, true);
+        final TextView lunarBtn = text("农历", 15, DIARY_SUB, false);
+        for (TextView b : new TextView[]{solarBtn, lunarBtn}) {
+            b.setGravity(Gravity.CENTER);
+            b.setPadding(dp(16), dp(7), dp(16), dp(7));
+        }
+        LinearLayout seg = new LinearLayout(this);
+        seg.setOrientation(LinearLayout.HORIZONTAL);
+        GradientDrawable segBg = new GradientDrawable();
+        segBg.setColor(Color.rgb(240, 240, 240)); segBg.setCornerRadius(dp(10));
+        seg.setBackground(segBg);
+        seg.addView(solarBtn); seg.addView(lunarBtn);
+        dateRow.addView(seg);
+        form.addView(dateRow);
+        form.addView(editorDivider());
+
+        final Runnable refreshDate = new Runnable() { public void run() {
+            Calendar c = parseDate(dateHolder[0]);
+            dateValue.setText(lunarMode[0] ? lunarStr(c) : fmtShort(c));
+            GradientDrawable on = new GradientDrawable();
+            on.setColor(Color.WHITE); on.setCornerRadius(dp(10));
+            on.setStroke(Math.max(1, dp(1)), Color.rgb(210, 215, 230));
+            solarBtn.setBackground(lunarMode[0] ? null : on);
+            lunarBtn.setBackground(lunarMode[0] ? on : null);
+            solarBtn.setTextColor(lunarMode[0] ? DIARY_SUB : BW_BLUE);
+            lunarBtn.setTextColor(lunarMode[0] ? BW_BLUE : DIARY_SUB);
+        }};
+        refreshDate.run();
+        solarBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { lunarMode[0] = false; refreshDate.run(); } });
+        lunarBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { lunarMode[0] = true; refreshDate.run(); } });
+        dateValue.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                Calendar c = parseDate(dateHolder[0]);
-                new DatePickerDialog(MainActivity.this, new DatePickerDialog.OnDateSetListener() {
-                    public void onDateSet(android.widget.DatePicker view, int y, int m, int d) {
-                        dateHolder[0] = y + "-" + (m + 1) + "-" + d;
-                        dateBtn.setText(fmt(parseDate(dateHolder[0])) + " · " + lunarStr(parseDate(dateHolder[0])));
-                    }
-                }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH)).show();
+                if (!lunarMode[0]) {
+                    Calendar c = parseDate(dateHolder[0]);
+                    new DatePickerDialog(MainActivity.this, new DatePickerDialog.OnDateSetListener() {
+                        public void onDateSet(android.widget.DatePicker view, int y, int m, int d) {
+                            dateHolder[0] = y + "-" + (m + 1) + "-" + d;
+                            refreshDate.run();
+                        }
+                    }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH)).show();
+                } else {
+                    // lunar date picker: year / month / day -> convert to solar
+                    int ly = 2026, lm = 1, ld = 1;
+                    try {
+                        android.icu.util.ChineseCalendar cc = new android.icu.util.ChineseCalendar();
+                        cc.setTimeInMillis(parseDate(dateHolder[0]).getTimeInMillis());
+                        ly = cc.get(android.icu.util.Calendar.EXTENDED_YEAR) - 2637;
+                        lm = cc.get(android.icu.util.Calendar.MONTH) + 1;
+                        ld = cc.get(android.icu.util.Calendar.DAY_OF_MONTH);
+                    } catch (Exception ignored) {}
+                    LinearLayout pick = new LinearLayout(MainActivity.this);
+                    pick.setOrientation(LinearLayout.HORIZONTAL);
+                    pick.setGravity(Gravity.CENTER);
+                    final NumberPicker yp = new NumberPicker(MainActivity.this);
+                    yp.setMinValue(1900); yp.setMaxValue(2100); yp.setValue(ly);
+                    final NumberPicker mp = new NumberPicker(MainActivity.this);
+                    mp.setMinValue(1); mp.setMaxValue(12); mp.setValue(lm);
+                    mp.setDisplayedValues(LUNAR_MONTHS);
+                    final NumberPicker dpick = new NumberPicker(MainActivity.this);
+                    dpick.setMinValue(1); dpick.setMaxValue(30); dpick.setValue(ld);
+                    dpick.setDisplayedValues(LUNAR_DAYS);
+                    pick.addView(yp); pick.addView(mp); pick.addView(dpick);
+                    new AlertDialog.Builder(MainActivity.this).setTitle("选择农历日期").setView(pick)
+                        .setPositiveButton("确定", new DialogInterface.OnClickListener() {
+                            public void onClick(DialogInterface d, int w) {
+                                try {
+                                    android.icu.util.ChineseCalendar cc = new android.icu.util.ChineseCalendar();
+                                    cc.clear();
+                                    cc.set(android.icu.util.Calendar.EXTENDED_YEAR, yp.getValue() + 2637);
+                                    cc.set(android.icu.util.Calendar.MONTH, mp.getValue() - 1);
+                                    cc.set(android.icu.util.Calendar.DAY_OF_MONTH, dpick.getValue());
+                                    cc.set(android.icu.util.Calendar.IS_LEAP_MONTH, 0);
+                                    Calendar solar = Calendar.getInstance();
+                                    solar.setTimeInMillis(cc.getTimeInMillis());
+                                    dateHolder[0] = solar.get(Calendar.YEAR) + "-" + (solar.get(Calendar.MONTH) + 1) + "-" + solar.get(Calendar.DAY_OF_MONTH);
+                                } catch (Exception ex) {
+                                    Toast.makeText(MainActivity.this, "这个农历日期不存在，换一天试试", Toast.LENGTH_SHORT).show();
+                                }
+                                refreshDate.run();
+                            }
+                        }).setNegativeButton("取消", null).show();
+                }
             }
         });
-        form.addView(dateBtn);
 
-        form.addView(text("分类", 14, Color.GRAY, false));
-        final RadioGroup catGroup = new RadioGroup(this);
-        catGroup.setOrientation(RadioGroup.HORIZONTAL);
-        for (int i = 0; i < categories.size(); i++) {
-            RadioButton rb = new RadioButton(this);
-            rb.setText(categories.get(i)); rb.setId(i + 200);
-            if (categories.get(i).equals(e.category)) rb.setChecked(true);
-            catGroup.addView(rb);
+        // category (倒数本)
+        LinearLayout catRow = editorRow("📖", "倒数本");
+        final TextView catValue = editorValue("❤️ " + categories.get(catIdx[0]) + "  ›");
+        catRow.addView(catValue);
+        catRow.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            new AlertDialog.Builder(MainActivity.this).setTitle("倒数本")
+                .setSingleChoiceItems(categories.toArray(new String[0]), catIdx[0], new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int which) {
+                        catIdx[0] = which;
+                        catValue.setText("❤️ " + categories.get(which) + "  ›");
+                        d.dismiss();
+                    }
+                }).show();
+        }});
+        form.addView(catRow);
+        form.addView(editorDivider());
+
+        // pinned switch
+        final Switch pinnedSw = new Switch(this);
+        pinnedSw.setChecked(e.pinned);
+        form.addView(editorSwitchRow("⬆️", "置顶", pinnedSw));
+        form.addView(editorDivider());
+
+        // repeat
+        LinearLayout repRow = editorRow("🔁", "重复");
+        final TextView repValue = editorValue(repNames[repMode[0]] + "  ›");
+        repRow.addView(repValue);
+        repRow.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            new AlertDialog.Builder(MainActivity.this).setTitle("重复")
+                .setSingleChoiceItems(repNames, repMode[0], new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int which) {
+                        repMode[0] = which;
+                        repValue.setText(repNames[which] + "  ›");
+                        if (which == 4) { lunarMode[0] = true; refreshDate.run(); }
+                        d.dismiss();
+                    }
+                }).show();
+        }});
+        form.addView(repRow);
+        form.addView(editorDivider());
+
+        // advanced (collapsed)
+        LinearLayout advRow = editorRow("🧩", "进阶设置");
+        final TextView advArrow = editorValue("›");
+        advRow.addView(advArrow);
+        form.addView(advRow);
+        TextView advHint = text("颜色 / 备注 / 提醒 / 纪念日 / 归档", 13, DIARY_SUB, false);
+        advHint.setPadding(dp(60), 0, dp(18), dp(12));
+        form.addView(advHint);
+
+        final LinearLayout adv = new LinearLayout(this);
+        adv.setOrientation(LinearLayout.VERTICAL);
+        adv.setVisibility(View.GONE);
+        // color dots
+        LinearLayout colorRow = editorRow("🎨", "卡片颜色");
+        final LinearLayout dots = new LinearLayout(this);
+        dots.setOrientation(LinearLayout.HORIZONTAL);
+        final TextView[] dotViews = new TextView[COLORS.length];
+        for (int i = 0; i < COLORS.length; i++) {
+            final int idx = i;
+            TextView dot = text("●", 26, COLORS[i], false);
+            dot.setPadding(dp(3), 0, dp(3), 0);
+            dot.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+                colorIdx[0] = idx;
+                for (int j = 0; j < dotViews.length; j++) dotViews[j].setText(j == idx ? "◉" : "●");
+            }});
+            dotViews[i] = dot;
+            dots.addView(dot);
         }
-        form.addView(catGroup);
-
-        form.addView(text("备注（可空）", 14, Color.GRAY, false));
+        dotViews[colorIdx[0]].setText("◉");
+        colorRow.addView(dots);
+        adv.addView(colorRow);
+        adv.addView(editorDivider());
+        // note
+        LinearLayout noteRow = editorRow("📝", "");
         final EditText noteInput = new EditText(this);
-        noteInput.setText(e.note); noteInput.setHint("备注");
-        form.addView(noteInput);
-
-        form.addView(text("卡片颜色", 14, Color.GRAY, false));
-        final RadioGroup colorGroup = new RadioGroup(this);
-        colorGroup.setOrientation(RadioGroup.HORIZONTAL);
-        for (int i = 0; i < COLOR_NAMES.length; i++) {
-            RadioButton rb = new RadioButton(this);
-            rb.setText(COLOR_NAMES[i]); rb.setId(i + 100);
-            rb.setTextColor(COLORS[i]);
-            if (i == Math.abs(e.color) % COLORS.length) rb.setChecked(true);
-            colorGroup.addView(rb);
-        }
-        form.addView(colorGroup);
-
-        final CheckBox pinnedBox = check("置顶", e.pinned); form.addView(pinnedBox);
-        final CheckBox repeatBox = check("每年重复（生日/节日）", e.repeatYearly); form.addView(repeatBox);
-        final CheckBox memorialBox = check("纪念日模式（数已过多少天）", e.memorial); form.addView(memorialBox);
-        final CheckBox archivedBox = check("归档（不在首页显示）", e.archived); form.addView(archivedBox);
-        final CheckBox hiddenBox = check("隐藏", e.hidden); form.addView(hiddenBox);
-        form.addView(text("重复周期", 14, Color.GRAY, false));
-        final RadioGroup repGroup = new RadioGroup(this); repGroup.setOrientation(RadioGroup.HORIZONTAL);
-        String[] repNames = {"不重复", "每周", "每月", "每年", "农历每年"};
-        int curMode = e.repeatMode == 0 && e.repeatYearly ? 3 : e.repeatMode;
-        for (int i = 0; i < repNames.length; i++) { RadioButton rb = new RadioButton(this); rb.setText(repNames[i]); rb.setId(i + 300); if (i == curMode) rb.setChecked(true); repGroup.addView(rb); }
-        form.addView(repGroup);
-        form.addView(text("提醒通知（需允许通知权限）", 14, Color.GRAY, false));
-        final RadioGroup remGroup = new RadioGroup(this); remGroup.setOrientation(RadioGroup.HORIZONTAL);
-        String[] remNames = {"关闭", "当天", "提前1天"};
-        for (int i = 0; i < remNames.length; i++) { RadioButton rb = new RadioButton(this); rb.setText(remNames[i]); rb.setId(i + 400); if (i == e.remindDays + 1) rb.setChecked(true); remGroup.addView(rb); }
-        form.addView(remGroup);
+        noteInput.setText(e.note); noteInput.setHint("备注（可空）");
+        noteInput.setTextSize(16 * fontScale());
+        noteInput.setBackgroundColor(Color.TRANSPARENT);
+        noteInput.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        noteRow.addView(noteInput);
+        adv.addView(noteRow);
+        adv.addView(editorDivider());
+        // remind
+        LinearLayout remRow = editorRow("🔔", "提醒通知");
+        final TextView remValue = editorValue(remNames[remind[0] + 1] + "  ›");
+        remRow.addView(remValue);
+        remRow.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            new AlertDialog.Builder(MainActivity.this).setTitle("提醒通知（需允许通知权限）")
+                .setSingleChoiceItems(remNames, remind[0] + 1, new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int which) {
+                        remind[0] = which - 1;
+                        remValue.setText(remNames[which] + "  ›");
+                        d.dismiss();
+                    }
+                }).show();
+        }});
+        adv.addView(remRow);
+        adv.addView(editorDivider());
+        final Switch memorialSw = new Switch(this); memorialSw.setChecked(e.memorial);
+        adv.addView(editorSwitchRow("💍", "纪念日模式（数已过天数）", memorialSw));
+        adv.addView(editorDivider());
+        final Switch archivedSw = new Switch(this); archivedSw.setChecked(e.archived);
+        adv.addView(editorSwitchRow("📦", "归档（不在首页显示）", archivedSw));
+        adv.addView(editorDivider());
+        final Switch hiddenSw = new Switch(this); hiddenSw.setChecked(e.hidden);
+        adv.addView(editorSwitchRow("🙈", "隐藏", hiddenSw));
         if (!isNew) {
-            Button bgBtn = new Button(this); bgBtn.setText("🖼 设置这个日子的背景图"); styleButton(bgBtn, false);
-            bgBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { pendingBgEvent = e; pickEventBg(); } });
-            form.addView(bgBtn);
-            Button shareBtn = new Button(this); shareBtn.setText("📤 生成分享卡片图片"); styleButton(shareBtn, true);
-            shareBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { shareCard(e); } });
-            form.addView(shareBtn);
+            adv.addView(editorDivider());
+            LinearLayout bgRow = editorRow("🖼", "设置背景图");
+            bgRow.addView(editorValue("›"));
+            bgRow.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { pendingBgEvent = e; pickEventBg(); } });
+            adv.addView(bgRow);
+            adv.addView(editorDivider());
+            LinearLayout shareRow = editorRow("📤", "生成分享卡片");
+            shareRow.addView(editorValue("›"));
+            shareRow.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { shareCard(e); } });
+            adv.addView(shareRow);
+            adv.addView(editorDivider());
+            LinearLayout delRow = editorRow("🗑", "删除这个日子");
+            delRow.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+                new AlertDialog.Builder(MainActivity.this)
+                    .setTitle("删除「" + e.name + "」？").setMessage("删了就没了，确认吗？")
+                    .setPositiveButton("删除", new DialogInterface.OnClickListener() {
+                        public void onClick(DialogInterface d, int w) {
+                            events.remove(e); if (detailEvent == e) detailEvent = null; save(); render();
+                            if (holder[0] != null) holder[0].dismiss();
+                            Toast.makeText(MainActivity.this, "已删除", Toast.LENGTH_SHORT).show();
+                        }
+                    }).setNegativeButton("取消", null).show();
+            }});
+            adv.addView(delRow);
         }
+        form.addView(adv);
+        advRow.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            boolean open = adv.getVisibility() != View.VISIBLE;
+            adv.setVisibility(open ? View.VISIBLE : View.GONE);
+            advArrow.setText(open ? "⌄" : "›");
+        }});
 
         ScrollView sv = new ScrollView(this);
         sv.addView(form);
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle(isNew ? "添加倒数日" : "编辑倒数日");
-        builder.setView(sv);
-        builder.setPositiveButton("保存", new DialogInterface.OnClickListener() {
-            public void onClick(DialogInterface dialog, int which) {
+        sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+        root.addView(sv);
+
+        // big save button
+        Button saveBtn = new Button(this);
+        saveBtn.setText("保存");
+        saveBtn.setTextSize(18 * fontScale());
+        GradientDrawable saveBg = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+                new int[]{Color.rgb(90, 160, 230), Color.rgb(60, 130, 210)});
+        saveBg.setCornerRadius(dp(999));
+        saveBtn.setBackground(saveBg);
+        saveBtn.setTextColor(Color.WHITE);
+        saveBtn.setTypeface(Typeface.DEFAULT_BOLD);
+        saveBtn.setAllCaps(false);
+        LinearLayout.LayoutParams saveLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(56));
+        saveLp.setMargins(dp(18), dp(14), dp(18), dp(22));
+        saveBtn.setLayoutParams(saveLp);
+        root.addView(saveBtn);
+
+        View.OnClickListener doSave = new View.OnClickListener() {
+            public void onClick(View v) {
                 String name = nameInput.getText().toString().trim();
                 if (name.isEmpty()) {
-                    Toast.makeText(MainActivity.this, "名称不能为空", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(MainActivity.this, "先输入事件名称", Toast.LENGTH_SHORT).show();
+                    nameInput.requestFocus();
                     return;
                 }
                 e.name = name; e.date = dateHolder[0];
                 e.note = noteInput.getText().toString().trim();
-                int cc = colorGroup.getCheckedRadioButtonId();
-                e.color = cc >= 100 ? cc - 100 : 0;
-                int cat = catGroup.getCheckedRadioButtonId();
-                if (cat >= 200 && cat - 200 < categories.size()) e.category = categories.get(cat - 200);
-                e.pinned = pinnedBox.isChecked();
-                e.repeatYearly = repeatBox.isChecked();
-                e.memorial = memorialBox.isChecked();
-                e.archived = archivedBox.isChecked();
-                e.hidden = hiddenBox.isChecked();
-                int rm = repGroup.getCheckedRadioButtonId();
-                e.repeatMode = rm >= 300 ? rm - 300 : 0;
+                e.color = colorIdx[0];
+                e.category = categories.get(catIdx[0]);
+                e.pinned = pinnedSw.isChecked();
+                e.memorial = memorialSw.isChecked();
+                e.archived = archivedSw.isChecked();
+                e.hidden = hiddenSw.isChecked();
+                e.repeatMode = repMode[0];
                 e.repeatYearly = e.repeatMode == 3;
-                int rd = remGroup.getCheckedRadioButtonId();
-                e.remindDays = rd >= 400 ? rd - 401 : -1;
+                e.remindDays = remind[0];
                 if (e.createdAt == 0) e.createdAt = System.currentTimeMillis();
                 if (e.remindDays >= 0) requestNotifPermission();
                 if (e.pinned) for (Event o : events) if (o != e) o.pinned = false;
                 if (isNew) events.add(e);
                 save(); render();
+                if (holder[0] != null) holder[0].dismiss();
                 Toast.makeText(MainActivity.this, "已保存", Toast.LENGTH_SHORT).show();
             }
-        });
-        builder.setNegativeButton("取消", null);
-        if (!isNew) {
-            builder.setNeutralButton("删除", new DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface dialog, int which) {
-                    new AlertDialog.Builder(MainActivity.this)
-                            .setTitle("删除「" + e.name + "」？")
-                            .setMessage("删了就没了，确认吗？")
-                            .setPositiveButton("删除", new DialogInterface.OnClickListener() {
-                                public void onClick(DialogInterface d, int w) {
-                                    events.remove(e); if (detailEvent == e) detailEvent = null; save(); render();
-                                    Toast.makeText(MainActivity.this, "已删除", Toast.LENGTH_SHORT).show();
-                                }
-                            })
-                            .setNegativeButton("取消", null).show();
-                }
-            });
+        };
+        saveBtn.setOnClickListener(doSave);
+        headerSave.setOnClickListener(doSave);
+
+        AlertDialog dialog = new AlertDialog.Builder(this).setView(root).create();
+        holder[0] = dialog;
+        dialog.show();
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT);
+            dialog.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.WHITE));
         }
-        builder.show();
     }
     private CheckBox check(String label, boolean val) {
         CheckBox c = new CheckBox(this);

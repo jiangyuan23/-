@@ -1,6 +1,6 @@
 {
-  "versionCode": 20,
-  "versionName": "4.3",
-  "changelog": "v4.3：温柔日记风试版（暖白底、蓝紫主色、淡杏辅助、白圆角卡、主视觉大卡、接下来的日子列表、圆形添加按钮；苹果式大圆角毛玻璃通透柔和阴影；底部倒数日/日历/我的，工具箱和热点移到我的页；设置删掉没用/重复项，只留真有用有反应的；v4.2已保留可回退）。",
+  "versionCode": 21,
+  "versionName": "4.4",
+  "changelog": "v4.4：添加/编辑界面简化（事件名、目标日公历农历切换、倒数本分类、置顶开关、重复点选、进阶设置折叠收纳颜色备注提醒等、大保存按钮，删掉单选框堆叠）。",
   "download_url": "https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
