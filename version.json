@@ -1,6 +1,6 @@
 {
-  "versionCode": 33,
-  "versionName": "5.6",
-  "changelog": "v5.6：删除工具箱；修复自动更新提醒（打开必弹窗+条）；设置新增苹果玻璃通透度滑杆实时生效。",
+  "versionCode": 34,
+  "versionName": "5.7",
+  "changelog": "v5.7：删工具箱；自动更新打开必提醒；玻璃通透度滑杆；新增薄荷绿/莓果粉/蜂蜜金/鸢尾紫/云朵蓝/青瓷绿6套主题。",
   "download_url": "https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
