@@ -1,6 +1,6 @@
 {
-  "versionCode": 22,
-  "versionName": "4.5",
-  "changelog": "v4.5：配色对比度修正（小字辅助色加深、蓝紫小字改深蓝紫，浅蓝紫只留大数字和装饰，日期提醒更清楚）。",
+  "versionCode": 23,
+  "versionName": "4.6",
+  "changelog": "v4.6：「我的」页重排，横向个人信息卡、账号管理两行、隐藏未开放的QQ/微信登录、快捷入口与设置列表行，暖白白卡清爽配色。",
   "download_url": "https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }

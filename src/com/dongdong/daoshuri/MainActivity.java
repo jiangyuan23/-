@@ -89,10 +89,10 @@ public class MainActivity extends Activity {
     private static final String[] COLOR_NAMES = {"蓝色", "橙色", "红色", "绿色", "紫色", "粉色", "天蓝", "深橙"};
     private static final String[] WEEK = {"星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"};
 
-    static final int VERSION_CODE = 22;
-    static final String VERSION_NAME = "4.5";
+    static final int VERSION_CODE = 23;
+    static final String VERSION_NAME = "4.6";
     static final String UPDATE_URL = "https://raw.githubusercontent.com/jiangyuan23/-/main/version.json";
-    static final String CHANGELOG = "v4.5：配色对比度修正（小字辅助色加深、蓝紫小字改深蓝紫，浅蓝紫只留大数字和装饰，日期提醒更清楚）。\nv4.4：添加/编辑界面简化（事件名、目标日公历农历切换、倒数本分类、置顶开关、重复点选、进阶设置折叠收纳颜色备注提醒等、大保存按钮，删掉单选框堆叠）。\nv4.3：温柔日记风试版（暖白底、蓝紫主色、淡杏辅助、白圆角卡、主视觉大卡、接下来的日子列表、圆形添加按钮；苹果式大圆角毛玻璃通透柔和阴影；底部改为倒数日/日历/我的，工具箱和热点移到我的页，功能不丢；设置删掉没用/重复项，只留真有用有反应的；v4.2已保留可回退）。\nv4.2：按新版预览重做首页（圆角卡片极淡底色边框、等宽大数字底衬、emoji角落、细进度条+进度环、分类Chip与双列封面网格）；详情页相框大数字、单位切换（天/周/月/小时）、进度环、生成分享海报；入场交错淡入、点击脉冲、按压回弹、添加按钮旋转展开、数字滚动计数；删掉桌面小部件；设置删掉震动反馈、屏幕常亮、意见反馈、隐私说明、提醒时间。\nv4.1：首页固定蓝顶栏双列白卡彩色顶条大数字底部米色日期农历条；国外新闻多源翻译重试，失败不显示英文；透明度滑杆在蓝白风下明显生效；删掉没用或点了没反应的设置项。\nv4.0：热点正文彻底清洗网页标签只留纯文本段落；国外新闻标题、摘要、正文自动翻译成中文，来源名和日期全中文，界面不出现英文；换皮肤和事件库移到设置里，首页顶部只留日历和排序；修复透明度滑杆在蓝白风下没用，现在卡片、导航、按钮实时生效。\nv3.9：热点重做（卡片带图、点开APP内详情看正文不跳浏览器，刷新真拉最新多源打散，国内中新网/科技之家+国外BBC/卫报/NPR/半岛电视台）；全APP UI精修（统一间距字阶配色圆角阴影，导航选中态、各页卡片一致）。\nv3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/科技之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
+    static final String CHANGELOG = "v4.6：「我的」页重排（只留一个标题、横向个人信息卡与统计、账号管理两行、隐藏未开放的QQ/微信登录、工具箱/热点并排、设置改列表行；暖白底白卡、深灰正文、统一线性图标与16–20圆角，去掉大面积浅紫渐变和彩色表情）。\nv4.5：配色对比度修正（小字辅助色加深、蓝紫小字改深蓝紫，浅蓝紫只留大数字和装饰，日期提醒更清楚）。\nv4.4：添加/编辑界面简化（事件名、目标日公历农历切换、倒数本分类、置顶开关、重复点选、进阶设置折叠收纳颜色备注提醒等、大保存按钮，删掉单选框堆叠）。\nv4.3：温柔日记风试版（暖白底、蓝紫主色、淡杏辅助、白圆角卡、主视觉大卡、接下来的日子列表、圆形添加按钮；苹果式大圆角毛玻璃通透柔和阴影；底部改为倒数日/日历/我的，工具箱和热点移到我的页，功能不丢；设置删掉没用/重复项，只留真有用有反应的；v4.2已保留可回退）。\nv4.2：按新版预览重做首页（圆角卡片极淡底色边框、等宽大数字底衬、emoji角落、细进度条+进度环、分类Chip与双列封面网格）；详情页相框大数字、单位切换（天/周/月/小时）、进度环、生成分享海报；入场交错淡入、点击脉冲、按压回弹、添加按钮旋转展开、数字滚动计数；删掉桌面小部件；设置删掉震动反馈、屏幕常亮、意见反馈、隐私说明、提醒时间。\nv4.1：首页固定蓝顶栏双列白卡彩色顶条大数字底部米色日期农历条；国外新闻多源翻译重试，失败不显示英文；透明度滑杆在蓝白风下明显生效；删掉没用或点了没反应的设置项。\nv4.0：热点正文彻底清洗网页标签只留纯文本段落；国外新闻标题、摘要、正文自动翻译成中文，来源名和日期全中文，界面不出现英文；换皮肤和事件库移到设置里，首页顶部只留日历和排序；修复透明度滑杆在蓝白风下没用，现在卡片、导航、按钮实时生效。\nv3.9：热点重做（卡片带图、点开APP内详情看正文不跳浏览器，刷新真拉最新多源打散，国内中新网/科技之家+国外BBC/卫报/NPR/半岛电视台）；全APP UI精修（统一间距字阶配色圆角阴影，导航选中态、各页卡片一致）。\nv3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/科技之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
 
     private final ArrayList<Event> events = new ArrayList<Event>();
     private final ArrayList<String> categories = new ArrayList<String>();
@@ -587,6 +587,7 @@ public class MainActivity extends Activity {
     private void render() {
         root.removeAllViews();
         root.setPadding(dp(16), dp(16), dp(16), dp(32));
+        if (!(tab == 3 && !showSettings && detailEvent == null && !showArchive && !showCategories)) applyBackground();
         renderTopBar();
         renderNav();
         if (fab != null) fab.setVisibility(tab == 0 && detailEvent == null && !showArchive && !showCategories ? View.VISIBLE : View.GONE);
@@ -620,13 +621,13 @@ public class MainActivity extends Activity {
         if (topBar == null) return;
         topBar.removeAllViews();
         topBar.setVisibility(View.VISIBLE);
-        topBar.setBackgroundColor(blueWhite() ? DIARY_BG : alphaColor(BW_BLUE));
+        topBar.setBackgroundColor((blueWhite() || (tab == 3 && !showSettings)) ? DIARY_BG : alphaColor(BW_BLUE));
         topBar.setGravity(Gravity.CENTER_VERTICAL);
         topBar.setPadding(dp(16), dp(4), dp(12), 0);
         String[] titles = {"倒数日", "工具箱", "热点新闻", "我的", "日历"};
         TextView title = new TextView(this);
         title.setText(showArchive ? "归档与隐藏" : showSettings ? "设置" : titles[Math.max(0, Math.min(4, tab))]);
-        title.setTextSize(30); title.setTextColor(blueWhite() ? DIARY_TEXT : Color.WHITE);
+        title.setTextSize(30); title.setTextColor((blueWhite() || (tab == 3 && !showSettings)) ? DIARY_TEXT : Color.WHITE);
         title.setTypeface(Typeface.DEFAULT_BOLD);
         title.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f));
         title.setGravity(Gravity.CENTER_VERTICAL);
@@ -651,10 +652,10 @@ public class MainActivity extends Activity {
             final int idx = targets[i];
             boolean selected = (tab == idx) || (idx == 3 && (tab == 1 || tab == 2));
             Button b = new Button(this);
-            b.setText(icons[i] + "\n" + labels[i] + (selected ? "\n·" : ""));
+            b.setText(icons[i] + "\n" + labels[i]);
             b.setContentDescription(labels[i]);
             b.setAllCaps(false); b.setTextSize(13); b.setTypeface(Typeface.DEFAULT_BOLD);
-            b.setMaxLines(3); b.setSingleLine(false); b.setEllipsize(null);
+            b.setMaxLines(2); b.setSingleLine(false); b.setEllipsize(null);
             b.setMinWidth(0); b.setMinimumWidth(0);
             b.setPadding(dp(2), dp(3), dp(2), dp(2)); b.setLineSpacing(0, 1.0f);
             if (selected && !showArchive) b.setBackground(rounded(alphaColor(Color.rgb(238, 240, 250)), 999));
@@ -1291,9 +1292,9 @@ public class MainActivity extends Activity {
         r1.setLayoutParams(lpMatch(10));
         root.addView(r1);
         LinearLayout r2 = new LinearLayout(this); r2.setOrientation(LinearLayout.HORIZONTAL);
-        Button lib = btn("🧰 事件库", false, new Act() { public void run() { showEventLibrary(); } });
+        Button lib = btn("▦ 事件库", false, new Act() { public void run() { showEventLibrary(); } });
         lib.setLayoutParams(lpWeight()); r2.addView(lib);
-        Button arch = btn("🗄 归档与隐藏", false, new Act() {
+        Button arch = btn("▤ 归档与隐藏", false, new Act() {
             public void run() { showArchive = true; render(); }
         });
         arch.setLayoutParams(lpWeight()); r2.addView(arch);
@@ -1396,38 +1397,133 @@ public class MainActivity extends Activity {
         }
     }
 
+    private TextView mineText(String value, int sp, int color, boolean bold) {
+        TextView t = new TextView(this);
+        t.setText(value); t.setTextSize(sp * fontScale()); t.setTextColor(color);
+        t.setTypeface(bold ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+        t.setLineSpacing(dp(2), 1.12f); t.setShadowLayer(0, 0, 0, 0);
+        return t;
+    }
+    private GradientDrawable mineCardBg() {
+        GradientDrawable d = new GradientDrawable();
+        d.setColor(Color.WHITE); d.setCornerRadius(dp(18));
+        d.setStroke(Math.max(1, dp(1)), Color.rgb(231, 227, 218));
+        return d;
+    }
+    private TextView mineSection(String title) {
+        TextView t = mineText(title, 14, DIARY_SUB, true);
+        t.setPadding(dp(2), dp(16), 0, dp(8));
+        return t;
+    }
+    private LinearLayout mineRow(String icon, String label, String value, final Act act, boolean divider) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL); row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(dp(16), 0, dp(14), 0);
+        row.setMinimumHeight(dp(56));
+        TextView ic = mineText(icon, 18, BW_BLUE_DARK, false);
+        ic.setGravity(Gravity.CENTER);
+        ic.setLayoutParams(new LinearLayout.LayoutParams(dp(28), dp(40)));
+        row.addView(ic);
+        TextView name = mineText(label, 16, DIARY_TEXT, false);
+        name.setPadding(dp(8), 0, 0, 0);
+        name.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        row.addView(name);
+        if (value != null && !value.isEmpty()) {
+            TextView v = mineText(value, 14, DIARY_SUB, false);
+            v.setPadding(0, 0, dp(6), 0); row.addView(v);
+        }
+        row.addView(mineText("›", 22, DIARY_SUB, false));
+        if (divider) {
+            GradientDrawable bg = new GradientDrawable();
+            bg.setColor(Color.WHITE);
+            // A hairline inset from the left keeps grouped rows calm and aligned.
+            row.setBackground(bg);
+            View line = new View(this);
+            line.setBackgroundColor(Color.rgb(238, 234, 226));
+            LinearLayout wrap = new LinearLayout(this);
+            wrap.setOrientation(LinearLayout.VERTICAL);
+            wrap.addView(row);
+            LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, Math.max(1, dp(1)));
+            llp.leftMargin = dp(52); line.setLayoutParams(llp); wrap.addView(line);
+            wrap.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { act.run(); } });
+            return wrap;
+        }
+        row.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { act.run(); } });
+        return row;
+    }
+    private LinearLayout mineGroup() {
+        LinearLayout group = new LinearLayout(this);
+        group.setOrientation(LinearLayout.VERTICAL);
+        group.setBackground(mineCardBg()); group.setElevation(dp(1));
+        group.setClipToOutline(true);
+        group.setLayoutParams(lpMatch(0));
+        return group;
+    }
+
     private void renderMine() {
         if (showSettings) { renderSettingsPage(); return; }
-        root.addView(header("我的", false));
-        LinearLayout profile = new LinearLayout(this);
-        profile.setOrientation(LinearLayout.VERTICAL);
-        profile.setGravity(Gravity.CENTER_HORIZONTAL);
-        profile.setBackground(glass(20));
-        profile.setPadding(dp(18), dp(20), dp(18), dp(20));
-        profile.setLayoutParams(lpMatch(14));
+        // The profile page always uses the calm diary palette, even with a custom/photo skin.
+        if (frame != null) frame.setBackgroundColor(DIARY_BG);
+        if (bgImage != null) bgImage.setVisibility(View.GONE);
+        if (bgOverlay != null) bgOverlay.setVisibility(View.GONE);
+        root.setPadding(dp(16), dp(8), dp(16), dp(28));
+
         String displayName = currentAccount.isEmpty() ? prefs().getString("display_name", "东东") : currentAccount;
-        TextView avatar = text(displayName.substring(0, 1), 30, Color.WHITE, true);
+        LinearLayout profile = new LinearLayout(this);
+        profile.setOrientation(LinearLayout.HORIZONTAL); profile.setGravity(Gravity.CENTER_VERTICAL);
+        profile.setBackground(mineCardBg()); profile.setElevation(dp(1));
+        profile.setPadding(dp(16), dp(16), dp(16), dp(16));
+        profile.setLayoutParams(lpMatch(0));
+        TextView avatar = mineText(displayName.substring(0, 1), 22, Color.WHITE, true);
         avatar.setGravity(Gravity.CENTER);
-        avatar.setBackground(rounded(curSkin.accent, 36));
-        avatar.setLayoutParams(new LinearLayout.LayoutParams(dp(72), dp(72)));
+        GradientDrawable avatarBg = new GradientDrawable();
+        avatarBg.setShape(GradientDrawable.OVAL); avatarBg.setColor(BW_BLUE_DARK);
+        avatar.setBackground(avatarBg);
+        avatar.setLayoutParams(new LinearLayout.LayoutParams(dp(52), dp(52)));
         profile.addView(avatar);
-        TextView name = text(currentAccount.isEmpty() ? displayName + "（游客）" : currentAccount, 20, curSkin.text, true);
-        name.setPadding(0, dp(10), 0, 0);
-        profile.addView(name);
-        TextView info = text((currentAccount.isEmpty() ? "游客模式 · " : "本地账号 · ") + "共 " + countIn(null) + " 个日子 · " + categories.size() + " 个分类 · 皮肤：" + skinName(), 13, curSkin.sub, false);
-        info.setPadding(0, dp(4), 0, 0);
-        profile.addView(info);
+        LinearLayout profileText = new LinearLayout(this);
+        profileText.setOrientation(LinearLayout.VERTICAL);
+        profileText.setPadding(dp(14), 0, 0, 0);
+        profileText.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        profileText.addView(mineText(displayName, 20, DIARY_TEXT, true));
+        TextView accountKind = mineText(currentAccount.isEmpty() ? "游客模式" : "本地账号", 14, DIARY_SUB, false);
+        accountKind.setPadding(0, dp(3), 0, 0); profileText.addView(accountKind);
+        TextView stats = mineText(countIn(null) + " 个日子 · " + categories.size() + " 个分类", 14, DIARY_SUB, false);
+        stats.setPadding(0, dp(3), 0, 0); profileText.addView(stats);
+        profile.addView(profileText);
         root.addView(profile);
+
+        root.addView(mineSection("账号管理"));
         renderAccountSection();
+
+        root.addView(mineSection("快捷入口"));
         LinearLayout entryRow = new LinearLayout(this);
         entryRow.setOrientation(LinearLayout.HORIZONTAL);
-        Button toolsEntry = btn("🧰 工具箱", false, new Act() { public void run() { tab = 1; showSettings = false; render(); } });
-        toolsEntry.setLayoutParams(lpWeight()); entryRow.addView(toolsEntry);
-        Button newsEntry = btn("🔥 热点", false, new Act() { public void run() { tab = 2; showSettings = false; render(); } });
-        newsEntry.setLayoutParams(lpWeight()); entryRow.addView(newsEntry);
-        entryRow.setLayoutParams(lpMatch(10)); root.addView(entryRow);
-        Button settingsEntry = btn("⚙️ 设置", true, new Act() { public void run() { showSettings = true; render(); } });
-        settingsEntry.setLayoutParams(lpMatch(10)); root.addView(settingsEntry);
+        entryRow.setLayoutParams(lpMatch(0));
+        LinearLayout toolsEntry = mineGroup();
+        toolsEntry.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        toolsEntry.addView(mineRow("▤", "工具箱", "", new Act() {
+            public void run() { tab = 1; showSettings = false; render(); }
+        }, false));
+        entryRow.addView(toolsEntry);
+        View gap = new View(this);
+        gap.setLayoutParams(new LinearLayout.LayoutParams(dp(12), 1));
+        entryRow.addView(gap);
+        LinearLayout newsEntry = mineGroup();
+        newsEntry.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        newsEntry.addView(mineRow("◉", "热点", "", new Act() {
+            public void run() { tab = 2; showSettings = false; render(); }
+        }, false));
+        entryRow.addView(newsEntry);
+        root.addView(entryRow);
+
+        root.addView(mineSection("通用"));
+        LinearLayout settingsGroup = mineGroup();
+        settingsGroup.addView(mineRow("○", "设置", "", new Act() {
+            public void run() { showSettings = true; render(); }
+        }, false));
+        root.addView(settingsGroup);
     }
 
     private void renderSettingsPage() {
@@ -1441,21 +1537,21 @@ public class MainActivity extends Activity {
         head.addView(ht);
         head.setLayoutParams(lpMatch(12));
         root.addView(head);
-        Button skin = btn("🎨 换皮肤（当前：" + skinName() + "）", false, new Act() { public void run() { showSkinPicker(); } });
+        Button skin = btn("◐ 换皮肤（当前：" + skinName() + "）", false, new Act() { public void run() { showSkinPicker(); } });
         skin.setLayoutParams(lpMatch(10)); root.addView(skin);
-        Button lib = btn("🧰 事件库", false, new Act() { public void run() { showEventLibrary(); } });
+        Button lib = btn("▦ 事件库", false, new Act() { public void run() { showEventLibrary(); } });
         lib.setLayoutParams(lpMatch(10)); root.addView(lib);
-        Button arch = btn("🗄 归档与隐藏", false, new Act() {
+        Button arch = btn("▤ 归档与隐藏", false, new Act() {
             public void run() { showArchive = true; render(); }
         });
         arch.setLayoutParams(lpMatch(10)); root.addView(arch);
-        Button exp = btn("💾 备份导出（JSON文件）", false, new Act() { public void run() {
+        Button exp = btn("↓ 备份导出（JSON文件）", false, new Act() { public void run() {
             Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT); i.setType("application/json");
             i.putExtra(Intent.EXTRA_TITLE, "倒数日备份.json"); i.addCategory(Intent.CATEGORY_OPENABLE);
             try { startActivityForResult(i, 91); } catch (Exception ex) { Toast.makeText(MainActivity.this, "无法打开文件选择", Toast.LENGTH_LONG).show(); }
         }});
         exp.setLayoutParams(lpMatch(10)); root.addView(exp);
-        Button imp = btn("📥 备份导入", false, new Act() { public void run() {
+        Button imp = btn("↑ 备份导入", false, new Act() { public void run() {
             Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT); i.setType("*/*"); i.addCategory(Intent.CATEGORY_OPENABLE);
             try { startActivityForResult(i, 92); } catch (Exception ex) { Toast.makeText(MainActivity.this, "无法打开文件选择", Toast.LENGTH_LONG).show(); }
         }});
@@ -1521,39 +1617,28 @@ public class MainActivity extends Activity {
         load(); render();
     }
     private void renderAccountSection() {
-        LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout group = mineGroup();
         if (currentAccount.isEmpty()) {
-            Button login = btn("🔑 登录", true, new Act() { public void run() { showAuthDialog(false); } });
-            login.setLayoutParams(lpWeight()); row.addView(login);
-            Button reg = btn("📝 注册账号", false, new Act() { public void run() { showAuthDialog(true); } });
-            reg.setLayoutParams(lpWeight()); row.addView(reg);
+            group.addView(mineRow("→", "登录本地账号", "", new Act() {
+                public void run() { showAuthDialog(false); }
+            }, true));
+            group.addView(mineRow("＋", "注册本地账号", "", new Act() {
+                public void run() { showAuthDialog(true); }
+            }, false));
         } else {
-            Button sw = btn("🔄 切换账号", false, new Act() { public void run() { showSwitchDialog(); } });
-            sw.setLayoutParams(lpWeight()); row.addView(sw);
-            Button out = btn("🚪 退出登录", false, new Act() {
+            group.addView(mineRow("⇄", "切换账号", "", new Act() {
+                public void run() { showSwitchDialog(); }
+            }, true));
+            group.addView(mineRow("←", "退出登录", "", new Act() {
                 public void run() {
                     save();
                     setCurrentAccount("");
                     Toast.makeText(MainActivity.this, "已退出，回到游客模式（游客数据还在）", Toast.LENGTH_LONG).show();
                 }
-            });
-            out.setLayoutParams(lpWeight()); row.addView(out);
+            }, false));
         }
-        row.setLayoutParams(lpMatch(10));
-        root.addView(row);
-        LinearLayout row2 = new LinearLayout(this);
-        row2.setOrientation(LinearLayout.HORIZONTAL);
-        Button qq = btn("QQ 登录", false, new Act() { public void run() { showThirdPartyInfo("QQ"); } });
-        qq.setLayoutParams(lpWeight()); row2.addView(qq);
-        Button wx = btn("微信登录", false, new Act() { public void run() { showThirdPartyInfo("微信"); } });
-        wx.setLayoutParams(lpWeight()); row2.addView(wx);
-        row2.setLayoutParams(lpMatch(10));
-        root.addView(row2);
-        TextView note = text("QQ / 微信登录待腾讯开放平台申请 AppID 后接入，现在先用本地账号。", 12, curSkin.sub, false);
-        note.setGravity(Gravity.CENTER);
-        note.setPadding(0, 0, 0, dp(12));
-        root.addView(note);
+        root.addView(group);
+        // QQ/WeChat login is not available yet, so it stays hidden instead of looking tappable.
     }
     private void showThirdPartyInfo(String platform) {
         new AlertDialog.Builder(this).setTitle(platform + "登录")
