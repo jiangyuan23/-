@@ -1,6 +1,6 @@
 {
-  "versionCode": 21,
-  "versionName": "4.4",
-  "changelog": "v4.4：添加/编辑界面简化（事件名、目标日公历农历切换、倒数本分类、置顶开关、重复点选、进阶设置折叠收纳颜色备注提醒等、大保存按钮，删掉单选框堆叠）。",
+  "versionCode": 22,
+  "versionName": "4.5",
+  "changelog": "v4.5：配色对比度修正（小字辅助色加深、蓝紫小字改深蓝紫，浅蓝紫只留大数字和装饰，日期提醒更清楚）。",
   "download_url": "https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
