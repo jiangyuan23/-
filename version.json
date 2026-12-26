@@ -1,6 +1,6 @@
 {
-  "versionCode": 57,
-  "versionName": "8.0",
-  "changelog": "v8.0：今日桌宠卡挪到事件列表下方，图二紧凑布局；桌宠在卡内强互动：可拖动、点说话、喂食/玩耍按钮、心情值持久化。",
+  "versionCode": 58,
+  "versionName": "8.1",
+  "changelog": "v8.1：修复桌宠长按弹窗白底，改跟当前主题底色；排查全部弹窗，日期选择弹窗也跟主题，不再出现白底。",
   "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
