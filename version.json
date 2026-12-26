@@ -1,6 +1,6 @@
 {
-  "versionCode": 15,
-  "versionName": "3.8",
-  "changelog": "v3.8：修复检查更新刷不出来（时间戳防缓存+NoCache+失败重试）。v3.7：去掉更多小软件区，底部只留倒数日/工具箱/热点/我的。",
+  "versionCode": 16,
+  "versionName": "3.9",
+  "changelog": "v3.9：热点卡片带图、APP内详情阅读不跳浏览器，刷新多源打散（国内+国外）；全APP UI精修统一间距字阶配色圆角阴影。",
   "download_url": "https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }

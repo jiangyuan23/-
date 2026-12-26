@@ -87,10 +87,10 @@ public class MainActivity extends Activity {
     private static final String[] COLOR_NAMES = {"蓝色", "橙色", "红色", "绿色", "紫色", "粉色", "天蓝", "深橙"};
     private static final String[] WEEK = {"星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"};
 
-    static final int VERSION_CODE = 15;
-    static final String VERSION_NAME = "3.8";
+    static final int VERSION_CODE = 16;
+    static final String VERSION_NAME = "3.9";
     static final String UPDATE_URL = "https://raw.githubusercontent.com/jiangyuan23/-/main/version.json";
-    static final String CHANGELOG = "v3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/IT之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
+    static final String CHANGELOG = "v3.9：热点重做（卡片带图、点开APP内详情看正文不跳浏览器，刷新真拉最新多源打散，国内中新网/IT之家+国外BBC/卫报/NPR/半岛电视台）；全APP UI精修（统一间距字阶配色圆角阴影，导航选中态、各页卡片一致）。\nv3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/IT之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
 
     private final ArrayList<Event> events = new ArrayList<Event>();
     private final ArrayList<String> categories = new ArrayList<String>();
@@ -108,6 +108,8 @@ public class MainActivity extends Activity {
     private boolean showCalendar = false;
     private boolean showArchive = false;
     private boolean showSettings = false;
+    private boolean newsFetching = false;
+    private JSONObject newsDetail = null;
     private int calYear, calMonth;
     private String currentAccount = ""; // empty = guest
     private static final int REQ_PICK_IMAGE = 42;
@@ -151,7 +153,7 @@ public class MainActivity extends Activity {
     private boolean isDark(int c) { return (0.299 * Color.red(c) + 0.587 * Color.green(c) + 0.114 * Color.blue(c)) < 110; }
     // v3.5 blue-white card style (original layout inspired by screenshot); 1=blue-white default, 0=glass skins
     private boolean blueWhite() { return getSharedPreferences("daoshuri", MODE_PRIVATE).getInt("ui_style", 1) == 1; }
-    private static final int BW_BLUE = Color.rgb(61, 133, 198);
+    private static final int BW_BLUE = Color.rgb(43, 108, 196);
     private void setUiStyle(int style) {
         getSharedPreferences("daoshuri", MODE_PRIVATE).edit().putInt("ui_style", style).apply();
         loadSkin(); applyBackground(); render();
@@ -192,7 +194,7 @@ public class MainActivity extends Activity {
         if (frame == null) return;
         if (blueWhite()) {
             bgImage.setVisibility(View.GONE); bgOverlay.setVisibility(View.GONE);
-            frame.setBackgroundColor(Color.rgb(242, 242, 242));
+            frame.setBackgroundColor(Color.rgb(244, 246, 250));
             return;
         }
         if (photoSkin && photoFile().exists()) {
@@ -360,8 +362,8 @@ public class MainActivity extends Activity {
         GradientDrawable d = new GradientDrawable();
         if (blueWhite()) {
             d.setColor(Color.WHITE);
-            d.setCornerRadius(dp(Math.min(radiusDp, 12)));
-            d.setStroke(Math.max(1, dp(1)), Color.rgb(228, 228, 228));
+            d.setCornerRadius(dp(Math.max(14, Math.min(radiusDp, 20))));
+            d.setStroke(Math.max(1, dp(1)), Color.rgb(226, 232, 240));
             return d;
         }
         int a = effectiveCardAlpha();
@@ -374,7 +376,7 @@ public class MainActivity extends Activity {
         if (blueWhite()) {
             GradientDrawable bd = new GradientDrawable();
             bd.setColor(primary ? BW_BLUE : Color.WHITE);
-            bd.setCornerRadius(dp(10));
+            bd.setCornerRadius(dp(14));
             bd.setStroke(Math.max(1, dp(1)), primary ? BW_BLUE : Color.rgb(210, 220, 232));
             b.setBackground(bd);
             b.setTextColor(primary ? Color.WHITE : BW_BLUE);
@@ -403,11 +405,11 @@ public class MainActivity extends Activity {
     private TextView text(String s, int sp, int color, boolean bold) {
         TextView t = new TextView(this);
         if (blueWhite()) {
-            if (color == curSkin.text) color = Color.rgb(51, 51, 51);
-            else if (color == curSkin.sub) color = Color.rgb(138, 138, 138);
+            if (color == curSkin.text) color = Color.rgb(31, 41, 55);
+            else if (color == curSkin.sub) color = Color.rgb(100, 116, 139);
             else if (color == curSkin.accent) color = BW_BLUE;
         }
-        t.setText(s); t.setTextSize((sp <= 13 ? sp + 1 : sp) * fontScale()); t.setTextColor(color);
+        t.setLineSpacing(dp(2), 1.12f); t.setText(s); t.setTextSize((sp <= 13 ? sp + 1 : sp) * fontScale()); t.setTextColor(color);
         if (blueWhite()) { if (bold) t.setTypeface(Typeface.DEFAULT_BOLD); return t; }
         boolean lightText = (0.299 * Color.red(color) + 0.587 * Color.green(color) + 0.114 * Color.blue(color)) > 160;
         if (lightText) t.setShadowLayer(dp(3), 0, dp(1), Color.argb(photoSkin ? 200 : 130, 0, 0, 0));
@@ -555,7 +557,7 @@ public class MainActivity extends Activity {
         if (prefs().getBoolean("keep_awake", false)) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         root.removeAllViews();
-        root.setPadding(dp(blueWhite() ? 12 : 18), dp(blueWhite() ? 12 : 20), dp(blueWhite() ? 12 : 18), dp(28));
+        root.setPadding(dp(16), dp(16), dp(16), dp(32));
         renderTopBar();
         renderNav();
         if (showArchive) { renderArchive(); return; }
@@ -568,7 +570,7 @@ public class MainActivity extends Activity {
 
     private TextView topIcon(String s, final Act act) {
         TextView t = new TextView(this);
-        t.setText(s); t.setTextSize(24); t.setTextColor(Color.WHITE);
+        t.setLineSpacing(dp(2), 1.12f); t.setText(s); t.setTextSize(24); t.setTextColor(Color.WHITE);
         t.setTypeface(Typeface.DEFAULT_BOLD); t.setGravity(Gravity.CENTER);
         t.setLayoutParams(new LinearLayout.LayoutParams(dp(52), LinearLayout.LayoutParams.MATCH_PARENT));
         t.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { act.run(); } });
@@ -634,8 +636,9 @@ public class MainActivity extends Activity {
             b.setPadding(dp(2), dp(4), dp(2), dp(4));
             b.setLineSpacing(0, 1.05f);
             if (blueWhite()) {
-                b.setBackgroundColor(Color.TRANSPARENT);
-                b.setTextColor(tab == i && !showArchive ? BW_BLUE : Color.rgb(170, 170, 170));
+                if (tab == i && !showArchive) b.setBackground(rounded(Color.rgb(219, 234, 254), 16));
+                else b.setBackgroundColor(Color.TRANSPARENT);
+                b.setTextColor(tab == i && !showArchive ? BW_BLUE : Color.rgb(148, 163, 184));
                 b.setShadowLayer(0, 0, 0, 0);
             } else if (tab == i && !showArchive) {
                 b.setBackground(rounded(curSkin.accent, 16)); b.setTextColor(Color.WHITE);
@@ -650,7 +653,7 @@ public class MainActivity extends Activity {
             lp.setMargins(dp(2), 0, dp(2), 0);
             b.setLayoutParams(lp);
             b.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { tab = idx; showArchive = false; showSettings = false; render(); }
+                public void onClick(View v) { tab = idx; showArchive = false; showSettings = false; newsDetail = null; render(); }
             });
             navBar.addView(b);
         }
@@ -1568,93 +1571,208 @@ public class MainActivity extends Activity {
         return box;
     }
 
-    // ---- v3 news ----
+    // ---- v3.9 news: in-app cards + detail, multi-source CN+world, real refresh ----
     private static final String[][] NEWS_SOURCES = {
-            {"中新网即时新闻", "https://www.chinanews.com.cn/rss/scroll-news.xml"},
-            {"IT之家", "https://www.ithome.com/rss/"}};
+            {"🇨🇳 中新网", "https://www.chinanews.com.cn/rss/scroll-news.xml"},
+            {"🇨🇳 IT之家", "https://www.ithome.com/rss/"},
+            {"🌍 BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml"},
+            {"🌍 The Guardian", "https://www.theguardian.com/world/rss"},
+            {"🌍 NPR", "https://feeds.npr.org/1001/rss.xml"},
+            {"🌍 Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml"}};
     private void renderNews() {
+        if (newsDetail != null) { renderNewsDetail(); return; }
         root.addView(header("热点新闻", false));
-        TextView sub = text("实时 RSS · 中新网 / IT之家 · 点标题看原文", 13, curSkin.sub, false);
+        TextView sub = text("国内 + 国外实时热点 · 点卡片在 APP 内看，不跳浏览器", 13, curSkin.sub, false);
         sub.setLayoutParams(lpMatch(10)); root.addView(sub);
-        Button refresh = btn("🔄 刷新热点", true, new Act() { public void run() { fetchNews(true); } });
+        Button refresh = btn(newsFetching ? "⏳ 正在拉取最新…" : "🔄 刷新热点（拉最新）", true, new Act() { public void run() { fetchNews(true); } });
         refresh.setLayoutParams(lpMatch(12)); root.addView(refresh);
-        String cache = getSharedPreferences("daoshuri", MODE_PRIVATE).getString("news_cache", "");
+        String cache = getSharedPreferences("daoshuri", MODE_PRIVATE).getString("news_cache_v39", "");
         long ts = getSharedPreferences("daoshuri", MODE_PRIVATE).getLong("news_ts", 0);
         if (cache.isEmpty()) {
-            TextView loading = text("正在拉取最新热点…", 15, curSkin.sub, false);
-            loading.setGravity(Gravity.CENTER); loading.setPadding(0, dp(30), 0, dp(30));
+            TextView loading = text("正在拉取国内外最新热点…", 15, curSkin.sub, false);
+            loading.setGravity(Gravity.CENTER); loading.setPadding(0, dp(40), 0, dp(40));
             root.addView(loading);
             fetchNews(false);
             return;
         }
-        TextView when = text("更新于 " + new SimpleDateFormat("M月d日 HH:mm", Locale.CHINA).format(new java.util.Date(ts)) + "（缓存，点刷新拉最新）", 12, curSkin.sub, false);
+        TextView when = text("🕐 更新于 " + new SimpleDateFormat("M月d日 HH:mm:ss", Locale.CHINA).format(new java.util.Date(ts)) + " · 点刷新换一批最新", 12, curSkin.sub, false);
         when.setLayoutParams(lpMatch(10)); root.addView(when);
         try {
             JSONArray arr = new JSONArray(cache);
             for (int i = 0; i < arr.length(); i++) {
-                JSONObject o = arr.getJSONObject(i);
-                final String link = o.optString("link");
+                final JSONObject o = arr.getJSONObject(i);
                 LinearLayout card = new LinearLayout(this);
                 card.setOrientation(LinearLayout.VERTICAL);
-                card.setBackground(glass(16));
-                card.setPadding(dp(14), dp(12), dp(14), dp(12));
-                card.setLayoutParams(lpMatch(8));
-                card.addView(text((i + 1) + ". " + o.optString("title"), 15, curSkin.text, true));
-                card.addView(text(o.optString("src") + " · " + o.optString("date"), 12, curSkin.sub, false));
+                card.setBackground(glass(18)); card.setElevation(dp(2));
+                card.setPadding(dp(16), dp(14), dp(16), dp(14));
+                card.setLayoutParams(lpMatch(10));
+                String img = o.optString("img");
+                if (!img.isEmpty()) {
+                    ImageView iv = new ImageView(this);
+                    iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                    iv.setBackground(rounded(Color.rgb(226,232,240), 14));
+                    LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(170));
+                    ilp.bottomMargin = dp(10); iv.setLayoutParams(ilp);
+                    card.addView(iv); loadImageInto(iv, img);
+                }
+                TextView tt = text(o.optString("title"), 16, curSkin.text, true);
+                tt.setLineSpacing(dp(2), 1.15f); card.addView(tt);
+                String desc = o.optString("desc");
+                if (!desc.isEmpty()) {
+                    TextView dv = text(desc.length() > 90 ? desc.substring(0, 90) + "…" : desc, 13, curSkin.sub, false);
+                    dv.setPadding(0, dp(6), 0, 0); dv.setMaxLines(2); dv.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                    card.addView(dv);
+                }
+                TextView meta = text(o.optString("src") + "  ·  " + o.optString("date") + "   ›", 12, curSkin.accent, true);
+                meta.setPadding(0, dp(8), 0, 0); card.addView(meta);
                 card.setOnClickListener(new View.OnClickListener() {
-                    public void onClick(View v) {
-                        try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(link))); }
-                        catch (Exception e) { Toast.makeText(MainActivity.this, "打不开链接", Toast.LENGTH_SHORT).show(); }
-                    }
+                    public void onClick(View v) { newsDetail = o; render(); }
                 });
                 root.addView(card);
             }
         } catch (Exception ignored) {}
-        if (System.currentTimeMillis() - ts > 3600000L) fetchNews(false);
+        if (System.currentTimeMillis() - ts > 900000L) fetchNews(false);
     }
-    private boolean newsFetching = false;
+    private void renderNewsDetail() {
+        JSONObject o = newsDetail;
+        Button back = btn("‹ 返回热点", false, new Act() { public void run() { newsDetail = null; render(); } });
+        back.setLayoutParams(lpMatch(12)); root.addView(back);
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackground(glass(20)); card.setElevation(dp(2));
+        card.setPadding(dp(18), dp(18), dp(18), dp(18));
+        card.setLayoutParams(lpMatch(12));
+        TextView tt = text(o.optString("title"), 21, curSkin.text, true);
+        tt.setLineSpacing(dp(3), 1.2f); card.addView(tt);
+        TextView meta = text(o.optString("src") + "  ·  " + o.optString("date"), 12, curSkin.sub, false);
+        meta.setPadding(0, dp(8), 0, dp(4)); card.addView(meta);
+        String img = o.optString("img");
+        if (!img.isEmpty()) {
+            ImageView iv = new ImageView(this);
+            iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            iv.setBackground(rounded(Color.rgb(226,232,240), 14));
+            LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(210));
+            ilp.topMargin = dp(8); ilp.bottomMargin = dp(12); iv.setLayoutParams(ilp);
+            card.addView(iv); loadImageInto(iv, img);
+        }
+        String body = o.optString("body");
+        if (body.isEmpty()) body = o.optString("desc");
+        if (body.isEmpty()) body = "该来源 RSS 未提供正文摘要。";
+        TextView bv = text(body, 15, curSkin.text, false);
+        bv.setLineSpacing(dp(4), 1.35f); card.addView(bv);
+        TextView src = text("来源：" + o.optString("src") + "（RSS 摘要/全文，APP 内阅读）", 12, curSkin.sub, false);
+        src.setPadding(0, dp(16), 0, 0); card.addView(src);
+        root.addView(card);
+    }
+    private void loadImageInto(final ImageView iv, final String url) {
+        new Thread(new Runnable() { public void run() {
+            try {
+                HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+                c.setConnectTimeout(8000); c.setReadTimeout(12000);
+                c.setRequestProperty("User-Agent", "Mozilla/5.0");
+                final Bitmap bmp = BitmapFactory.decodeStream(c.getInputStream());
+                if (bmp != null) new Handler(Looper.getMainLooper()).post(new Runnable() {
+                    public void run() { iv.setImageBitmap(bmp); } });
+            } catch (Exception ignored) {}
+        } }).start();
+    }
     private void fetchNews(final boolean manual) {
-        if (newsFetching) return;
+        if (newsFetching) { if (manual) Toast.makeText(this, "正在拉取，稍等一下", Toast.LENGTH_SHORT).show(); return; }
         newsFetching = true;
+        if (manual && tab == 2 && newsDetail == null) render();
         new Thread(new Runnable() {
             public void run() {
-                JSONArray out = new JSONArray();
-                for (String[] src : NEWS_SOURCES) {
-                    try {
-                        String xml = httpGet(src[1]);
-                        java.util.regex.Matcher mm = java.util.regex.Pattern.compile("(?s)<item>(.*?)</item>").matcher(xml);
-                        int cnt = 0;
-                        while (mm.find() && cnt < 15) {
-                            String item = mm.group(1);
-                            String title = xmlTag(item, "title");
-                            String link = xmlTag(item, "link");
-                            String date = xmlTag(item, "pubDate");
-                            if (title.isEmpty()) continue;
-                            JSONObject o = new JSONObject();
-                            o.put("title", title); o.put("link", link);
-                            o.put("src", src[0]); o.put("date", date.length() > 25 ? date.substring(0, 25) : date);
-                            out.put(o); cnt++;
-                        }
-                    } catch (Exception ignored) {}
+                final JSONArray[] per = new JSONArray[NEWS_SOURCES.length];
+                Thread[] ths = new Thread[NEWS_SOURCES.length];
+                for (int si = 0; si < NEWS_SOURCES.length; si++) {
+                    final int idx = si; per[idx] = new JSONArray();
+                    ths[si] = new Thread(new Runnable() { public void run() {
+                        try {
+                            String u = NEWS_SOURCES[idx][1];
+                            u += (u.contains("?") ? "&" : "?") + "_t=" + System.currentTimeMillis();
+                            String xml = httpGet(u);
+                            java.util.regex.Matcher mm = java.util.regex.Pattern.compile("(?s)<item[ >](.*?)</item>").matcher(xml);
+                            int cnt = 0;
+                            while (mm.find() && cnt < 12) {
+                                String item = mm.group(1);
+                                String title = stripHtml(xmlTag(item, "title"));
+                                if (title.isEmpty()) continue;
+                                String desc = stripHtml(xmlTag(item, "description"));
+                                String body = stripHtml(xmlTag(item, "content:encoded"));
+                                if (body.length() < desc.length()) body = desc;
+                                JSONObject o = new JSONObject();
+                                o.put("title", title);
+                                o.put("link", xmlTag(item, "link"));
+                                o.put("src", NEWS_SOURCES[idx][0]);
+                                String date = xmlTag(item, "pubDate");
+                                o.put("date", date.length() > 25 ? date.substring(0, 25) : date);
+                                o.put("desc", desc.length() > 400 ? desc.substring(0, 400) : desc);
+                                o.put("body", body.length() > 3000 ? body.substring(0, 3000) : body);
+                                o.put("img", newsImage(item));
+                                per[idx].put(o); cnt++;
+                            }
+                        } catch (Exception ignored) {}
+                    } });
+                    ths[si].start();
                 }
+                for (Thread t : ths) { try { t.join(20000); } catch (Exception ignored) {} }
+                // interleave sources + dedupe + shuffle so refresh visibly changes order
+                ArrayList<JSONObject> all = new ArrayList<JSONObject>();
+                java.util.HashSet<String> seen = new java.util.HashSet<String>();
+                for (int r = 0; r < 12; r++)
+                    for (int si = 0; si < per.length; si++)
+                        if (r < per[si].length()) {
+                            JSONObject o = per[si].optJSONObject(r);
+                            if (o != null && seen.add(o.optString("title"))) all.add(o);
+                        }
+                Collections.shuffle(all, new java.util.Random(System.nanoTime()));
+                JSONArray out = new JSONArray();
+                for (JSONObject o : all) out.put(o);
                 newsFetching = false;
                 if (out.length() > 0) {
                     getSharedPreferences("daoshuri", MODE_PRIVATE).edit()
-                            .putString("news_cache", out.toString())
+                            .putString("news_cache_v39", out.toString())
                             .putLong("news_ts", System.currentTimeMillis()).apply();
+                    final int n = out.length();
                     new Handler(Looper.getMainLooper()).post(new Runnable() {
-                        public void run() { if (tab == 2) render(); if (manual) Toast.makeText(MainActivity.this, "热点已刷新", Toast.LENGTH_SHORT).show(); }
+                        public void run() {
+                            if (tab == 2 && newsDetail == null) render();
+                            if (manual) Toast.makeText(MainActivity.this, "已刷新 " + n + " 条国内外热点", Toast.LENGTH_SHORT).show();
+                        }
                     });
-                } else if (manual) toast("拉取失败，显示缓存");
+                } else {
+                    new Handler(Looper.getMainLooper()).post(new Runnable() {
+                        public void run() { if (tab == 2 && newsDetail == null) render(); }
+                    });
+                    if (manual) toast("拉取失败，显示缓存，检查网络再试");
+                }
             }
         }).start();
+    }
+    private String newsImage(String item) {
+        String[] pats = {"media:thumbnail[^>]*url=\"([^\"]+)\"", "media:content[^>]*url=\"([^\"]+)\"",
+                "enclosure[^>]*url=\"([^\"]+\\.(?:jpg|jpeg|png|webp)[^\"]*)\"", "<img[^>]*src=\"([^\"]+)\""};
+        for (String pat : pats) {
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("(?is)" + pat).matcher(item);
+            if (m.find()) return m.group(1).replace("&amp;", "&");
+        }
+        return "";
+    }
+    private String stripHtml(String v) {
+        if (v == null) return "";
+        v = v.replaceAll("(?is)<br[^>]*>", "\n").replaceAll("(?is)</p>", "\n\n")
+             .replaceAll("(?is)<[^>]+>", " ");
+        v = v.replace("&nbsp;", " ").replace("&amp;", "&").replace("&lt;", "<")
+             .replace("&gt;", ">").replace("&quot;", "\"").replace("&#39;", "'").replace("&apos;", "'");
+        v = v.replaceAll("[ \\t]+", " ").replaceAll("\n{3,}", "\n\n");
+        return v.trim();
     }
     private String xmlTag(String s, String tag) {
         java.util.regex.Matcher m = java.util.regex.Pattern.compile("(?s)<" + tag + ">(.*?)</" + tag + ">").matcher(s);
         if (!m.find()) return "";
         String v = m.group(1).trim();
         v = v.replaceAll("(?s)<!\\[CDATA\\[(.*?)\\]\\]>", "$1");
-        return v.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"").trim();
+        return v.trim();
     }
 
     // ---- v3 toolbox ----
@@ -2843,7 +2961,7 @@ public class MainActivity extends Activity {
     }
     private void showPrivacy() {
         new AlertDialog.Builder(this).setTitle("隐私说明")
-                .setMessage("· 你的日子、分类、记账、订阅、皮肤照片和本地账号都只存在这台手机里，不上传服务器。\n· 账号密码以加盐哈希保存，不存明文。\n· 只有热点新闻、检查更新、二维码生成会联网；新闻标题点击后打开原文网站。\n· 备份导出由你自己选择文件位置保存。\n· QQ/微信登录尚未接入，不会读取你的QQ/微信信息。")
+                .setMessage("· 你的日子、分类、记账、订阅、皮肤照片和本地账号都只存在这台手机里，不上传服务器。\n· 账号密码以加盐哈希保存，不存明文。\n· 只有热点新闻、检查更新、二维码生成会联网；新闻在APP内阅读，不跳转外部浏览器。\n· 备份导出由你自己选择文件位置保存。\n· QQ/微信登录尚未接入，不会读取你的QQ/微信信息。")
                 .setPositiveButton("知道了", null).show();
     }
     private void showAbout() {
