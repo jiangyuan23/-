@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>倒数日 v5.9 下载</title>
+<title>倒数日 v6.0 下载</title>
 <style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#dbeafe,#e0f2fe);min-height:100vh;margin:0;display:flex;align-items:center;justify-content:center}
 .card{background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border-radius:28px;padding:36px 28px;text-align:center;max-width:340px;margin:20px;box-shadow:0 12px 40px rgba(0,0,0,.12)}
 h1{margin:0 0 6px;font-size:30px}p{color:#555;margin:6px 0 22px;line-height:1.6}
 button{background:#3d85c6;color:#fff;border:0;border-radius:999px;padding:16px 34px;font-size:18px;font-weight:600;cursor:pointer;width:100%}
 button:disabled{opacity:.5}#s{margin-top:14px;font-size:14px;color:#888;min-height:20px}</style></head>
-<body><div class="card"><h1>📅 倒数日 v5.9</h1><p>安卓版 · 添加界面简化 · 公历农历切换 · 进阶设置折叠<br>主视觉大卡 · 接下来的日子 · 日历 · 农历<br>正在自动下载…</p>
+<body><div class="card"><h1>📅 倒数日 v6.0</h1><p>安卓版 · 添加界面简化 · 公历农历切换 · 进阶设置折叠<br>主视觉大卡 · 接下来的日子 · 日历 · 农历<br>正在自动下载…</p>
 <button id="b">没自动下载？点这里</button><div id="s"></div></div>
 <script>
 async function dl(){var b=document.getElementById('b'),s=document.getElementById('s');b.disabled=true;s.textContent='正在下载…';
@@ -15,7 +15,7 @@ try{var r=await fetch('https://raw.githubusercontent.com/jiangyuan23/-/main/dao-
 var t=(await r.text()).replace(/\s/g,''),bin=atob(t),u=new Uint8Array(bin.length);
 for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
 var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([u],{type:'application/vnd.android.package-archive'}));
-a.download='dao-shu-ri-v5.9.apk';document.body.appendChild(a);a.click();a.remove();
+a.download='dao-shu-ri-v6.0.apk';document.body.appendChild(a);a.click();a.remove();
 s.textContent='已开始下载，下载完点开安装即可';}catch(e){s.textContent='下载失败，请检查网络后重试';}
 b.disabled=false;}
 document.getElementById('b').onclick=dl;
