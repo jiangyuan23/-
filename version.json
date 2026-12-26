@@ -1,6 +1,6 @@
 {
-  "versionCode": 53,
-  "versionName": "7.6",
-  "changelog": "v7.6：日历农历简洁版（每格只日、初一显月名）；主页今日状态卡动态文案（时段问候+按最近事件距离变文案）。",
+  "versionCode": 54,
+  "versionName": "7.7",
+  "changelog": "v7.7：日历农历简洁版；主页今日卡动态文案+桌宠互动（点小猫跳动说话），配色跟主题。",
   "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
