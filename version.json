@@ -1,6 +1,6 @@
 {
-  "versionCode": 25,
-  "versionName": "4.8",
-  "changelog": "v4.8：检查更新换多源（国内加速源优先、原源备用），防缓存，确保能刷到新版。含v4.7日历农历纪念日。",
-  "download_url": "https://rawcdn.githack.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
+  "versionCode": 26,
+  "versionName": "4.9",
+  "changelog": "v4.9：详情页大字完整日期提醒备注照片、快速新增一句话识别、今天/归档/重复下一次、分享3模板、设置页暖白统一；更新多源防缓存。",
+  "download_url": "https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
