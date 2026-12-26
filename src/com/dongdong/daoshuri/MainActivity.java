@@ -29,6 +29,9 @@ import android.os.Looper;
 import android.text.InputType;
 import android.util.Base64;
 import android.view.Gravity;
+import android.view.HapticFeedbackConstants;
+import android.view.WindowManager;
+import android.content.res.Configuration;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -84,10 +87,10 @@ public class MainActivity extends Activity {
     private static final String[] COLOR_NAMES = {"蓝色", "橙色", "红色", "绿色", "紫色", "粉色", "天蓝", "深橙"};
     private static final String[] WEEK = {"星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"};
 
-    static final int VERSION_CODE = 10;
-    static final String VERSION_NAME = "3.3";
+    static final int VERSION_CODE = 11;
+    static final String VERSION_NAME = "3.4";
     static final String UPDATE_URL = "https://raw.githubusercontent.com/jiangyuan23/-/main/version.json";
-    static final String CHANGELOG = "v3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/IT之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
+    static final String CHANGELOG = "v3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/IT之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
 
     private final ArrayList<Event> events = new ArrayList<Event>();
     private final ArrayList<String> categories = new ArrayList<String>();
@@ -137,6 +140,7 @@ public class MainActivity extends Activity {
     private int overlayAlpha = 25;
     private int cardAlpha = -1; // -1 auto, else 0-255 user slider
     private Bitmap cachedBg; private long cachedBgStamp = -1;
+    private boolean effectiveDark = false;
 
     private String skinName() {
         if (photoSkin) return "相册图片";
@@ -164,6 +168,13 @@ public class MainActivity extends Activity {
             if (skinIndex < 0 || skinIndex >= SKINS.length) skinIndex = 0;
             curSkin = SKINS[skinIndex];
         }
+        int dm = sp.getInt("dark_mode", 0);
+        boolean sysDark = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        effectiveDark = dm == 2 || (dm == 0 && sysDark);
+        if (effectiveDark && !isDark(curSkin.bg1)) {
+            curSkin = new Skin(curSkin.name, rgb(10,12,26), rgb(24,26,44), rgb(12,32,52),
+                    curSkin.accent, rgb(38,40,56), rgb(245,245,247), rgb(178,178,190), curSkin.alpha, curSkin.radius);
+        }
     }
 
     private File photoFile() { return new File(getFilesDir(), "skin_bg.jpg"); }
@@ -176,7 +187,7 @@ public class MainActivity extends Activity {
                 bgImage.setImageBitmap(bmp);
                 bgImage.setVisibility(View.VISIBLE);
                 bgOverlay.setVisibility(View.VISIBLE);
-                bgOverlay.setBackgroundColor(Color.argb(overlayAlpha, 255, 255, 255));
+                bgOverlay.setBackgroundColor(effectiveDark ? Color.argb(Math.max(overlayAlpha, 90), 0, 0, 0) : Color.argb(overlayAlpha, 255, 255, 255));
                 frame.setBackgroundColor(Color.WHITE);
                 return;
             }
@@ -344,14 +355,18 @@ public class MainActivity extends Activity {
         b.setBackground(d);
         b.setTextColor(primary ? Color.WHITE : curSkin.accent);
         b.setTypeface(Typeface.DEFAULT_BOLD);
-        if (b.getTextSize() < 15 * getResources().getDisplayMetrics().scaledDensity) b.setTextSize(15);
+        if (b.getTextSize() < 15 * fontScale() * getResources().getDisplayMetrics().scaledDensity) b.setTextSize(15 * fontScale());
         b.setShadowLayer(dp(3), 0, dp(1), primary ? Color.argb(140, 0, 0, 0)
                 : Color.argb(photoSkin ? 220 : 120, 255, 255, 255));
         b.setAllCaps(false); b.setElevation(dp(2)); b.setMinHeight(dp(48)); // 48dp touch target
     }
+    private float fontScale() {
+        int f = getSharedPreferences("daoshuri", MODE_PRIVATE).getInt("font_size", 1);
+        return f == 0 ? 0.9f : f == 2 ? 1.15f : f == 3 ? 1.3f : 1.0f;
+    }
     private TextView text(String s, int sp, int color, boolean bold) {
         TextView t = new TextView(this);
-        t.setText(s); t.setTextSize(sp <= 13 ? sp + 1 : sp); t.setTextColor(color);
+        t.setText(s); t.setTextSize((sp <= 13 ? sp + 1 : sp) * fontScale()); t.setTextColor(color);
         boolean lightText = (0.299 * Color.red(color) + 0.587 * Color.green(color) + 0.114 * Color.blue(color)) > 160;
         if (lightText) t.setShadowLayer(dp(3), 0, dp(1), Color.argb(photoSkin ? 200 : 130, 0, 0, 0));
         else t.setShadowLayer(dp(3), 0, dp(1), Color.argb(photoSkin ? 235 : 150, 255, 255, 255));
@@ -362,7 +377,7 @@ public class MainActivity extends Activity {
         Button b = new Button(this);
         b.setText(s); styleButton(b, primary);
         b.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { act.run(); }
+            public void onClick(View v) { if (prefs().getBoolean("haptic", true)) v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY); act.run(); }
         });
         return b;
     }
@@ -495,6 +510,8 @@ public class MainActivity extends Activity {
 
     // ---- render ----
     private void render() {
+        if (prefs().getBoolean("keep_awake", false)) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         root.removeAllViews();
         renderNav();
         if (showArchive) { renderArchive(); return; }
@@ -2581,6 +2598,113 @@ public class MainActivity extends Activity {
         boolean lockOn = !prefs().getString("app_lock_pin", "").isEmpty();
         root.addView(settingRow("密码保护（应用锁PIN）", lockOn ? "已开启" : "未开启", new Act() {
             public void run() { setupAppLock(); } }));
+        // ---- v3.4 mainstream settings ----
+        TextView h2 = text("通用", 17, curSkin.text, true);
+        h2.setPadding(0, dp(16), 0, dp(8)); root.addView(h2);
+        final String[] darkModes = {"跟随系统", "浅色", "深色"};
+        root.addView(settingRow("深色模式", darkModes[prefs().getInt("dark_mode", 0)], new Act() {
+            public void run() {
+                new AlertDialog.Builder(MainActivity.this).setTitle("深色模式")
+                        .setSingleChoiceItems(darkModes, prefs().getInt("dark_mode", 0), new DialogInterface.OnClickListener() {
+                            public void onClick(DialogInterface d, int w) {
+                                prefs().edit().putInt("dark_mode", w).apply(); d.dismiss();
+                                loadSkin(); applyBackground(); render();
+                            }
+                        }).setNegativeButton("取消", null).show();
+            } }));
+        final String[] fontSizes = {"小", "标准", "大", "特大"};
+        root.addView(settingRow("字体大小", fontSizes[prefs().getInt("font_size", 1)], new Act() {
+            public void run() { chooseSetting("字体大小", fontSizes, "font_size", 1); } }));
+        root.addView(settingRow("震动反馈", prefs().getBoolean("haptic", true) ? "开" : "关", new Act() {
+            public void run() { toggleSetting("haptic", true); } }));
+        root.addView(settingRow("屏幕常亮", prefs().getBoolean("keep_awake", false) ? "开" : "关", new Act() {
+            public void run() { toggleSetting("keep_awake", false); } }));
+        root.addView(settingRow("启动页（每日一句）", prefs().getBoolean("show_splash", true) ? "开" : "关", new Act() {
+            public void run() { toggleSetting("show_splash", true); } }));
+        root.addView(settingRow("清除缓存", cacheSizeStr(), new Act() {
+            public void run() { confirmClearCache(); } }));
+        root.addView(settingRow("分享APP给朋友", "下载链接", new Act() {
+            public void run() { shareApp(); } }));
+        root.addView(settingRow("意见反馈", "", new Act() {
+            public void run() { feedback(); } }));
+        root.addView(settingRow("隐私说明", "", new Act() {
+            public void run() { showPrivacy(); } }));
+        root.addView(settingRow("关于倒数日", "v" + VERSION_NAME, new Act() {
+            public void run() { showAbout(); } }));
+    }
+    private long dirSize(File f) {
+        if (f == null || !f.exists()) return 0;
+        if (f.isFile()) return f.length();
+        long n = 0; File[] kids = f.listFiles();
+        if (kids != null) for (File k : kids) n += dirSize(k);
+        return n;
+    }
+    private void deleteDir(File f) {
+        if (f == null || !f.exists()) return;
+        if (f.isDirectory()) { File[] kids = f.listFiles(); if (kids != null) for (File k : kids) deleteDir(k); }
+        f.delete();
+    }
+    private String cacheSizeStr() {
+        long kb = dirSize(getCacheDir()) / 1024;
+        return kb >= 1024 ? String.format(Locale.CHINA, "%.1f MB", kb / 1024.0) : kb + " KB";
+    }
+    private void confirmClearCache() {
+        new AlertDialog.Builder(this).setTitle("清除缓存")
+                .setMessage("当前缓存 " + cacheSizeStr() + "（含热点新闻缓存）。清除不会删除你的日子、账号、皮肤和记账数据。")
+                .setPositiveButton("清除", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) {
+                        deleteDir(getCacheDir());
+                        prefs().edit().remove("news_cache").remove("news_cache_time").apply();
+                        cachedBg = null; cachedBgStamp = -1;
+                        Toast.makeText(MainActivity.this, "缓存已清除", Toast.LENGTH_SHORT).show();
+                        render();
+                    }
+                }).setNegativeButton("取消", null).show();
+    }
+    private void shareApp() {
+        Intent i = new Intent(Intent.ACTION_SEND);
+        i.setType("text/plain");
+        i.putExtra(Intent.EXTRA_TEXT, "倒数日APP（安卓）：不再忘记重要的日子。下载链接打开自动下载：https://rawcdn.githack.com/jiangyuan23/-/main/%E5%80%92%E6%95%B0%E6%97%A5.html");
+        try { startActivity(Intent.createChooser(i, "分享给朋友")); }
+        catch (Exception e) { Toast.makeText(this, "没有可用的分享应用", Toast.LENGTH_SHORT).show(); }
+    }
+    private void feedback() {
+        final EditText input = new EditText(this);
+        input.setHint("写下你的建议或遇到的问题");
+        input.setMinLines(3);
+        new AlertDialog.Builder(this).setTitle("意见反馈").setView(input)
+                .setPositiveButton("发送", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) {
+                        String v = input.getText().toString().trim();
+                        if (v.isEmpty()) { Toast.makeText(MainActivity.this, "先写点内容", Toast.LENGTH_SHORT).show(); return; }
+                        prefs().edit().putString("last_feedback", v).apply();
+                        Intent i = new Intent(Intent.ACTION_SEND);
+                        i.setType("text/plain");
+                        i.putExtra(Intent.EXTRA_SUBJECT, "倒数日APP意见反馈 v" + VERSION_NAME);
+                        i.putExtra(Intent.EXTRA_TEXT, v);
+                        try { startActivity(Intent.createChooser(i, "选择发送方式")); }
+                        catch (Exception e) { Toast.makeText(MainActivity.this, "已保存在本机", Toast.LENGTH_SHORT).show(); }
+                    }
+                }).setNegativeButton("取消", null).show();
+    }
+    private void showPrivacy() {
+        new AlertDialog.Builder(this).setTitle("隐私说明")
+                .setMessage("· 你的日子、倒数本、记账、订阅、皮肤照片和本地账号都只存在这台手机里，不上传服务器。\n· 账号密码以加盐哈希保存，不存明文。\n· 只有热点新闻、检查更新、二维码生成会联网；新闻标题点击后打开原文网站。\n· 备份导出由你自己选择文件位置保存。\n· QQ/微信登录尚未接入，不会读取你的QQ/微信信息。")
+                .setPositiveButton("知道了", null).show();
+    }
+    private void showAbout() {
+        new AlertDialog.Builder(this).setTitle("关于倒数日")
+                .setMessage("倒数日 v" + VERSION_NAME + "\n不再忘记重要的日子。\n\n倒数/纪念日、倒数本、日历农历、工具箱、热点新闻、相册皮肤、本地账号、桌面小部件、提醒通知。")
+                .setPositiveButton("检查更新", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) { checkUpdate(); }
+                })
+                .setNeutralButton("更新日志", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) {
+                        new AlertDialog.Builder(MainActivity.this).setTitle("更新日志").setMessage(CHANGELOG)
+                                .setPositiveButton("知道了", null).show();
+                    }
+                })
+                .setNegativeButton("关闭", null).show();
     }
     private void editDisplayName() {
         final EditText input = new EditText(this);

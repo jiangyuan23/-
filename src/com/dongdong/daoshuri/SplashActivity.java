@@ -14,6 +14,9 @@ import android.widget.TextView;
 public class SplashActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        if (!getSharedPreferences("daoshuri", MODE_PRIVATE).getBoolean("show_splash", true)) {
+            startActivity(new Intent(this, MainActivity.class)); finish(); return;
+        }
         FrameLayout frame = new FrameLayout(this);
         GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
                 new int[]{Color.rgb(219,234,254), Color.rgb(252,231,243), Color.rgb(255,237,213)});
