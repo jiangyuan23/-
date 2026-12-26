@@ -1,6 +1,6 @@
 {
-  "versionCode": 64,
-  "versionName": "8.7",
-  "changelog": "v8.7：「我的」页设置行不再带更新高亮，只保留下面「检查更新」行的红点高亮；首页保持原样。",
+  "versionCode": 65,
+  "versionName": "8.8",
+  "changelog": "v8.8：修复更新弹窗不弹：更新源限流/错误页不再误判已是最新，超时放宽防手机网络慢全部超时，前台每60秒自动再查，查到新版先亮红点再弹窗。",
   "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
