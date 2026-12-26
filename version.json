@@ -1,6 +1,6 @@
 {
-  "versionCode": 60,
-  "versionName": "8.3",
-  "changelog": "v8.3：主题全换：顶栏、我的页、设置、换肤、日历、弹窗、导航、启动页全部跟随当前主题/皮肤同一套配色，不再残留旧主题颜色；换肤底部「应用主题/保存为我的主题」改小按钮并排。",
+  "versionCode": 61,
+  "versionName": "8.4",
+  "changelog": "v8.4：换肤页优化：主题区可完整滚动、底部按钮不遮内容；「应用主题/保存为我的主题」跟随当前选中主题配色；选中主题加粗描边+大勾选标记、主题卡变矮；返回箭头移到左上角与标题一行。",
   "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
