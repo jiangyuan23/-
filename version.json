@@ -1,6 +1,6 @@
 {
-  "versionCode": 39,
-  "versionName": "6.2",
-  "changelog": "v6.2：设置里删掉归档与隐藏、备份导出/导入、密码保护（应用锁）；新增17套主题（松烟青、酒红梅、靛灰蓝、焦糖棕、紫藤灰、孔雀蓝绿、樱花粉、天空蓝、抹茶绿、葡萄紫、石板灰、柠檬黄、珊瑚橙、湖水青、玫瑰红、靛青蓝、奶茶棕），低饱和深主色、白卡。",
+  "versionCode": 40,
+  "versionName": "6.3",
+  "changelog": "v6.3：修复打开APP不弹窗提醒更新（更新源加GitHub官方接口防缓存、失败自动重试多次、打开和回到APP都检查，有新版必弹居中卡片）。旧版请先手动点检查更新升这一次。",
   "download_url": "https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
