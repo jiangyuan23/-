@@ -1,6 +1,6 @@
 {
-  "versionCode": 24,
-  "versionName": "4.7",
-  "changelog": "v4.7：日历每格下方显示农历小字，登记的纪念日标点和名称；日历下方显示选中日的农历与纪念日内容，点日期切换。",
-  "download_url": "https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
+  "versionCode": 25,
+  "versionName": "4.8",
+  "changelog": "v4.8：检查更新换多源（国内加速源优先、原源备用），防缓存，确保能刷到新版。含v4.7日历农历纪念日。",
+  "download_url": "https://rawcdn.githack.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
