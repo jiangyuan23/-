@@ -66,10 +66,10 @@ public class MainActivity extends Activity {
     };
     private static final String[] COLOR_NAMES = {"红色", "橙色", "绿色", "蓝色", "紫色"};
 
-    static final int VERSION_CODE = 3;
-    static final String VERSION_NAME = "1.2";
-    static final String UPDATE_URL = "https://raw.githubusercontent.com/jiangyuan23/dao-shu-ri-app/main/version.json";
-    static final String CHANGELOG = "v1.2：新增皮肤系统，7套内置皮肤一键切换，还能自定义背景双色、卡片透明度、圆角和强调色，保存为我的皮肤。\nv1.1：苹果通透玻璃 UI、新增检查更新（从 GitHub 下载新版）、版本显示与更新日志。\nv1.0：首版，添加/编辑/删除、置顶大数字、颜色备注、每年重复、纪念日模式。";
+    static final int VERSION_CODE = 4;
+    static final String VERSION_NAME = "1.3";
+    static final String UPDATE_URL = "https://raw.githubusercontent.com/jiangyuan23/-/main/version.json";
+    static final String CHANGELOG = "v1.3：修复检查更新地址，改连实际更新仓库，点检查更新即可升级。\nv1.2：新增皮肤系统，7套内置皮肤一键切换，还能自定义背景双色、卡片透明度、圆角和强调色，保存为我的皮肤。\nv1.1：苹果通透玻璃 UI、新增检查更新（从 GitHub 下载新版）、版本显示与更新日志。\nv1.0：首版，添加/编辑/删除、置顶大数字、颜色备注、每年重复、纪念日模式。";
     private final ArrayList<Event> events = new ArrayList<Event>();
     private LinearLayout root;
     private ScrollView scrollView;
