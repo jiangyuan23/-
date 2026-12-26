@@ -87,10 +87,10 @@ public class MainActivity extends Activity {
     private static final String[] COLOR_NAMES = {"蓝色", "橙色", "红色", "绿色", "紫色", "粉色", "天蓝", "深橙"};
     private static final String[] WEEK = {"星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"};
 
-    static final int VERSION_CODE = 17;
-    static final String VERSION_NAME = "4.0";
+    static final int VERSION_CODE = 18;
+    static final String VERSION_NAME = "4.1";
     static final String UPDATE_URL = "https://raw.githubusercontent.com/jiangyuan23/-/main/version.json";
-    static final String CHANGELOG = "v4.0：热点正文彻底清洗网页标签只留纯文本段落；国外新闻标题、摘要、正文自动翻译成中文，来源名和日期全中文，界面不出现英文；换皮肤和事件库移到设置里，首页顶部只留日历和排序；修复透明度滑杆在蓝白风下没用，现在卡片、导航、按钮实时生效。\nv3.9：热点重做（卡片带图、点开APP内详情看正文不跳浏览器，刷新真拉最新多源打散，国内中新网/科技之家+国外BBC/卫报/NPR/半岛电视台）；全APP UI精修（统一间距字阶配色圆角阴影，导航选中态、各页卡片一致）。\nv3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/科技之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
+    static final String CHANGELOG = "v4.1：首页固定蓝顶栏双列白卡彩色顶条大数字底部米色日期农历条；国外新闻多源翻译重试，失败不显示英文；透明度滑杆在蓝白风下明显生效；删掉没用或点了没反应的设置项。\nv4.0：热点正文彻底清洗网页标签只留纯文本段落；国外新闻标题、摘要、正文自动翻译成中文，来源名和日期全中文，界面不出现英文；换皮肤和事件库移到设置里，首页顶部只留日历和排序；修复透明度滑杆在蓝白风下没用，现在卡片、导航、按钮实时生效。\nv3.9：热点重做（卡片带图、点开APP内详情看正文不跳浏览器，刷新真拉最新多源打散，国内中新网/科技之家+国外BBC/卫报/NPR/半岛电视台）；全APP UI精修（统一间距字阶配色圆角阴影，导航选中态、各页卡片一致）。\nv3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/科技之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
 
     private final ArrayList<Event> events = new ArrayList<Event>();
     private final ArrayList<String> categories = new ArrayList<String>();
@@ -161,6 +161,9 @@ public class MainActivity extends Activity {
 
     private void loadSkin() {
         SharedPreferences sp = getSharedPreferences("daoshuri", MODE_PRIVATE);
+        if (!sp.getBoolean("v41_home_migrated", false)) {
+            sp.edit().putInt("ui_style", 1).putInt("home_layout", 0).putBoolean("v41_home_migrated", true).apply();
+        }
         skinIndex = sp.getInt("skin_index", 0);
         photoSkin = sp.getBoolean("photo_skin", false);
         overlayAlpha = sp.getInt("overlay_alpha", 25);
@@ -194,7 +197,9 @@ public class MainActivity extends Activity {
         if (frame == null) return;
         if (blueWhite()) {
             bgImage.setVisibility(View.GONE); bgOverlay.setVisibility(View.GONE);
-            frame.setBackgroundColor(Color.rgb(244, 246, 250));
+            // blue-tinted gradient so card transparency is clearly visible in blue-white style
+            frame.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                    new int[]{Color.rgb(191, 219, 254), Color.rgb(219, 234, 254), Color.rgb(244, 246, 250)}));
             return;
         }
         if (photoSkin && photoFile().exists()) {
@@ -583,7 +588,6 @@ public class MainActivity extends Activity {
     private void renderTopBar() {
         if (topBar == null) return;
         topBar.removeAllViews();
-        if (!blueWhite()) { topBar.setVisibility(View.GONE); return; }
         topBar.setVisibility(View.VISIBLE);
         topBar.setBackgroundColor(alphaColor(BW_BLUE));
         topBar.setGravity(Gravity.CENTER_VERTICAL);
@@ -616,10 +620,9 @@ public class MainActivity extends Activity {
         GradientDrawable navBg = new GradientDrawable();
         boolean darkSkin = isDark(curSkin.bg1) && isDark(curSkin.bg2);
         int tabStyle = prefs().getInt("tab_style", 0);
-        if (blueWhite()) navBg.setColor(alphaColor(Color.WHITE));
-        else if (tabStyle == 1) navBg.setColor(Color.argb(Math.min(40, effectiveCardAlpha()), 255, 255, 255));
-        else if (tabStyle == 2) navBg.setColor(Color.argb(235, 24, 24, 32));
-        else navBg.setColor(alphaColor(photoSkin ? Color.WHITE : curSkin.cardRgb));
+        if (tabStyle == 1) navBg.setColor(Color.argb(Math.min(40, effectiveCardAlpha()), 255, 255, 255));
+        else if (tabStyle == 2) navBg.setColor(Color.argb(Math.max(180, effectiveCardAlpha()), 24, 24, 32));
+        else navBg.setColor(alphaColor(blueWhite() || photoSkin ? Color.WHITE : curSkin.cardRgb));
         navBg.setStroke(Math.max(1, dp(1)), Color.argb(160, 255, 255, 255));
         navBar.setBackground(navBg);
         navBar.setPadding(dp(6), dp(6), dp(6), dp(8));
@@ -641,7 +644,7 @@ public class MainActivity extends Activity {
             if (blueWhite()) {
                 if (tab == i && !showArchive) b.setBackground(rounded(alphaColor(Color.rgb(219, 234, 254)), 16));
                 else b.setBackgroundColor(Color.TRANSPARENT);
-                b.setTextColor(tab == i && !showArchive ? BW_BLUE : Color.rgb(148, 163, 184));
+                b.setTextColor(tabStyle == 2 ? Color.WHITE : (tab == i && !showArchive ? BW_BLUE : Color.rgb(100, 116, 139)));
                 b.setShadowLayer(0, 0, 0, 0);
             } else if (tab == i && !showArchive) {
                 b.setBackground(rounded(alphaColor(curSkin.accent), 16)); b.setTextColor(Color.WHITE);
@@ -753,15 +756,7 @@ public class MainActivity extends Activity {
             root.addView(empty);
             return;
         }
-        // pinned / nearest big card
-        Event big = null;
-        for (Event e : list) if (e.pinned) { big = e; break; }
-        if (big == null && !list.isEmpty() && prefs().getBoolean("auto_pin", true)) big = list.get(0);
-        if (big != null && !blueWhite()) root.addView(bigCard(big));
-        if (prefs().getInt("home_layout", 0) == 1) {
-            for (Event e : list) root.addView(listRow(e));
-            return;
-        }
+        // v4.1: home is always the blue-top two-column white-card grid (user screenshot)
         // two-column grid
         for (int i = 0; i < list.size(); i += 2) {
             LinearLayout row = new LinearLayout(this);
@@ -783,33 +778,33 @@ public class MainActivity extends Activity {
         int color = COLORS[Math.abs(e.color) % COLORS.length];
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(glass(22));
-        card.setElevation(dp(blueWhite() ? 2 : 5));
+        GradientDrawable cardBg = new GradientDrawable(); cardBg.setColor(alphaColor(Color.WHITE)); cardBg.setCornerRadius(dp(12)); cardBg.setStroke(Math.max(1, dp(1)), Color.rgb(226,232,240)); card.setBackground(cardBg);
+        card.setElevation(dp(2));
         card.setLayoutParams(lpWeight());
 
         String verb = prefs().getBoolean("hide_affix", false) ? "" : (d == 0 ? "就是今天" : (d > 0 ? "还有" : "已经"));
-        TextView top = text((e.pinned ? "📌 " : "") + e.name + (d == 0 ? "" : verb), blueWhite() ? 17 : 15, Color.WHITE, true);
-        if (blueWhite()) top.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
+        TextView top = text((e.pinned ? "📌 " : "") + e.name + (d == 0 ? "" : verb), 17, Color.WHITE, true);
+        top.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
         top.setGravity(Gravity.CENTER);
-        top.setPadding(dp(6), dp(blueWhite() ? 10 : 8), dp(6), dp(blueWhite() ? 10 : 8));
+        top.setPadding(dp(6), dp(10), dp(6), dp(10));
         GradientDrawable td = new GradientDrawable();
         td.setColor(alphaColor(color));
-        float r = dp(blueWhite() ? 10 : 18);
+        float r = dp(12);
         td.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
         top.setBackground(td);
         card.addView(top);
 
-        TextView num = text(String.valueOf(Math.abs(d)), blueWhite() ? 58 : 52, blueWhite() ? Color.rgb(64, 64, 64) : curSkin.text, true); num.setLetterSpacing(-0.02f); num.setTypeface(numTypeface());
+        TextView num = text(String.valueOf(Math.abs(d)), 58, Color.rgb(64, 64, 64), true); num.setLetterSpacing(-0.02f); num.setTypeface(numTypeface());
         num.setGravity(Gravity.CENTER);
-        num.setPadding(0, dp(blueWhite() ? 16 : 10), 0, 0);
+        num.setPadding(0, dp(16), 0, 0);
         card.addView(num);
-        if (!blueWhite() || d == 0) {
+        if (d == 0) {
             TextView unit = text(d == 0 ? "🎉 就是今天" : "天", 13, curSkin.sub, false);
             unit.setGravity(Gravity.CENTER);
             card.addView(unit);
         }
         Calendar eff = effectiveDate(e);
-        if (blueWhite()) {
+        if (true) {
             TextView bottom = text(fmtShort(eff) + "\n" + lunarStr(eff), 12, Color.rgb(150, 150, 150), false);
             bottom.setTypeface(Typeface.create(Typeface.SERIF, Typeface.NORMAL));
             bottom.setGravity(Gravity.CENTER);
@@ -823,27 +818,6 @@ public class MainActivity extends Activity {
             blp.topMargin = dp(14);
             bottom.setLayoutParams(blp);
             card.addView(bottom);
-        } else {
-            TextView date = text(fmtShort(eff), 12, curSkin.sub, false);
-            date.setGravity(Gravity.CENTER);
-            date.setPadding(dp(4), dp(8), dp(4), 0);
-            card.addView(date);
-            TextView lunar = text(lunarStr(eff), 12, curSkin.sub, false);
-            lunar.setGravity(Gravity.CENTER);
-            lunar.setPadding(dp(4), 0, dp(4), dp(12));
-            card.addView(lunar);
-        }
-
-        int pct = progressPct(e);
-        if (pct >= 0 && !blueWhite()) {
-            ProgressBar pb = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
-            pb.setMax(100); pb.setProgress(pct);
-            LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(6));
-            plp.setMargins(dp(12), 0, dp(12), dp(4)); pb.setLayoutParams(plp);
-            card.addView(pb);
-            TextView pt = text("已过 " + pct + "%", 11, curSkin.sub, false);
-            pt.setGravity(Gravity.CENTER); pt.setPadding(0, 0, 0, dp(10));
-            card.addView(pt);
         }
         if (e.bgPath != null && !e.bgPath.isEmpty()) {
             try {
@@ -1585,7 +1559,7 @@ public class MainActivity extends Activity {
         sub.setLayoutParams(lpMatch(10)); root.addView(sub);
         Button refresh = btn(newsFetching ? "⏳ 正在拉取最新…" : "🔄 刷新热点（拉最新）", true, new Act() { public void run() { fetchNews(true); } });
         refresh.setLayoutParams(lpMatch(12)); root.addView(refresh);
-        String cache = getSharedPreferences("daoshuri", MODE_PRIVATE).getString("news_cache_v40", "");
+        String cache = getSharedPreferences("daoshuri", MODE_PRIVATE).getString("news_cache_v41", "");
         long ts = getSharedPreferences("daoshuri", MODE_PRIVATE).getLong("news_ts", 0);
         if (cache.isEmpty()) {
             TextView loading = text("正在拉取国内外最新热点…", 15, curSkin.sub, false);
@@ -1633,7 +1607,7 @@ public class MainActivity extends Activity {
         if (System.currentTimeMillis() - ts > 900000L) fetchNews(false);
     }
     private void renderNewsDetail() {
-        JSONObject o = newsDetail;
+        final JSONObject o = newsDetail;
         Button back = btn("‹ 返回热点", false, new Act() { public void run() { newsDetail = null; render(); } });
         back.setLayoutParams(lpMatch(12)); root.addView(back);
         LinearLayout card = new LinearLayout(this);
@@ -1641,7 +1615,9 @@ public class MainActivity extends Activity {
         card.setBackground(glass(20)); card.setElevation(dp(2));
         card.setPadding(dp(18), dp(18), dp(18), dp(18));
         card.setLayoutParams(lpMatch(12));
-        TextView tt = text(o.optString("title"), 21, curSkin.text, true);
+        boolean foreign = o.optBoolean("foreign");
+        boolean needZh = foreign && !o.optBoolean("bodyZh");
+        TextView tt = text(needZh && !o.optBoolean("titleZh") ? "国外热点" : o.optString("title"), 21, curSkin.text, true);
         tt.setLineSpacing(dp(3), 1.2f); card.addView(tt);
         TextView meta = text(o.optString("src") + "  ·  " + o.optString("date"), 12, curSkin.sub, false);
         meta.setPadding(0, dp(8), 0, dp(4)); card.addView(meta);
@@ -1655,18 +1631,36 @@ public class MainActivity extends Activity {
             card.addView(iv); loadImageInto(iv, img);
         }
         String body = o.optString("body");
-        if (o.optBoolean("foreign") && !o.optBoolean("bodyZh") && !body.isEmpty()) {
-            body = "正在翻译成中文，请稍候…";
-            final JSONObject fo = o; final String rawBody = o.optString("body");
+        if (needZh && !o.optBoolean("translating")) {
+            try { o.put("translating", true); } catch (Exception ignored) {}
+            final String rawTitle = o.optString("titleRaw", o.optString("title"));
+            final String rawBody = body.length() > 1800 ? body.substring(0, 1800) : body;
             new Thread(new Runnable() { public void run() {
-                String zh = translateZh(rawBody.length() > 1800 ? rawBody.substring(0, 1800) : rawBody);
-                try { fo.put("body", zh.equals(rawBody.length() > 1800 ? rawBody.substring(0, 1800) : rawBody) ? "（翻译暂时失败，以下为原文）\n" + zh : zh); fo.put("bodyZh", true); } catch (Exception ignored) {}
-                new Handler(Looper.getMainLooper()).post(new Runnable() { public void run() { if (newsDetail == fo) render(); } });
+                String zhTitle = o.optBoolean("titleZh") ? o.optString("title") : translateZh(rawTitle);
+                String zhBody = rawBody.isEmpty() ? "" : translateZh(rawBody);
+                try {
+                    o.put("translating", false);
+                    if (zhTitle != null) { o.put("title", zhTitle); o.put("titleZh", true); }
+                    if (zhBody != null && !zhBody.isEmpty()) { o.put("body", zhBody); o.put("bodyZh", true); }
+                    else o.put("bodyZh", false);
+                } catch (Exception ignored) {}
+                new Handler(Looper.getMainLooper()).post(new Runnable() { public void run() { if (newsDetail == o) render(); } });
             } }).start();
-        } else if (body.isEmpty()) body = o.optString("desc");
-        if (body.isEmpty()) body = "该来源未提供正文摘要。";
-        TextView bv = text(body, 15, curSkin.text, false);
+        }
+        String show;
+        if (foreign && !o.optBoolean("bodyZh")) {
+            show = o.optBoolean("translating") ? "正在翻译成中文，请稍候…"
+                    : "翻译暂时没成功，点下面按钮重试。";
+        } else {
+            show = body.isEmpty() ? o.optString("desc") : body;
+            if (show.isEmpty()) show = "该来源未提供正文摘要。";
+        }
+        TextView bv = text(show, 15, curSkin.text, false);
         bv.setLineSpacing(dp(4), 1.35f); card.addView(bv);
+        if (foreign && !o.optBoolean("bodyZh") && !o.optBoolean("translating")) {
+            Button retry = btn("重新翻译成中文", true, new Act() { public void run() { render(); } });
+            retry.setLayoutParams(lpMatch(8)); card.addView(retry);
+        }
         TextView src = text("来源：" + o.optString("src") + "（应用内阅读）", 12, curSkin.sub, false);
         src.setPadding(0, dp(16), 0, 0); card.addView(src);
         root.addView(card);
@@ -1714,9 +1708,12 @@ public class MainActivity extends Activity {
                                 o.put("date", cnDate(xmlTag(item, "pubDate")));
                                 o.put("foreign", idx >= 2);
                                 if (idx >= 2) {
-                                    title = translateZh(title);
-                                    desc = translateZh(desc.length() > 400 ? desc.substring(0, 400) : desc);
-                                    o.put("title", title);
+                                    o.put("titleRaw", title);
+                                    String zhTitle = translateZh(title);
+                                    // never show English in list; detail page retries translation
+                                    o.put("title", zhTitle == null ? "国外热点 · 点开翻译成中文" : zhTitle);
+                                    o.put("titleZh", zhTitle != null);
+                                    desc = ""; // translated on detail open, saves translation quota
                                 }
                                 o.put("desc", desc.length() > 400 ? desc.substring(0, 400) : desc);
                                 o.put("body", body.length() > 3000 ? body.substring(0, 3000) : body);
@@ -1743,7 +1740,7 @@ public class MainActivity extends Activity {
                 newsFetching = false;
                 if (out.length() > 0) {
                     getSharedPreferences("daoshuri", MODE_PRIVATE).edit()
-                            .putString("news_cache_v40", out.toString())
+                            .putString("news_cache_v41", out.toString())
                             .putLong("news_ts", System.currentTimeMillis()).apply();
                     final int n = out.length();
                     new Handler(Looper.getMainLooper()).post(new Runnable() {
@@ -1818,22 +1815,71 @@ public class MainActivity extends Activity {
         int han = 0, letters = 0;
         for (char c : text.toCharArray()) { if (c >= 0x4E00 && c <= 0x9FFF) han++; else if (Character.isLetter(c)) letters++; }
         if (han > letters) return text;
+        String cacheKey = "tr_" + sha256Hex(text).substring(0, 24);
+        String cached = prefs().getString(cacheKey, "");
+        if (!cached.isEmpty()) return cached;
         StringBuilder out = new StringBuilder();
         for (String para : text.split("\n")) {
             if (para.trim().isEmpty()) { out.append("\n"); continue; }
             int i = 0;
             while (i < para.length()) {
-                int end = Math.min(para.length(), i + 420);
+                int end = Math.min(para.length(), i + 380);
                 String chunk = para.substring(i, end);
-                String zh = translateChunk(chunk);
-                out.append(zh == null ? chunk : zh);
+                String zh = null;
+                for (int attempt = 0; attempt < 2 && zh == null; attempt++) zh = translateChunk(chunk);
+                if (zh == null) return null; // caller shows Chinese retry prompt, never English
+                out.append(zh);
                 i = end;
             }
             out.append("\n");
         }
-        return out.toString().trim();
+        String result = out.toString().trim();
+        if (!result.isEmpty()) prefs().edit().putString(cacheKey, result).apply();
+        return result;
+    }
+    private String bingIg = "", bingKey = "", bingToken = "";
+    private synchronized boolean fetchBingToken(String host) {
+        try {
+            String html = httpGet("https://" + host + "/translator");
+            java.util.regex.Matcher m1 = java.util.regex.Pattern.compile("IG:\"([^\"]+)\"").matcher(html);
+            java.util.regex.Matcher m2 = java.util.regex.Pattern.compile("params_AbusePreventionHelper\\s*=\\s*\\[(\\d+),\"([^\"]+)\"").matcher(html);
+            if (m1.find() && m2.find()) { bingIg = m1.group(1); bingKey = m2.group(1); bingToken = m2.group(2); return true; }
+        } catch (Exception ignored) {}
+        return false;
+    }
+    private String translateBing(String chunk) {
+        String[] hosts = {"cn.bing.com", "www.bing.com"};
+        for (String host : hosts) {
+            try {
+                if (bingToken.isEmpty() && !fetchBingToken(host)) continue;
+                String form = "fromLang=en&to=zh-Hans&text=" + java.net.URLEncoder.encode(chunk, "UTF-8")
+                        + "&token=" + java.net.URLEncoder.encode(bingToken, "UTF-8") + "&key=" + bingKey;
+                String resp = httpPostForm("https://" + host + "/ttranslatev3?isVertical=1&IG=" + bingIg + "&IID=translator.5023.1", form);
+                JSONArray arr = new JSONArray(resp);
+                String t = arr.getJSONObject(0).getJSONArray("translations").getJSONObject(0).optString("text");
+                if (!t.isEmpty()) return t;
+            } catch (Exception e) { bingToken = ""; }
+        }
+        return null;
+    }
+    private String httpPostForm(String urlStr, String form) throws Exception {
+        HttpURLConnection c = (HttpURLConnection) new URL(urlStr).openConnection();
+        c.setConnectTimeout(10000); c.setReadTimeout(20000);
+        c.setRequestMethod("POST"); c.setDoOutput(true); c.setUseCaches(false);
+        c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36");
+        c.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
+        java.io.OutputStream os = c.getOutputStream();
+        os.write(form.getBytes("UTF-8")); os.close();
+        InputStream in = c.getInputStream();
+        BufferedReader r = new BufferedReader(new InputStreamReader(in, "UTF-8"));
+        StringBuilder sb = new StringBuilder(); String line;
+        while ((line = r.readLine()) != null) sb.append(line);
+        r.close();
+        return sb.toString();
     }
     private String translateChunk(String chunk) {
+        String bing = translateBing(chunk); // domestic-reachable first
+        if (bing != null) return bing;
         try {
             String u = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-CN&dt=t&q="
                     + java.net.URLEncoder.encode(chunk, "UTF-8");
@@ -1846,7 +1892,8 @@ public class MainActivity extends Activity {
             String u = "https://api.mymemory.translated.net/get?langpair=en|zh-CN&q="
                     + java.net.URLEncoder.encode(chunk, "UTF-8");
             String t = new JSONObject(httpGet(u)).getJSONObject("responseData").optString("translatedText");
-            if (!t.isEmpty() && !t.toUpperCase().contains("QUERY") && !t.toUpperCase().contains("INVALID")) return t;
+            String up = t.toUpperCase();
+            if (!t.isEmpty() && !up.contains("QUERY") && !up.contains("INVALID") && !up.contains("WARNING") && !up.contains("LIMIT")) return t;
         } catch (Exception ignored) {}
         return null;
     }
@@ -2476,13 +2523,19 @@ public class MainActivity extends Activity {
         final TextView alphaPreview = text("透明度预览 · 卡片/框效果", 15, Color.rgb(28,28,30), true);
         alphaPreview.setGravity(Gravity.CENTER);
         alphaPreview.setPadding(0, dp(14), 0, dp(14));
-        alphaPreview.setLayoutParams(lpMatch(4));
-        form.addView(alphaPreview);
+        LinearLayout alphaBacking = new LinearLayout(this);
+        alphaBacking.setBackground(new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+                new int[]{BW_BLUE, Color.rgb(124, 58, 237), Color.rgb(219, 39, 119)}));
+        alphaBacking.setPadding(dp(14), dp(14), dp(14), dp(14));
+        alphaPreview.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        alphaBacking.addView(alphaPreview);
+        alphaBacking.setLayoutParams(lpMatch(4));
+        form.addView(alphaBacking);
         SeekBar cardAlphaBar = new SeekBar(this);
         cardAlphaBar.setMax(255);
         cardAlphaBar.setProgress(effectiveCardAlpha());
         final Runnable refreshAlpha = new Runnable() { public void run() {
-            alphaLabel.setText("皮肤透明度（卡片/框，左全透明 → 右不透明）：" + effectiveCardAlpha());
+            alphaLabel.setText("皮肤透明度（左全透明 → 右不透明）：" + Math.round(effectiveCardAlpha() * 100 / 255f) + "%");
             GradientDrawable pd = new GradientDrawable();
             pd.setColor(alphaColor(blueWhite() ? Color.WHITE : curSkin.cardRgb));
             pd.setCornerRadius(dp(16));
@@ -2901,23 +2954,12 @@ public class MainActivity extends Activity {
     private void renderSettings() {
         TextView h = text("⚙️ 设置", 20, curSkin.text, true);
         h.setPadding(0, dp(14), 0, dp(10)); root.addView(h);
-        final String[] uiStyles = {"玻璃皮肤风", "蓝白卡片风"};
-        root.addView(settingRow("界面风格", uiStyles[prefs().getInt("ui_style", 1)], new Act() {
-            public void run() {
-                new AlertDialog.Builder(MainActivity.this).setTitle("界面风格")
-                        .setSingleChoiceItems(uiStyles, prefs().getInt("ui_style", 1), new DialogInterface.OnClickListener() {
-                            public void onClick(DialogInterface d, int w) { d.dismiss(); setUiStyle(w); }
-                        }).setNegativeButton("取消", null).show();
-            } }));
         final String[] tabStyles = {"白色底部", "透明", "深色"};
         root.addView(settingRow("Tab栏样式", tabStyles[prefs().getInt("tab_style", 0)], new Act() {
             public void run() { chooseSetting("Tab栏样式", tabStyles, "tab_style", 0); } }));
         final String[] fonts = {"默认粗体", "宋体衬线", "等宽数字", "细体轻盈"};
         root.addView(settingRow("倒数字体", fonts[prefs().getInt("num_font", 0)], new Act() {
             public void run() { chooseSetting("倒数字体", fonts, "num_font", 0); } }));
-        final String[] layouts = {"卡片模式", "列表模式"};
-        root.addView(settingRow("首页布局", layouts[prefs().getInt("home_layout", 0)], new Act() {
-            public void run() { chooseSetting("首页布局", layouts, "home_layout", 0); } }));
         root.addView(settingRow("排序方式", SORT_NAMES[sortMode], new Act() {
             public void run() {
                 new AlertDialog.Builder(MainActivity.this).setTitle("排序方式")
@@ -2927,8 +2969,6 @@ public class MainActivity extends Activity {
                             }
                         }).setNegativeButton("取消", null).show();
             } }));
-        root.addView(settingRow("自动置顶近期事件", prefs().getBoolean("auto_pin", true) ? "开" : "关", new Act() {
-            public void run() { toggleSetting("auto_pin", true); } }));
         root.addView(settingRow("隐藏「还有/已经」前后缀", prefs().getBoolean("hide_affix", false) ? "开" : "关", new Act() {
             public void run() { toggleSetting("hide_affix", false); } }));
         final String[] hours = {"早上8点", "早上9点", "中午12点", "晚上8点"};
@@ -2956,17 +2996,6 @@ public class MainActivity extends Activity {
         // ---- v3.4 mainstream settings ----
         TextView h2 = text("通用", 17, curSkin.text, true);
         h2.setPadding(0, dp(16), 0, dp(8)); root.addView(h2);
-        final String[] darkModes = {"跟随系统", "浅色", "深色"};
-        root.addView(settingRow("深色模式", darkModes[prefs().getInt("dark_mode", 0)], new Act() {
-            public void run() {
-                new AlertDialog.Builder(MainActivity.this).setTitle("深色模式")
-                        .setSingleChoiceItems(darkModes, prefs().getInt("dark_mode", 0), new DialogInterface.OnClickListener() {
-                            public void onClick(DialogInterface d, int w) {
-                                prefs().edit().putInt("dark_mode", w).apply(); d.dismiss();
-                                loadSkin(); applyBackground(); render();
-                            }
-                        }).setNegativeButton("取消", null).show();
-            } }));
         final String[] fontSizes = {"小", "标准", "大", "特大"};
         root.addView(settingRow("字体大小", fontSizes[prefs().getInt("font_size", 1)], new Act() {
             public void run() { chooseSetting("字体大小", fontSizes, "font_size", 1); } }));
@@ -3009,7 +3038,7 @@ public class MainActivity extends Activity {
                 .setPositiveButton("清除", new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface d, int w) {
                         deleteDir(getCacheDir());
-                        prefs().edit().remove("news_cache").remove("news_cache_time").apply();
+                        prefs().edit().remove("news_cache").remove("news_cache_time").remove("news_cache_v40").remove("news_cache_v41").remove("news_ts").apply();
                         cachedBg = null; cachedBgStamp = -1;
                         Toast.makeText(MainActivity.this, "缓存已清除", Toast.LENGTH_SHORT).show();
                         render();
