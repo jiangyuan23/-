@@ -1,6 +1,6 @@
 {
-  "versionCode": 61,
-  "versionName": "8.4",
-  "changelog": "v8.4：换肤页优化：主题区可完整滚动、底部按钮不遮内容；「应用主题/保存为我的主题」跟随当前选中主题配色；选中主题加粗描边+大勾选标记、主题卡变矮；返回箭头移到左上角与标题一行。",
+  "versionCode": 62,
+  "versionName": "8.5",
+  "changelog": "v8.5：首页下方今日卡保留（今天日期、星期、农历、距离最近事件），去掉桌宠及喂食/玩耍/心情；添加页优化：顶栏跟主题底色并去掉重复保存、公历/农历分段与分隔线跟主题、目标日整行可点并显示星期农历与天数预览、名称自动聚焦。",
   "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
