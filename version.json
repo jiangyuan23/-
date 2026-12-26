@@ -1,6 +1,6 @@
 {
-  "versionCode": 28,
-  "versionName": "5.1",
-  "changelog": "v5.1：单位分钟、提醒30/7/1/当天/自定义、导入系统日历去重可撤销、自然日计算说明；含模板/置顶/只读分享/快速新增。",
+  "versionCode": 29,
+  "versionName": "5.2",
+  "changelog": "v5.2：周期算法明确（每周/每月/每年/农历每年）；每月固定日无该日可选提前月末或顺延下月1日；首页排序默认按日期，可选置顶优先。",
   "download_url": "https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
