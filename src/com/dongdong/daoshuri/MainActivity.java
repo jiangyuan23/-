@@ -51,6 +51,8 @@ import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.security.MessageDigest;
+import java.security.SecureRandom;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -75,10 +77,10 @@ public class MainActivity extends Activity {
     private static final String[] COLOR_NAMES = {"蓝色", "橙色", "红色", "绿色", "紫色", "粉色", "天蓝", "深橙"};
     private static final String[] WEEK = {"星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"};
 
-    static final int VERSION_CODE = 7;
-    static final String VERSION_NAME = "3.0";
+    static final int VERSION_CODE = 8;
+    static final String VERSION_NAME = "3.1";
     static final String UPDATE_URL = "https://raw.githubusercontent.com/jiangyuan23/-/main/version.json";
-    static final String CHANGELOG = "v3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/IT之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
+    static final String CHANGELOG = "v3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/IT之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
 
     private final ArrayList<Event> events = new ArrayList<Event>();
     private final ArrayList<String> categories = new ArrayList<String>();
@@ -95,6 +97,7 @@ public class MainActivity extends Activity {
     private boolean showCalendar = false;
     private boolean showArchive = false;
     private int calYear, calMonth;
+    private String currentAccount = ""; // empty = guest
     private static final int REQ_PICK_IMAGE = 42;
 
     // ---- Skin ----
@@ -818,18 +821,20 @@ public class MainActivity extends Activity {
         profile.setBackground(glass(20));
         profile.setPadding(dp(18), dp(20), dp(18), dp(20));
         profile.setLayoutParams(lpMatch(14));
-        TextView avatar = text("东", 30, Color.WHITE, true);
+        String displayName = currentAccount.isEmpty() ? "东东" : currentAccount;
+        TextView avatar = text(displayName.substring(0, 1), 30, Color.WHITE, true);
         avatar.setGravity(Gravity.CENTER);
         avatar.setBackground(rounded(curSkin.accent, 36));
         avatar.setLayoutParams(new LinearLayout.LayoutParams(dp(72), dp(72)));
         profile.addView(avatar);
-        TextView name = text("东东", 20, curSkin.text, true);
+        TextView name = text(currentAccount.isEmpty() ? "东东（游客）" : currentAccount, 20, curSkin.text, true);
         name.setPadding(0, dp(10), 0, 0);
         profile.addView(name);
-        TextView info = text("共 " + countIn(null) + " 个日子 · " + categories.size() + " 个倒数本 · 皮肤：" + skinName(), 13, curSkin.sub, false);
+        TextView info = text((currentAccount.isEmpty() ? "游客模式 · " : "本地账号 · ") + "共 " + countIn(null) + " 个日子 · " + categories.size() + " 个倒数本 · 皮肤：" + skinName(), 13, curSkin.sub, false);
         info.setPadding(0, dp(4), 0, 0);
         profile.addView(info);
         root.addView(profile);
+        renderAccountSection();
 
         Button skin = btn("🎨 换皮肤（当前：" + skinName() + "）", false, new Act() { public void run() { showSkinPicker(); } });
         skin.setLayoutParams(lpMatch(10)); root.addView(skin);
@@ -862,6 +867,199 @@ public class MainActivity extends Activity {
         });
         log.setLayoutParams(lpWeight()); urow.addView(log);
         root.addView(urow);
+    }
+
+    // ---- local accounts (v3.1) ----
+    private String sha256Hex(String input) {
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            byte[] d = md.digest(input.getBytes("UTF-8"));
+            StringBuilder sb = new StringBuilder();
+            for (byte b : d) sb.append(String.format(Locale.US, "%02x", b));
+            return sb.toString();
+        } catch (Exception e) { return ""; }
+    }
+    private String dataPrefix() {
+        if (currentAccount == null || currentAccount.isEmpty()) return "";
+        return "acct_" + sha256Hex(currentAccount).substring(0, 16) + "_";
+    }
+    private JSONArray accounts() {
+        try { return new JSONArray(getSharedPreferences("daoshuri", MODE_PRIVATE).getString("accounts", "[]")); }
+        catch (Exception e) { return new JSONArray(); }
+    }
+    private JSONObject findAccount(String name) {
+        JSONArray arr = accounts();
+        for (int i = 0; i < arr.length(); i++) {
+            JSONObject o = arr.optJSONObject(i);
+            if (o != null && name.equals(o.optString("name"))) return o;
+        }
+        return null;
+    }
+    private String hashPassword(String salt, String password) {
+        String h = salt + ":" + password;
+        for (int i = 0; i < 10000; i++) h = sha256Hex(h);
+        return h;
+    }
+    private boolean verifyPassword(JSONObject acct, String password) {
+        return acct != null && hashPassword(acct.optString("salt"), password).equals(acct.optString("hash"));
+    }
+    private void setCurrentAccount(String name) {
+        currentAccount = name;
+        getSharedPreferences("daoshuri", MODE_PRIVATE).edit().putString("current_account", name).apply();
+        filterCategory = null; searchQuery = "";
+        load(); render();
+    }
+    private void renderAccountSection() {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        if (currentAccount.isEmpty()) {
+            Button login = btn("🔑 登录", true, new Act() { public void run() { showAuthDialog(false); } });
+            login.setLayoutParams(lpWeight()); row.addView(login);
+            Button reg = btn("📝 注册账号", false, new Act() { public void run() { showAuthDialog(true); } });
+            reg.setLayoutParams(lpWeight()); row.addView(reg);
+        } else {
+            Button sw = btn("🔄 切换账号", false, new Act() { public void run() { showSwitchDialog(); } });
+            sw.setLayoutParams(lpWeight()); row.addView(sw);
+            Button out = btn("🚪 退出登录", false, new Act() {
+                public void run() {
+                    save();
+                    setCurrentAccount("");
+                    Toast.makeText(MainActivity.this, "已退出，回到游客模式（游客数据还在）", Toast.LENGTH_LONG).show();
+                }
+            });
+            out.setLayoutParams(lpWeight()); row.addView(out);
+        }
+        row.setLayoutParams(lpMatch(10));
+        root.addView(row);
+        LinearLayout row2 = new LinearLayout(this);
+        row2.setOrientation(LinearLayout.HORIZONTAL);
+        Button qq = btn("QQ 登录", false, new Act() { public void run() { showThirdPartyInfo("QQ"); } });
+        qq.setLayoutParams(lpWeight()); row2.addView(qq);
+        Button wx = btn("微信登录", false, new Act() { public void run() { showThirdPartyInfo("微信"); } });
+        wx.setLayoutParams(lpWeight()); row2.addView(wx);
+        row2.setLayoutParams(lpMatch(10));
+        root.addView(row2);
+        TextView note = text("QQ / 微信登录待腾讯开放平台申请 AppID 后接入，现在先用本地账号。", 12, curSkin.sub, false);
+        note.setGravity(Gravity.CENTER);
+        note.setPadding(0, 0, 0, dp(12));
+        root.addView(note);
+    }
+    private void showThirdPartyInfo(String platform) {
+        new AlertDialog.Builder(this).setTitle(platform + "登录")
+                .setMessage(platform + "登录还没接通：需要先在腾讯开放平台申请应用、审核通过拿到 AppID（微信移动应用还要企业认证），拿到后我再把真正的" + platform + "授权登录接进来。\n\n现在请先用本地账号注册登录，数据一样保存在本机。")
+                .setPositiveButton("知道了", null).show();
+    }
+    private void showAuthDialog(final boolean register) {
+        LinearLayout form = new LinearLayout(this);
+        form.setOrientation(LinearLayout.VERTICAL);
+        form.setPadding(dp(20), dp(10), dp(20), dp(10));
+        final EditText nameIn = new EditText(this);
+        nameIn.setHint("昵称（账号名）");
+        form.addView(nameIn);
+        final EditText pwdIn = new EditText(this);
+        pwdIn.setHint("密码（至少4位）");
+        pwdIn.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        form.addView(pwdIn);
+        final EditText pwd2In = new EditText(this);
+        if (register) {
+            pwd2In.setHint("再输一次密码");
+            pwd2In.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+            form.addView(pwd2In);
+            form.addView(text("账号只存在这台手机上，密码加盐哈希保存、不存明文。首个注册账号会自动继承现在的游客数据，游客数据本身也保留。", 12, Color.GRAY, false));
+        }
+        new AlertDialog.Builder(this).setTitle(register ? "注册本地账号" : "登录")
+                .setView(form)
+                .setNegativeButton("取消", null)
+                .setPositiveButton(register ? "注册并登录" : "登录", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) {
+                        String name = nameIn.getText().toString().trim();
+                        String pwd = pwdIn.getText().toString();
+                        if (register) doRegister(name, pwd, pwd2In.getText().toString());
+                        else doLogin(name, pwd);
+                    }
+                }).show();
+    }
+    private void doRegister(String name, String pwd, String pwd2) {
+        if (name.isEmpty() || name.length() > 20) { Toast.makeText(this, "昵称填 1-20 个字", Toast.LENGTH_LONG).show(); return; }
+        if (pwd.length() < 4) { Toast.makeText(this, "密码至少 4 位", Toast.LENGTH_LONG).show(); return; }
+        if (!pwd.equals(pwd2)) { Toast.makeText(this, "两次密码不一样", Toast.LENGTH_LONG).show(); return; }
+        if (findAccount(name) != null) { Toast.makeText(this, "这个昵称已经注册过了，换一个或直接登录", Toast.LENGTH_LONG).show(); return; }
+        try {
+            save(); // persist current (guest) data before switching namespace
+            JSONArray arr = accounts();
+            boolean firstAccount = arr.length() == 0;
+            byte[] saltBytes = new byte[16];
+            new SecureRandom().nextBytes(saltBytes);
+            StringBuilder salt = new StringBuilder();
+            for (byte b : saltBytes) salt.append(String.format(Locale.US, "%02x", b));
+            JSONObject o = new JSONObject();
+            o.put("name", name); o.put("salt", salt.toString());
+            o.put("hash", hashPassword(salt.toString(), pwd));
+            o.put("created", System.currentTimeMillis());
+            arr.put(o);
+            SharedPreferences sp = getSharedPreferences("daoshuri", MODE_PRIVATE);
+            SharedPreferences.Editor ed = sp.edit().putString("accounts", arr.toString());
+            if (firstAccount) {
+                // inherit guest data (copy, guest originals kept)
+                String prefix = "acct_" + sha256Hex(name).substring(0, 16) + "_";
+                String[] keys = {"events", "categories", "tool_subs", "tool_ledger", "tool_gift"};
+                for (String k : keys) {
+                    String v = sp.getString(k, null);
+                    if (v != null) ed.putString(prefix + k, v);
+                }
+            }
+            ed.apply();
+            setCurrentAccount(name);
+            Toast.makeText(this, firstAccount ? "注册成功，已登录并继承游客数据" : "注册成功，已登录（新账号数据独立）", Toast.LENGTH_LONG).show();
+        } catch (Exception e) {
+            Toast.makeText(this, "注册失败，再试一次", Toast.LENGTH_LONG).show();
+        }
+    }
+    private void doLogin(String name, String pwd) {
+        JSONObject acct = findAccount(name);
+        if (acct == null) { Toast.makeText(this, "没有这个账号，先注册", Toast.LENGTH_LONG).show(); return; }
+        if (!verifyPassword(acct, pwd)) { Toast.makeText(this, "密码不对", Toast.LENGTH_LONG).show(); return; }
+        save();
+        setCurrentAccount(name);
+        Toast.makeText(this, "欢迎回来，" + name, Toast.LENGTH_SHORT).show();
+    }
+    private void showSwitchDialog() {
+        JSONArray arr = accounts();
+        final ArrayList<String> names = new ArrayList<String>();
+        for (int i = 0; i < arr.length(); i++) {
+            JSONObject o = arr.optJSONObject(i);
+            if (o != null && !currentAccount.equals(o.optString("name"))) names.add(o.optString("name"));
+        }
+        if (names.isEmpty()) {
+            new AlertDialog.Builder(this).setTitle("切换账号")
+                    .setMessage("还没有其他账号。可以退出后注册新账号，或直接注册一个新账号切换过去。")
+                    .setNegativeButton("取消", null)
+                    .setPositiveButton("注册新账号", new DialogInterface.OnClickListener() {
+                        public void onClick(DialogInterface d, int w) { showAuthDialog(true); }
+                    }).show();
+            return;
+        }
+        String[] items = names.toArray(new String[names.size()]);
+        new AlertDialog.Builder(this).setTitle("切换到哪个账号？")
+                .setItems(items, new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int which) {
+                        final String target = names.get(which);
+                        LinearLayout form = new LinearLayout(MainActivity.this);
+                        form.setOrientation(LinearLayout.VERTICAL);
+                        form.setPadding(dp(20), dp(10), dp(20), dp(10));
+                        final EditText pwdIn = new EditText(MainActivity.this);
+                        pwdIn.setHint("输入「" + target + "」的密码");
+                        pwdIn.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+                        form.addView(pwdIn);
+                        new AlertDialog.Builder(MainActivity.this).setTitle("切换账号")
+                                .setView(form).setNegativeButton("取消", null)
+                                .setPositiveButton("切换", new DialogInterface.OnClickListener() {
+                                    public void onClick(DialogInterface dd, int w) {
+                                        doLogin(target, pwdIn.getText().toString());
+                                    }
+                                }).show();
+                    }
+                }).show();
     }
 
     private void pickPhoto() {
@@ -1345,7 +1543,7 @@ public class MainActivity extends Activity {
                 }).show();
     }
     private JSONArray toolData(String key) {
-        try { return new JSONArray(getSharedPreferences("daoshuri", MODE_PRIVATE).getString("tool_" + key, "[]")); }
+        try { return new JSONArray(getSharedPreferences("daoshuri", MODE_PRIVATE).getString(dataPrefix() + "tool_" + key, "[]")); }
         catch (Exception e) { return new JSONArray(); }
     }
     private void toolList(final String key, final String title, String hint1, String hint2, final boolean monthly) {
@@ -1385,7 +1583,7 @@ public class MainActivity extends Activity {
                     o.put("name", n); o.put("amount", amt);
                     o.put("date", new SimpleDateFormat("M月d日", Locale.CHINA).format(new java.util.Date()));
                     arr.put(o);
-                    getSharedPreferences("daoshuri", MODE_PRIVATE).edit().putString("tool_" + key, arr.toString()).apply();
+                    getSharedPreferences("daoshuri", MODE_PRIVATE).edit().putString(dataPrefix() + "tool_" + key, arr.toString()).apply();
                 } catch (Exception ignored) {}
                 in1.setText(""); in2.setText(""); refresh.run();
             }
@@ -1393,7 +1591,7 @@ public class MainActivity extends Activity {
         form.addView(add);
         Button clear = btn("清空全部", false, new Act() {
             public void run() {
-                getSharedPreferences("daoshuri", MODE_PRIVATE).edit().putString("tool_" + key, "[]").apply();
+                getSharedPreferences("daoshuri", MODE_PRIVATE).edit().putString(dataPrefix() + "tool_" + key, "[]").apply();
                 refresh.run();
             }
         });
@@ -1878,15 +2076,16 @@ public class MainActivity extends Activity {
     private void load() {
         events.clear(); categories.clear();
         SharedPreferences sp = getSharedPreferences("daoshuri", MODE_PRIVATE);
+        currentAccount = sp.getString("current_account", "");
         try {
-            JSONArray cats = new JSONArray(sp.getString("categories", "[]"));
+            JSONArray cats = new JSONArray(sp.getString(dataPrefix() + "categories", "[]"));
             for (int i = 0; i < cats.length(); i++) categories.add(cats.getString(i));
         } catch (Exception ignored) {}
         if (categories.isEmpty()) {
             categories.add("生活"); categories.add("工作"); categories.add("纪念日");
         }
         try {
-            JSONArray arr = new JSONArray(sp.getString("events", "[]"));
+            JSONArray arr = new JSONArray(sp.getString(dataPrefix() + "events", "[]"));
             for (int i = 0; i < arr.length(); i++) {
                 JSONObject o = arr.getJSONObject(i);
                 Event e = new Event();
@@ -1911,7 +2110,7 @@ public class MainActivity extends Activity {
             JSONArray cats = new JSONArray();
             for (String c : categories) cats.put(c);
             getSharedPreferences("daoshuri", MODE_PRIVATE).edit()
-                    .putString("categories", cats.toString()).apply();
+                    .putString(dataPrefix() + "categories", cats.toString()).apply();
         } catch (Exception ignored) {}
     }
     private void save() {
@@ -1927,7 +2126,7 @@ public class MainActivity extends Activity {
                 arr.put(o);
             }
             getSharedPreferences("daoshuri", MODE_PRIVATE).edit()
-                    .putString("events", arr.toString()).apply();
+                    .putString(dataPrefix() + "events", arr.toString()).apply();
             saveCategories();
         } catch (Exception ex) {
             Toast.makeText(this, "保存失败", Toast.LENGTH_SHORT).show();

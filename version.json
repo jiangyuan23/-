@@ -1,6 +1,6 @@
 {
-  "versionCode": 7,
-  "versionName": "3.0",
-  "changelog": "v3.0大更新：纪念日氛围横幅、热点新闻页、工具箱分类（图像/生活/学习/影音工具）。",
+  "versionCode": 8,
+  "versionName": "3.1",
+  "changelog": "v3.1：新增本地账号注册登录（注册/登录/退出/切换账号，密码加盐哈希存本机；游客数据保留，首个账号继承游客数据，各账号数据隔离）；QQ/微信登录预留，待腾讯开放平台申请AppID后接入。",
   "download_url": "https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
