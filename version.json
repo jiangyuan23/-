@@ -1,6 +1,6 @@
 {
-  "versionCode": 51,
-  "versionName": "7.4",
-  "changelog": "v7.4：日历加上农历：每格下方显示完整农历月日小字（如冬月十九），选中日详情显示农历干支年月日。",
+  "versionCode": 52,
+  "versionName": "7.5",
+  "changelog": "v7.5：日历农历改回简洁版（每格只显示农历日如十九，初一显示月名如冬月）；主页加今日提醒条（今日日期、农历与离最近事件还有几天）。",
   "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
