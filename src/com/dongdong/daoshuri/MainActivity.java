@@ -77,10 +77,10 @@ public class MainActivity extends Activity {
     private static final String[] COLOR_NAMES = {"蓝色", "橙色", "红色", "绿色", "紫色", "粉色", "天蓝", "深橙"};
     private static final String[] WEEK = {"星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"};
 
-    static final int VERSION_CODE = 8;
-    static final String VERSION_NAME = "3.1";
+    static final int VERSION_CODE = 9;
+    static final String VERSION_NAME = "3.2";
     static final String UPDATE_URL = "https://raw.githubusercontent.com/jiangyuan23/-/main/version.json";
-    static final String CHANGELOG = "v3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/IT之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
+    static final String CHANGELOG = "v3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/IT之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
 
     private final ArrayList<Event> events = new ArrayList<Event>();
     private final ArrayList<String> categories = new ArrayList<String>();
@@ -109,13 +109,13 @@ public class MainActivity extends Activity {
     }
     private static int rgb(int r, int g, int b) { return Color.rgb(r, g, b); }
     private static final Skin[] SKINS = {
-            new Skin("苹果通透", rgb(219,234,254), rgb(237,233,254), rgb(252,231,243), rgb(0,122,255), rgb(255,255,255), rgb(28,28,30), rgb(99,99,102), 68, 24),
+            new Skin("苹果通透", rgb(219,234,254), rgb(237,233,254), rgb(252,231,243), rgb(0,122,255), rgb(255,255,255), rgb(28,28,30), rgb(72,72,78), 68, 24),
             new Skin("深邃黑玻璃", rgb(8,10,24), rgb(28,28,48), rgb(10,40,60), rgb(10,132,255), rgb(40,42,58), rgb(245,245,247), rgb(174,174,178), 68, 24),
-            new Skin("樱花粉", rgb(255,228,238), rgb(255,205,226), rgb(255,240,245), rgb(255,45,120), rgb(255,255,255), rgb(60,20,40), rgb(160,90,120), 68, 26),
-            new Skin("海洋蓝", rgb(186,230,253), rgb(125,211,252), rgb(224,242,254), rgb(2,132,199), rgb(255,255,255), rgb(8,47,73), rgb(70,110,140), 68, 22),
-            new Skin("落日橙", rgb(255,237,213), rgb(254,215,170), rgb(254,226,226), rgb(234,88,12), rgb(255,255,255), rgb(67,20,7), rgb(160,100,70), 68, 22),
-            new Skin("薄荷绿", rgb(209,250,229), rgb(167,243,208), rgb(236,253,245), rgb(5,68,105), rgb(255,255,255), rgb(6,50,38), rgb(80,130,110), 150, 22),
-            new Skin("紫梦幻", rgb(237,233,254), rgb(221,214,254), rgb(250,232,255), rgb(124,58,237), rgb(255,255,255), rgb(46,16,101), rgb(120,100,160), 68, 26),
+            new Skin("樱花粉", rgb(255,228,238), rgb(255,205,226), rgb(255,240,245), rgb(255,45,120), rgb(255,255,255), rgb(60,20,40), rgb(128,62,92), 68, 26),
+            new Skin("海洋蓝", rgb(186,230,253), rgb(125,211,252), rgb(224,242,254), rgb(2,132,199), rgb(255,255,255), rgb(8,47,73), rgb(45,85,115), 68, 22),
+            new Skin("落日橙", rgb(255,237,213), rgb(254,215,170), rgb(254,226,226), rgb(234,88,12), rgb(255,255,255), rgb(67,20,7), rgb(128,72,42), 68, 22),
+            new Skin("薄荷绿", rgb(209,250,229), rgb(167,243,208), rgb(236,253,245), rgb(5,68,105), rgb(255,255,255), rgb(6,50,38), rgb(52,102,82), 150, 22),
+            new Skin("紫梦幻", rgb(237,233,254), rgb(221,214,254), rgb(250,232,255), rgb(124,58,237), rgb(255,255,255), rgb(46,16,101), rgb(92,72,138), 68, 26),
     };
     private static final int[] PALETTE = {
             rgb(219,234,254), rgb(186,230,253), rgb(209,250,229), rgb(254,249,195),
@@ -127,6 +127,8 @@ public class MainActivity extends Activity {
     private int skinIndex = 0;
     private boolean photoSkin = false;
     private int overlayAlpha = 25;
+    private int cardAlpha = -1; // -1 auto, else 0-255 user slider
+    private Bitmap cachedBg; private long cachedBgStamp = -1;
 
     private String skinName() {
         if (photoSkin) return "相册图片";
@@ -139,6 +141,7 @@ public class MainActivity extends Activity {
         skinIndex = sp.getInt("skin_index", 0);
         photoSkin = sp.getBoolean("photo_skin", false);
         overlayAlpha = sp.getInt("overlay_alpha", 25);
+        cardAlpha = sp.getInt("card_alpha", -1);
         if (!sp.getBoolean("overlay_v21", false)) { if (overlayAlpha >= 90) overlayAlpha = 25; sp.edit().putInt("overlay_alpha", overlayAlpha).putBoolean("overlay_v21", true).apply(); }
         if (skinIndex == 7) {
             int b1 = sp.getInt("custom_bg1", SKINS[0].bg1);
@@ -148,7 +151,7 @@ public class MainActivity extends Activity {
             int r = sp.getInt("custom_radius", 24);
             boolean dark = isDark(b1) && isDark(b2);
             curSkin = new Skin("我的皮肤", b1, b2, b2, ac, dark ? rgb(40,42,58) : rgb(255,255,255),
-                    dark ? rgb(245,245,247) : rgb(28,28,30), dark ? rgb(174,174,178) : rgb(99,99,102), al, r);
+                    dark ? rgb(245,245,247) : rgb(28,28,30), dark ? rgb(174,174,178) : rgb(72,72,78), al, r);
         } else {
             if (skinIndex < 0 || skinIndex >= SKINS.length) skinIndex = 0;
             curSkin = SKINS[skinIndex];
@@ -177,22 +180,37 @@ public class MainActivity extends Activity {
         frame.setBackground(bg);
     }
 
-    /** Decode at full screen resolution (no blur): sample only down to display size, keep quality. */
+    /** Original-resolution decode: center-crop region at native pixels (no downscale/blur/stretch). */
     private Bitmap decodeHighRes(File f) {
         try {
+            long stamp = f.lastModified() ^ f.length();
+            if (cachedBg != null && cachedBgStamp == stamp) return cachedBg;
+            android.graphics.BitmapRegionDecoder dec =
+                    android.graphics.BitmapRegionDecoder.newInstance(f.getAbsolutePath(), false);
+            int w = dec.getWidth(), h = dec.getHeight();
+            int tw = Math.max(1, getResources().getDisplayMetrics().widthPixels);
+            int th = Math.max(1, getResources().getDisplayMetrics().heightPixels);
+            float target = (float) tw / th;
+            int cw = w, ch = h;
+            if ((float) w / h > target) cw = Math.max(1, (int) (h * target));
+            else ch = Math.max(1, (int) (w / target));
+            // Safety cap only for extreme panoramas to avoid OOM; normal photos stay native.
             BitmapFactory.Options o = new BitmapFactory.Options();
-            o.inJustDecodeBounds = true;
-            BitmapFactory.decodeFile(f.getAbsolutePath(), o);
-            int tw = getResources().getDisplayMetrics().widthPixels;
-            int th = getResources().getDisplayMetrics().heightPixels;
-            int sample = 1;
-            while (o.outWidth / (sample * 2) >= tw && o.outHeight / (sample * 2) >= th) sample *= 2;
-            BitmapFactory.Options o2 = new BitmapFactory.Options();
-            o2.inSampleSize = sample;
-            o2.inPreferredConfig = Bitmap.Config.ARGB_8888;
-            o2.inDither = false;
-            return BitmapFactory.decodeFile(f.getAbsolutePath(), o2);
-        } catch (Exception e) { return null; }
+            o.inPreferredConfig = Bitmap.Config.ARGB_8888;
+            o.inDither = false;
+            o.inSampleSize = 1;
+            while ((long) (cw / o.inSampleSize) * (ch / o.inSampleSize) > 24000000L) o.inSampleSize *= 2;
+            Bitmap bmp = dec.decodeRegion(new android.graphics.Rect((w - cw) / 2, (h - ch) / 2, (w + cw) / 2, (h + ch) / 2), o);
+            dec.recycle();
+            if (bmp != null) { cachedBg = bmp; cachedBgStamp = stamp; }
+            return bmp;
+        } catch (Exception e) {
+            try {
+                BitmapFactory.Options o = new BitmapFactory.Options();
+                o.inPreferredConfig = Bitmap.Config.ARGB_8888; o.inSampleSize = 1;
+                return BitmapFactory.decodeFile(f.getAbsolutePath(), o);
+            } catch (Exception e2) { return null; }
+        }
     }
 
     private void applySkin(int idx) {
@@ -229,7 +247,7 @@ public class MainActivity extends Activity {
         navBar = new LinearLayout(this);
         navBar.setOrientation(LinearLayout.HORIZONTAL);
         main.addView(navBar, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, dp(64)));
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(76)));
         frame.addView(main, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         setContentView(frame);
@@ -267,9 +285,13 @@ public class MainActivity extends Activity {
         d.setColor(color); d.setCornerRadius(dp(radiusDp));
         return d;
     }
+    private int effectiveCardAlpha() {
+        if (cardAlpha >= 0) return Math.max(0, Math.min(255, cardAlpha));
+        return photoSkin ? 88 : Math.min(Math.max(curSkin.alpha, 95), 125);
+    }
     private GradientDrawable glass(int radiusDp) {
         GradientDrawable d = new GradientDrawable();
-        int a = photoSkin ? 48 : Math.min(curSkin.alpha, 95);
+        int a = effectiveCardAlpha();
         d.setColor(Color.argb(a, Color.red(curSkin.cardRgb), Color.green(curSkin.cardRgb), Color.blue(curSkin.cardRgb)));
         d.setCornerRadius(dp(Math.max(4, curSkin.radius * radiusDp / 24)));
         d.setStroke(Math.max(1, dp(1)), Color.argb(200, 255, 255, 255));
@@ -278,18 +300,23 @@ public class MainActivity extends Activity {
     private void styleButton(Button b, boolean primary) {
         GradientDrawable d = new GradientDrawable();
         d.setColor(primary ? Color.argb(215, Color.red(curSkin.accent), Color.green(curSkin.accent), Color.blue(curSkin.accent))
-                : Color.argb(photoSkin ? 48 : Math.min(curSkin.alpha, 95), Color.red(curSkin.cardRgb), Color.green(curSkin.cardRgb), Color.blue(curSkin.cardRgb)));
+                : Color.argb(effectiveCardAlpha(), Color.red(curSkin.cardRgb), Color.green(curSkin.cardRgb), Color.blue(curSkin.cardRgb)));
         d.setCornerRadius(dp(Math.max(6, curSkin.radius / 2)));
         d.setStroke(Math.max(1, dp(1)), Color.argb(170, 255, 255, 255));
         b.setBackground(d);
         b.setTextColor(primary ? Color.WHITE : curSkin.accent);
-        b.setShadowLayer(dp(2), 0, dp(1), Color.argb(photoSkin ? 150 : 60, 255, 255, 255));
+        b.setTypeface(Typeface.DEFAULT_BOLD);
+        if (b.getTextSize() < 15 * getResources().getDisplayMetrics().scaledDensity) b.setTextSize(15);
+        b.setShadowLayer(dp(3), 0, dp(1), primary ? Color.argb(140, 0, 0, 0)
+                : Color.argb(photoSkin ? 220 : 120, 255, 255, 255));
         b.setAllCaps(false); b.setElevation(dp(2)); b.setMinHeight(dp(48)); // 48dp touch target
     }
     private TextView text(String s, int sp, int color, boolean bold) {
         TextView t = new TextView(this);
-        t.setText(s); t.setTextSize(sp); t.setTextColor(color);
-        t.setShadowLayer(dp(2), 0, dp(1), Color.argb(photoSkin ? 160 : 70, 255, 255, 255));
+        t.setText(s); t.setTextSize(sp <= 13 ? sp + 1 : sp); t.setTextColor(color);
+        boolean lightText = (0.299 * Color.red(color) + 0.587 * Color.green(color) + 0.114 * Color.blue(color)) > 160;
+        if (lightText) t.setShadowLayer(dp(3), 0, dp(1), Color.argb(photoSkin ? 200 : 130, 0, 0, 0));
+        else t.setShadowLayer(dp(3), 0, dp(1), Color.argb(photoSkin ? 235 : 150, 255, 255, 255));
         if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
         return t;
     }
@@ -413,19 +440,41 @@ public class MainActivity extends Activity {
 
     private void renderNav() {
         navBar.removeAllViews();
-        navBar.setBackground(glass(0));
-        navBar.setPadding(dp(8), dp(6), dp(8), dp(6));
-        String[] labels = {"📅倒数日", "📚倒数本", "🧰工具箱", "🔥热点", "👤我的"};
+        // Strong frosted backing so nav stays readable over transparent/photo skins
+        GradientDrawable navBg = new GradientDrawable();
+        boolean darkSkin = isDark(curSkin.bg1) && isDark(curSkin.bg2);
+        navBg.setColor(photoSkin ? Color.argb(185, 255, 255, 255)
+                : Color.argb(205, Color.red(curSkin.cardRgb), Color.green(curSkin.cardRgb), Color.blue(curSkin.cardRgb)));
+        navBg.setStroke(Math.max(1, dp(1)), Color.argb(160, 255, 255, 255));
+        navBar.setBackground(navBg);
+        navBar.setPadding(dp(6), dp(6), dp(6), dp(8));
+        String[] icons = {"📅", "📚", "🧰", "🔥", "👤"};
+        String[] labels = {"倒数日", "倒数本", "工具箱", "热点", "我的"};
         for (int i = 0; i < 5; i++) {
             final int idx = i;
             Button b = new Button(this);
-            b.setText(labels[i]); b.setAllCaps(false); b.setTextSize(13);
+            b.setText(icons[i] + "\n" + labels[i]);
+            b.setAllCaps(false);
+            b.setTextSize(15);
+            b.setTypeface(Typeface.DEFAULT_BOLD);
+            b.setMaxLines(2);
+            b.setSingleLine(false);
+            b.setEllipsize(null);
+            b.setMinWidth(0); b.setMinimumWidth(0);
+            b.setPadding(dp(2), dp(4), dp(2), dp(4));
+            b.setLineSpacing(0, 1.05f);
             if (tab == i && !showArchive) {
                 b.setBackground(rounded(curSkin.accent, 16)); b.setTextColor(Color.WHITE);
+                b.setShadowLayer(dp(3), 0, dp(1), Color.argb(150, 0, 0, 0));
             } else {
-                b.setBackgroundColor(Color.TRANSPARENT); b.setTextColor(curSkin.sub);
+                b.setBackgroundColor(Color.TRANSPARENT);
+                b.setTextColor(photoSkin ? rgb(28, 28, 30) : curSkin.text);
+                b.setShadowLayer(dp(3), 0, dp(1), darkSkin && !photoSkin
+                        ? Color.argb(180, 0, 0, 0) : Color.argb(photoSkin ? 235 : 150, 255, 255, 255));
             }
-            b.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f);
+            lp.setMargins(dp(2), 0, dp(2), 0);
+            b.setLayoutParams(lp);
             b.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { tab = idx; showArchive = false; render(); }
             });
@@ -1911,6 +1960,43 @@ public class MainActivity extends Activity {
         });
         photo.setLayoutParams(lpMatch(8));
         form.addView(photo);
+        final TextView alphaLabel = text("", 14, Color.rgb(28,28,30), true);
+        form.addView(alphaLabel);
+        final TextView alphaPreview = text("透明度预览 · 卡片/框效果", 15, Color.rgb(28,28,30), true);
+        alphaPreview.setGravity(Gravity.CENTER);
+        alphaPreview.setPadding(0, dp(14), 0, dp(14));
+        alphaPreview.setLayoutParams(lpMatch(4));
+        form.addView(alphaPreview);
+        SeekBar cardAlphaBar = new SeekBar(this);
+        cardAlphaBar.setMax(255);
+        cardAlphaBar.setProgress(effectiveCardAlpha());
+        final Runnable refreshAlpha = new Runnable() { public void run() {
+            alphaLabel.setText("皮肤透明度（卡片/框，左全透明 → 右不透明）：" + effectiveCardAlpha());
+            GradientDrawable pd = new GradientDrawable();
+            pd.setColor(Color.argb(effectiveCardAlpha(), Color.red(curSkin.cardRgb), Color.green(curSkin.cardRgb), Color.blue(curSkin.cardRgb)));
+            pd.setCornerRadius(dp(16));
+            pd.setStroke(Math.max(1, dp(1)), Color.argb(200, 255, 255, 255));
+            alphaPreview.setBackground(pd);
+        }};
+        refreshAlpha.run();
+        cardAlphaBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            public void onProgressChanged(SeekBar sb, int p, boolean fromUser) {
+                cardAlpha = p;
+                sp.edit().putInt("card_alpha", p).apply();
+                refreshAlpha.run();
+                render(); // live preview behind dialog
+            }
+            public void onStartTrackingTouch(SeekBar sb) {}
+            public void onStopTrackingTouch(SeekBar sb) { render(); }
+        });
+        form.addView(cardAlphaBar);
+        Button alphaAuto = btn("恢复自动透明度", false, new Act() { public void run() {
+            cardAlpha = -1; sp.edit().putInt("card_alpha", -1).apply();
+            refreshAlpha.run(); render();
+            Toast.makeText(MainActivity.this, "已恢复自动透明度", Toast.LENGTH_SHORT).show();
+        }});
+        alphaAuto.setLayoutParams(lpMatch(8));
+        form.addView(alphaAuto);
         if (photoSkin) {
             form.addView(text("遮罩浓度（左淡右浓，保证文字看得清）", 13, Color.GRAY, false));
             SeekBar overlay = new SeekBar(this);
