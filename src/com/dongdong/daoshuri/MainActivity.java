@@ -69,10 +69,10 @@ public class MainActivity extends Activity {
     private static final String[] COLOR_NAMES = {"蓝色", "橙色", "红色", "绿色", "紫色", "粉色", "天蓝", "深橙"};
     private static final String[] WEEK = {"星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"};
 
-    static final int VERSION_CODE = 5;
-    static final String VERSION_NAME = "2.0";
+    static final int VERSION_CODE = 6;
+    static final String VERSION_NAME = "2.1";
     static final String UPDATE_URL = "https://raw.githubusercontent.com/jiangyuan23/-/main/version.json";
-    static final String CHANGELOG = "v2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
+    static final String CHANGELOG = "v2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
 
     private final ArrayList<Event> events = new ArrayList<Event>();
     private final ArrayList<String> categories = new ArrayList<String>();
@@ -98,13 +98,13 @@ public class MainActivity extends Activity {
     }
     private static int rgb(int r, int g, int b) { return Color.rgb(r, g, b); }
     private static final Skin[] SKINS = {
-            new Skin("苹果通透", rgb(219,234,254), rgb(237,233,254), rgb(252,231,243), rgb(0,122,255), rgb(255,255,255), rgb(28,28,30), rgb(99,99,102), 150, 24),
-            new Skin("深邃黑玻璃", rgb(8,10,24), rgb(28,28,48), rgb(10,40,60), rgb(10,132,255), rgb(40,42,58), rgb(245,245,247), rgb(174,174,178), 160, 24),
-            new Skin("樱花粉", rgb(255,228,238), rgb(255,205,226), rgb(255,240,245), rgb(255,45,120), rgb(255,255,255), rgb(60,20,40), rgb(160,90,120), 155, 26),
-            new Skin("海洋蓝", rgb(186,230,253), rgb(125,211,252), rgb(224,242,254), rgb(2,132,199), rgb(255,255,255), rgb(8,47,73), rgb(70,110,140), 150, 22),
-            new Skin("落日橙", rgb(255,237,213), rgb(254,215,170), rgb(254,226,226), rgb(234,88,12), rgb(255,255,255), rgb(67,20,7), rgb(160,100,70), 155, 22),
-            new Skin("薄荷绿", rgb(209,250,229), rgb(167,243,208), rgb(236,253,245), rgb(5,150,105), rgb(255,255,255), rgb(6,50,38), rgb(80,130,110), 150, 22),
-            new Skin("紫梦幻", rgb(237,233,254), rgb(221,214,254), rgb(250,232,255), rgb(124,58,237), rgb(255,255,255), rgb(46,16,101), rgb(120,100,160), 150, 26),
+            new Skin("苹果通透", rgb(219,234,254), rgb(237,233,254), rgb(252,231,243), rgb(0,122,255), rgb(255,255,255), rgb(28,28,30), rgb(99,99,102), 68, 24),
+            new Skin("深邃黑玻璃", rgb(8,10,24), rgb(28,28,48), rgb(10,40,60), rgb(10,132,255), rgb(40,42,58), rgb(245,245,247), rgb(174,174,178), 68, 24),
+            new Skin("樱花粉", rgb(255,228,238), rgb(255,205,226), rgb(255,240,245), rgb(255,45,120), rgb(255,255,255), rgb(60,20,40), rgb(160,90,120), 68, 26),
+            new Skin("海洋蓝", rgb(186,230,253), rgb(125,211,252), rgb(224,242,254), rgb(2,132,199), rgb(255,255,255), rgb(8,47,73), rgb(70,110,140), 68, 22),
+            new Skin("落日橙", rgb(255,237,213), rgb(254,215,170), rgb(254,226,226), rgb(234,88,12), rgb(255,255,255), rgb(67,20,7), rgb(160,100,70), 68, 22),
+            new Skin("薄荷绿", rgb(209,250,229), rgb(167,243,208), rgb(236,253,245), rgb(5,68,105), rgb(255,255,255), rgb(6,50,38), rgb(80,130,110), 150, 22),
+            new Skin("紫梦幻", rgb(237,233,254), rgb(221,214,254), rgb(250,232,255), rgb(124,58,237), rgb(255,255,255), rgb(46,16,101), rgb(120,100,160), 68, 26),
     };
     private static final int[] PALETTE = {
             rgb(219,234,254), rgb(186,230,253), rgb(209,250,229), rgb(254,249,195),
@@ -115,7 +115,7 @@ public class MainActivity extends Activity {
     private Skin curSkin = SKINS[0];
     private int skinIndex = 0;
     private boolean photoSkin = false;
-    private int overlayAlpha = 90;
+    private int overlayAlpha = 25;
 
     private String skinName() {
         if (photoSkin) return "相册图片";
@@ -127,12 +127,13 @@ public class MainActivity extends Activity {
         SharedPreferences sp = getSharedPreferences("daoshuri", MODE_PRIVATE);
         skinIndex = sp.getInt("skin_index", 0);
         photoSkin = sp.getBoolean("photo_skin", false);
-        overlayAlpha = sp.getInt("overlay_alpha", 90);
+        overlayAlpha = sp.getInt("overlay_alpha", 25);
+        if (!sp.getBoolean("overlay_v21", false)) { if (overlayAlpha >= 90) overlayAlpha = 25; sp.edit().putInt("overlay_alpha", overlayAlpha).putBoolean("overlay_v21", true).apply(); }
         if (skinIndex == 7) {
             int b1 = sp.getInt("custom_bg1", SKINS[0].bg1);
             int b2 = sp.getInt("custom_bg2", SKINS[0].bg2);
             int ac = sp.getInt("custom_accent", SKINS[0].accent);
-            int al = sp.getInt("custom_alpha", 150);
+            int al = Math.min(sp.getInt("custom_alpha", 68), 110);
             int r = sp.getInt("custom_radius", 24);
             boolean dark = isDark(b1) && isDark(b2);
             curSkin = new Skin("我的皮肤", b1, b2, b2, ac, dark ? rgb(40,42,58) : rgb(255,255,255),
@@ -148,7 +149,7 @@ public class MainActivity extends Activity {
     private void applyBackground() {
         if (frame == null) return;
         if (photoSkin && photoFile().exists()) {
-            Bitmap bmp = decodeBlurred(photoFile());
+            Bitmap bmp = decodeHighRes(photoFile());
             if (bmp != null) {
                 bgImage.setImageBitmap(bmp);
                 bgImage.setVisibility(View.VISIBLE);
@@ -165,16 +166,20 @@ public class MainActivity extends Activity {
         frame.setBackground(bg);
     }
 
-    /** Decode heavily downsampled so stretching gives a soft blur feel. */
-    private Bitmap decodeBlurred(File f) {
+    /** Decode at full screen resolution (no blur): sample only down to display size, keep quality. */
+    private Bitmap decodeHighRes(File f) {
         try {
             BitmapFactory.Options o = new BitmapFactory.Options();
             o.inJustDecodeBounds = true;
             BitmapFactory.decodeFile(f.getAbsolutePath(), o);
+            int tw = getResources().getDisplayMetrics().widthPixels;
+            int th = getResources().getDisplayMetrics().heightPixels;
             int sample = 1;
-            while (o.outWidth / sample > 240 || o.outHeight / sample > 480) sample *= 2;
+            while (o.outWidth / (sample * 2) >= tw && o.outHeight / (sample * 2) >= th) sample *= 2;
             BitmapFactory.Options o2 = new BitmapFactory.Options();
-            o2.inSampleSize = Math.max(1, sample);
+            o2.inSampleSize = sample;
+            o2.inPreferredConfig = Bitmap.Config.ARGB_8888;
+            o2.inDither = false;
             return BitmapFactory.decodeFile(f.getAbsolutePath(), o2);
         } catch (Exception e) { return null; }
     }
@@ -250,25 +255,27 @@ public class MainActivity extends Activity {
     }
     private GradientDrawable glass(int radiusDp) {
         GradientDrawable d = new GradientDrawable();
-        int a = photoSkin ? Math.min(235, curSkin.alpha + 70) : curSkin.alpha;
+        int a = photoSkin ? 48 : Math.min(curSkin.alpha, 95);
         d.setColor(Color.argb(a, Color.red(curSkin.cardRgb), Color.green(curSkin.cardRgb), Color.blue(curSkin.cardRgb)));
         d.setCornerRadius(dp(Math.max(4, curSkin.radius * radiusDp / 24)));
-        d.setStroke(Math.max(1, dp(1)), Color.argb(170, 255, 255, 255));
+        d.setStroke(Math.max(1, dp(1)), Color.argb(200, 255, 255, 255));
         return d;
     }
     private void styleButton(Button b, boolean primary) {
         GradientDrawable d = new GradientDrawable();
-        d.setColor(primary ? Color.argb(230, Color.red(curSkin.accent), Color.green(curSkin.accent), Color.blue(curSkin.accent))
-                : Color.argb(Math.min(235, curSkin.alpha + 60), Color.red(curSkin.cardRgb), Color.green(curSkin.cardRgb), Color.blue(curSkin.cardRgb)));
+        d.setColor(primary ? Color.argb(215, Color.red(curSkin.accent), Color.green(curSkin.accent), Color.blue(curSkin.accent))
+                : Color.argb(photoSkin ? 48 : Math.min(curSkin.alpha, 95), Color.red(curSkin.cardRgb), Color.green(curSkin.cardRgb), Color.blue(curSkin.cardRgb)));
         d.setCornerRadius(dp(Math.max(6, curSkin.radius / 2)));
         d.setStroke(Math.max(1, dp(1)), Color.argb(170, 255, 255, 255));
         b.setBackground(d);
         b.setTextColor(primary ? Color.WHITE : curSkin.accent);
+        b.setShadowLayer(dp(2), 0, dp(1), Color.argb(photoSkin ? 150 : 60, 255, 255, 255));
         b.setAllCaps(false); b.setElevation(dp(2)); b.setMinHeight(dp(48)); // 48dp touch target
     }
     private TextView text(String s, int sp, int color, boolean bold) {
         TextView t = new TextView(this);
         t.setText(s); t.setTextSize(sp); t.setTextColor(color);
+        t.setShadowLayer(dp(2), 0, dp(1), Color.argb(photoSkin ? 160 : 70, 255, 255, 255));
         if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
         return t;
     }
@@ -512,7 +519,7 @@ public class MainActivity extends Activity {
         top.setGravity(Gravity.CENTER);
         top.setPadding(dp(6), dp(8), dp(6), dp(8));
         GradientDrawable td = new GradientDrawable();
-        td.setColor(color);
+        td.setColor(Color.argb(195, Color.red(color), Color.green(color), Color.blue(color)));
         float r = dp(18);
         td.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
         top.setBackground(td);
@@ -700,7 +707,7 @@ public class MainActivity extends Activity {
     private View bookCover(String label, int bg, int fg, final Act act) {
         TextView tv = text(label, 16, fg, true);
         tv.setGravity(Gravity.CENTER);
-        tv.setBackground(rounded(bg, 14));
+        tv.setBackground(rounded(Color.argb(175, Color.red(bg), Color.green(bg), Color.blue(bg)), 14));
         tv.setElevation(dp(3));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(104), 1f);
         lp.setMargins(dp(4), 0, dp(4), 0);
@@ -1183,7 +1190,7 @@ public class MainActivity extends Activity {
         final int[] cBg1 = {sp.getInt("custom_bg1", curSkin.bg1)};
         final int[] cBg2 = {sp.getInt("custom_bg2", curSkin.bg2)};
         final int[] cAccent = {sp.getInt("custom_accent", curSkin.accent)};
-        final int[] cAlpha = {sp.getInt("custom_alpha", 150)};
+        final int[] cAlpha = {Math.min(sp.getInt("custom_alpha", 68), 110)};
         final int[] cRadius = {sp.getInt("custom_radius", 24)};
         TextView cust = text("自定义我的皮肤", 15, Color.rgb(28,28,30), true);
         cust.setPadding(0, dp(16), 0, dp(4));

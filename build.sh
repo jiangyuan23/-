@@ -18,7 +18,7 @@ javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$ANDROID_JAR" -d "$OUT
 "$BT/aapt2" compile --dir "$APP/res" -o "$OUT/res.zip"
 "$BT/aapt2" link -o "$OUT/app-unsigned.apk" -I "$ANDROID_JAR" \
   --manifest "$APP/AndroidManifest.xml" "$OUT/res.zip" \
-  --min-sdk-version 24 --target-sdk-version 34 --version-code 5 --version-name 2.0
+  --min-sdk-version 24 --target-sdk-version 34 --version-code 6 --version-name 2.1
 # Add dex
 cd "$OUT/dex" && zip -q "$OUT/app-unsigned.apk" classes.dex
 # Align
