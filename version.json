@@ -1,6 +1,6 @@
 {
-  "versionCode": 23,
-  "versionName": "4.6",
-  "changelog": "v4.6：「我的」页重排，横向个人信息卡、账号管理两行、隐藏未开放的QQ/微信登录、快捷入口与设置列表行，暖白白卡清爽配色。",
+  "versionCode": 24,
+  "versionName": "4.7",
+  "changelog": "v4.7：日历每格下方显示农历小字，登记的纪念日标点和名称；日历下方显示选中日的农历与纪念日内容，点日期切换。",
   "download_url": "https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }

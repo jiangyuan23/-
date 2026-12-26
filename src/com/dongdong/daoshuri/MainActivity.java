@@ -89,10 +89,10 @@ public class MainActivity extends Activity {
     private static final String[] COLOR_NAMES = {"蓝色", "橙色", "红色", "绿色", "紫色", "粉色", "天蓝", "深橙"};
     private static final String[] WEEK = {"星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"};
 
-    static final int VERSION_CODE = 23;
-    static final String VERSION_NAME = "4.6";
+    static final int VERSION_CODE = 24;
+    static final String VERSION_NAME = "4.7";
     static final String UPDATE_URL = "https://raw.githubusercontent.com/jiangyuan23/-/main/version.json";
-    static final String CHANGELOG = "v4.6：「我的」页重排（只留一个标题、横向个人信息卡与统计、账号管理两行、隐藏未开放的QQ/微信登录、工具箱/热点并排、设置改列表行；暖白底白卡、深灰正文、统一线性图标与16–20圆角，去掉大面积浅紫渐变和彩色表情）。\nv4.5：配色对比度修正（小字辅助色加深、蓝紫小字改深蓝紫，浅蓝紫只留大数字和装饰，日期提醒更清楚）。\nv4.4：添加/编辑界面简化（事件名、目标日公历农历切换、倒数本分类、置顶开关、重复点选、进阶设置折叠收纳颜色备注提醒等、大保存按钮，删掉单选框堆叠）。\nv4.3：温柔日记风试版（暖白底、蓝紫主色、淡杏辅助、白圆角卡、主视觉大卡、接下来的日子列表、圆形添加按钮；苹果式大圆角毛玻璃通透柔和阴影；底部改为倒数日/日历/我的，工具箱和热点移到我的页，功能不丢；设置删掉没用/重复项，只留真有用有反应的；v4.2已保留可回退）。\nv4.2：按新版预览重做首页（圆角卡片极淡底色边框、等宽大数字底衬、emoji角落、细进度条+进度环、分类Chip与双列封面网格）；详情页相框大数字、单位切换（天/周/月/小时）、进度环、生成分享海报；入场交错淡入、点击脉冲、按压回弹、添加按钮旋转展开、数字滚动计数；删掉桌面小部件；设置删掉震动反馈、屏幕常亮、意见反馈、隐私说明、提醒时间。\nv4.1：首页固定蓝顶栏双列白卡彩色顶条大数字底部米色日期农历条；国外新闻多源翻译重试，失败不显示英文；透明度滑杆在蓝白风下明显生效；删掉没用或点了没反应的设置项。\nv4.0：热点正文彻底清洗网页标签只留纯文本段落；国外新闻标题、摘要、正文自动翻译成中文，来源名和日期全中文，界面不出现英文；换皮肤和事件库移到设置里，首页顶部只留日历和排序；修复透明度滑杆在蓝白风下没用，现在卡片、导航、按钮实时生效。\nv3.9：热点重做（卡片带图、点开APP内详情看正文不跳浏览器，刷新真拉最新多源打散，国内中新网/科技之家+国外BBC/卫报/NPR/半岛电视台）；全APP UI精修（统一间距字阶配色圆角阴影，导航选中态、各页卡片一致）。\nv3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/科技之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
+    static final String CHANGELOG = "v4.7：日历每格下方显示农历小字，登记的纪念日标点和名称；日历下方显示选中日的农历与纪念日内容，点日期切换。\nv4.6：「我的」页重排（只留一个标题、横向个人信息卡与统计、账号管理两行、隐藏未开放的QQ/微信登录、工具箱/热点并排、设置改列表行；暖白底白卡、深灰正文、统一线性图标与16–20圆角，去掉大面积浅紫渐变和彩色表情）。\nv4.5：配色对比度修正（小字辅助色加深、蓝紫小字改深蓝紫，浅蓝紫只留大数字和装饰，日期提醒更清楚）。\nv4.4：添加/编辑界面简化（事件名、目标日公历农历切换、倒数本分类、置顶开关、重复点选、进阶设置折叠收纳颜色备注提醒等、大保存按钮，删掉单选框堆叠）。\nv4.3：温柔日记风试版（暖白底、蓝紫主色、淡杏辅助、白圆角卡、主视觉大卡、接下来的日子列表、圆形添加按钮；苹果式大圆角毛玻璃通透柔和阴影；底部改为倒数日/日历/我的，工具箱和热点移到我的页，功能不丢；设置删掉没用/重复项，只留真有用有反应的；v4.2已保留可回退）。\nv4.2：按新版预览重做首页（圆角卡片极淡底色边框、等宽大数字底衬、emoji角落、细进度条+进度环、分类Chip与双列封面网格）；详情页相框大数字、单位切换（天/周/月/小时）、进度环、生成分享海报；入场交错淡入、点击脉冲、按压回弹、添加按钮旋转展开、数字滚动计数；删掉桌面小部件；设置删掉震动反馈、屏幕常亮、意见反馈、隐私说明、提醒时间。\nv4.1：首页固定蓝顶栏双列白卡彩色顶条大数字底部米色日期农历条；国外新闻多源翻译重试，失败不显示英文；透明度滑杆在蓝白风下明显生效；删掉没用或点了没反应的设置项。\nv4.0：热点正文彻底清洗网页标签只留纯文本段落；国外新闻标题、摘要、正文自动翻译成中文，来源名和日期全中文，界面不出现英文；换皮肤和事件库移到设置里，首页顶部只留日历和排序；修复透明度滑杆在蓝白风下没用，现在卡片、导航、按钮实时生效。\nv3.9：热点重做（卡片带图、点开APP内详情看正文不跳浏览器，刷新真拉最新多源打散，国内中新网/科技之家+国外BBC/卫报/NPR/半岛电视台）；全APP UI精修（统一间距字阶配色圆角阴影，导航选中态、各页卡片一致）。\nv3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/科技之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
 
     private final ArrayList<Event> events = new ArrayList<Event>();
     private final ArrayList<String> categories = new ArrayList<String>();
@@ -113,7 +113,7 @@ public class MainActivity extends Activity {
     private boolean showSettings = false;
     private boolean newsFetching = false;
     private JSONObject newsDetail = null;
-    private int calYear, calMonth;
+    private int calYear, calMonth, calSelDay = 0;
     private Event detailEvent = null; private int detailUnit = 0; private boolean showCategories = false; private Button fab;
     private String currentAccount = ""; // empty = guest
     private static final int REQ_PICK_IMAGE = 42;
@@ -555,6 +555,41 @@ public class MainActivity extends Activity {
                     + " " + LUNAR_DAYS[Math.max(0, Math.min(29, day - 1))];
         } catch (Exception e) { return ""; }
     }
+    private String lunarShort(Calendar c) {
+        try {
+            android.icu.util.ChineseCalendar cc = new android.icu.util.ChineseCalendar();
+            cc.setTimeInMillis(c.getTimeInMillis());
+            int month = cc.get(android.icu.util.Calendar.MONTH);
+            int day = cc.get(android.icu.util.Calendar.DAY_OF_MONTH);
+            int leap = cc.get(android.icu.util.Calendar.IS_LEAP_MONTH);
+            if (day == 1) return (leap == 1 ? "闰" : "") + LUNAR_MONTHS[Math.max(0, Math.min(11, month))];
+            return LUNAR_DAYS[Math.max(0, Math.min(29, day - 1))];
+        } catch (Exception e) { return ""; }
+    }
+    private boolean eventOnDay(Event e, int y, int m, int d) {
+        Calendar orig = parseDate(e.date);
+        Calendar cur = Calendar.getInstance(); cur.clear(); cur.set(y, m, d);
+        if (e.repeatMode == 1) return !cur.before(orig) && cur.get(Calendar.DAY_OF_WEEK) == orig.get(Calendar.DAY_OF_WEEK);
+        if (e.repeatMode == 2) return !cur.before(orig) && d == Math.min(orig.get(Calendar.DAY_OF_MONTH), maxDay(y, m));
+        if (e.repeatMode == 3) return m == orig.get(Calendar.MONTH) && d == Math.min(orig.get(Calendar.DAY_OF_MONTH), maxDay(y, m));
+        if (e.repeatMode == 4) {
+            try {
+                android.icu.util.ChineseCalendar oc = new android.icu.util.ChineseCalendar();
+                oc.setTimeInMillis(orig.getTimeInMillis());
+                android.icu.util.ChineseCalendar cc = new android.icu.util.ChineseCalendar();
+                cc.setTimeInMillis(cur.getTimeInMillis());
+                return cc.get(android.icu.util.Calendar.MONTH) == oc.get(android.icu.util.Calendar.MONTH)
+                        && cc.get(android.icu.util.Calendar.DAY_OF_MONTH) == oc.get(android.icu.util.Calendar.DAY_OF_MONTH)
+                        && cc.get(android.icu.util.Calendar.IS_LEAP_MONTH) == 0;
+            } catch (Exception ex) { return false; }
+        }
+        return orig.get(Calendar.YEAR) == y && orig.get(Calendar.MONTH) == m && orig.get(Calendar.DAY_OF_MONTH) == d;
+    }
+    private ArrayList<Event> eventsOnDay(int y, int m, int d) {
+        ArrayList<Event> list = new ArrayList<Event>();
+        for (Event e : events) if (!e.archived && !e.hidden && eventOnDay(e, y, m, d)) list.add(e);
+        return list;
+    }
 
     private long sortKey(Event e) {
         long d = daysDiff(e);
@@ -804,8 +839,6 @@ public class MainActivity extends Activity {
         sub.setLayoutParams(lpMatch(16)); root.addView(sub);
         showCalendar = true;
         renderCalendar();
-        TextView tip = text("点底部「倒数日」回到日子列表", 13, DIARY_SUB, false);
-        tip.setGravity(Gravity.CENTER); tip.setPadding(0, dp(8), 0, 0); root.addView(tip);
     }
     private void renderHome() {
         TextView sub = text("记录值得期待的日子", 14, DIARY_SUB, false);
@@ -1150,6 +1183,8 @@ public class MainActivity extends Activity {
         share.setLayoutParams(lpMatch(10)); root.addView(share);
     }
 
+    private int t0Year() { return today().get(Calendar.YEAR); }
+    private int t0Month() { return today().get(Calendar.MONTH); }
     private void renderCalendar() {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
@@ -1187,9 +1222,11 @@ public class MainActivity extends Activity {
         }
         box.addView(hrow);
 
+        if (calSelDay < 1) calSelDay = (t0Year() == calYear && t0Month() == calMonth) ? today().get(Calendar.DAY_OF_MONTH) : 1;
         Calendar first = Calendar.getInstance(); first.clear(); first.set(calYear, calMonth, 1);
         int startDow = first.get(Calendar.DAY_OF_WEEK) - 1;
         int daysInMonth = first.getActualMaximum(Calendar.DAY_OF_MONTH);
+        if (calSelDay > daysInMonth) calSelDay = daysInMonth;
         Calendar t = today();
         int cell = 0;
         LinearLayout row = null;
@@ -1202,42 +1239,70 @@ public class MainActivity extends Activity {
             cell++;
             if (i < startDow) {
                 View v = new View(this);
-                v.setLayoutParams(new LinearLayout.LayoutParams(0, dp(44), 1f));
+                v.setLayoutParams(new LinearLayout.LayoutParams(0, dp(58), 1f));
                 row.addView(v);
                 continue;
             }
             final int day = i - startDow + 1;
-            final ArrayList<Event> dayEvents = new ArrayList<Event>();
-            for (Event e : events) {
-                if (e.archived || e.hidden) continue;
-                Calendar eff = effectiveDate(e);
-                if (eff.get(Calendar.YEAR) == calYear && eff.get(Calendar.MONTH) == calMonth
-                        && eff.get(Calendar.DAY_OF_MONTH) == day) dayEvents.add(e);
-            }
+            final ArrayList<Event> dayEvents = eventsOnDay(calYear, calMonth, day);
             boolean isToday = t.get(Calendar.YEAR) == calYear && t.get(Calendar.MONTH) == calMonth
                     && t.get(Calendar.DAY_OF_MONTH) == day;
-            TextView tv = text(day + (dayEvents.isEmpty() ? "" : "\n●"), 14,
-                    isToday ? Color.WHITE : (dayEvents.isEmpty() ? curSkin.text : curSkin.accent), isToday || !dayEvents.isEmpty());
-            tv.setGravity(Gravity.CENTER);
-            if (isToday) tv.setBackground(rounded(curSkin.accent, 12));
-            tv.setLayoutParams(new LinearLayout.LayoutParams(0, dp(44), 1f));
-            tv.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) {
-                    if (dayEvents.isEmpty()) {
-                        Toast.makeText(MainActivity.this, calYear + "年" + (calMonth + 1) + "月" + day + "日 没有日子", Toast.LENGTH_SHORT).show();
-                    } else {
-                        StringBuilder sb = new StringBuilder();
-                        for (Event e : dayEvents) sb.append("• ").append(e.name).append("（").append(e.category).append("）\n");
-                        new AlertDialog.Builder(MainActivity.this)
-                                .setTitle((calMonth + 1) + "月" + day + "日")
-                                .setMessage(sb.toString().trim())
-                                .setPositiveButton("知道了", null).show();
-                    }
-                }
+            boolean isSel = day == calSelDay;
+            Calendar cellDate = Calendar.getInstance(); cellDate.clear(); cellDate.set(calYear, calMonth, day);
+            LinearLayout cellBox = new LinearLayout(this);
+            cellBox.setOrientation(LinearLayout.VERTICAL);
+            cellBox.setGravity(Gravity.CENTER);
+            cellBox.setPadding(dp(1), dp(3), dp(1), dp(3));
+            if (isToday) cellBox.setBackground(rounded(BW_BLUE_DARK, 14));
+            else if (isSel) cellBox.setBackground(rounded(Color.rgb(238, 240, 250), 14));
+            TextView tv = text(String.valueOf(day), 15, isToday ? Color.WHITE : DIARY_TEXT, isToday || isSel);
+            tv.setGravity(Gravity.CENTER); cellBox.addView(tv);
+            TextView lunar = text(lunarShort(cellDate), 10, isToday ? Color.WHITE : DIARY_SUB, false);
+            lunar.setGravity(Gravity.CENTER); lunar.setSingleLine(true); cellBox.addView(lunar);
+            if (!dayEvents.isEmpty()) {
+                String label = dayEvents.size() > 1 ? "● " + dayEvents.get(0).name + " +" + (dayEvents.size() - 1) : "● " + dayEvents.get(0).name;
+                TextView ev = text(label, 9, isToday ? Color.WHITE : BW_BLUE_DARK, true);
+                ev.setGravity(Gravity.CENTER); ev.setSingleLine(true);
+                ev.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                cellBox.addView(ev);
+            }
+            cellBox.setLayoutParams(new LinearLayout.LayoutParams(0, dp(58), 1f));
+            cellBox.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { calSelDay = day; render(); }
             });
-            row.addView(tv);
+            row.addView(cellBox);
         }
         root.addView(box);
+        // selected day detail: lunar + registered anniversaries
+        Calendar sel = Calendar.getInstance(); sel.clear(); sel.set(calYear, calMonth, calSelDay);
+        LinearLayout detail = new LinearLayout(this);
+        detail.setOrientation(LinearLayout.VERTICAL);
+        detail.setBackground(glass(18));
+        detail.setPadding(dp(16), dp(14), dp(16), dp(14));
+        detail.setLayoutParams(lpMatch(12));
+        detail.addView(text((calMonth + 1) + "月" + calSelDay + "日 · " + WEEK[sel.get(Calendar.DAY_OF_WEEK) - 1], 17, DIARY_TEXT, true));
+        TextView lunarFull = text("农历 " + lunarStr(sel), 14, DIARY_SUB, false);
+        lunarFull.setPadding(0, dp(4), 0, dp(8)); detail.addView(lunarFull);
+        ArrayList<Event> selEvents = eventsOnDay(calYear, calMonth, calSelDay);
+        if (selEvents.isEmpty()) {
+            detail.addView(text("这一天没有登记的纪念日", 14, DIARY_SUB, false));
+        } else {
+            long diff = (sel.getTimeInMillis() - today().getTimeInMillis()) / 86400000L;
+            String when = diff == 0 ? "就是今天" : (diff > 0 ? "还有 " + diff + " 天" : "已过 " + (-diff) + " 天");
+            for (final Event e : selEvents) {
+                LinearLayout line = new LinearLayout(this);
+                line.setOrientation(LinearLayout.VERTICAL);
+                line.setPadding(0, dp(8), 0, dp(8));
+                line.addView(text("● " + e.name + " · " + when, 16, DIARY_TEXT, true));
+                String meta = e.category + (e.note == null || e.note.isEmpty() ? "" : " · " + e.note);
+                line.addView(text(meta, 13, DIARY_SUB, false));
+                line.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { detailEvent = e; detailUnit = 0; render(); }
+                });
+                detail.addView(line);
+            }
+        }
+        root.addView(detail);
     }
 
     private int countIn(String cat) {
