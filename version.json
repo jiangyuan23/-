@@ -1,6 +1,6 @@
 {
-  "versionCode": 18,
-  "versionName": "4.1",
-  "changelog": "v4.1：首页固定蓝顶栏双列白卡；国外新闻多源翻译重试失败不显示英文；透明度明显生效；删没用设置项。",
+  "versionCode": 19,
+  "versionName": "4.2",
+  "changelog": "v4.2：新版首页圆角卡片大数字底衬emoji进度条环分类网格；详情页相框大数字单位切换分享海报；动效；删桌面小部件和5个设置项。",
   "download_url": "https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }

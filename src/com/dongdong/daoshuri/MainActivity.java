@@ -87,10 +87,10 @@ public class MainActivity extends Activity {
     private static final String[] COLOR_NAMES = {"蓝色", "橙色", "红色", "绿色", "紫色", "粉色", "天蓝", "深橙"};
     private static final String[] WEEK = {"星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"};
 
-    static final int VERSION_CODE = 18;
-    static final String VERSION_NAME = "4.1";
+    static final int VERSION_CODE = 19;
+    static final String VERSION_NAME = "4.2";
     static final String UPDATE_URL = "https://raw.githubusercontent.com/jiangyuan23/-/main/version.json";
-    static final String CHANGELOG = "v4.1：首页固定蓝顶栏双列白卡彩色顶条大数字底部米色日期农历条；国外新闻多源翻译重试，失败不显示英文；透明度滑杆在蓝白风下明显生效；删掉没用或点了没反应的设置项。\nv4.0：热点正文彻底清洗网页标签只留纯文本段落；国外新闻标题、摘要、正文自动翻译成中文，来源名和日期全中文，界面不出现英文；换皮肤和事件库移到设置里，首页顶部只留日历和排序；修复透明度滑杆在蓝白风下没用，现在卡片、导航、按钮实时生效。\nv3.9：热点重做（卡片带图、点开APP内详情看正文不跳浏览器，刷新真拉最新多源打散，国内中新网/科技之家+国外BBC/卫报/NPR/半岛电视台）；全APP UI精修（统一间距字阶配色圆角阴影，导航选中态、各页卡片一致）。\nv3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/科技之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
+    static final String CHANGELOG = "v4.2：按新版预览重做首页（圆角卡片极淡底色边框、等宽大数字底衬、emoji角落、细进度条+进度环、分类Chip与双列封面网格）；详情页相框大数字、单位切换（天/周/月/小时）、进度环、生成分享海报；入场交错淡入、点击脉冲、按压回弹、添加按钮旋转展开、数字滚动计数；删掉桌面小部件；设置删掉震动反馈、屏幕常亮、意见反馈、隐私说明、提醒时间。\nv4.1：首页固定蓝顶栏双列白卡彩色顶条大数字底部米色日期农历条；国外新闻多源翻译重试，失败不显示英文；透明度滑杆在蓝白风下明显生效；删掉没用或点了没反应的设置项。\nv4.0：热点正文彻底清洗网页标签只留纯文本段落；国外新闻标题、摘要、正文自动翻译成中文，来源名和日期全中文，界面不出现英文；换皮肤和事件库移到设置里，首页顶部只留日历和排序；修复透明度滑杆在蓝白风下没用，现在卡片、导航、按钮实时生效。\nv3.9：热点重做（卡片带图、点开APP内详情看正文不跳浏览器，刷新真拉最新多源打散，国内中新网/科技之家+国外BBC/卫报/NPR/半岛电视台）；全APP UI精修（统一间距字阶配色圆角阴影，导航选中态、各页卡片一致）。\nv3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/科技之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
 
     private final ArrayList<Event> events = new ArrayList<Event>();
     private final ArrayList<String> categories = new ArrayList<String>();
@@ -111,6 +111,7 @@ public class MainActivity extends Activity {
     private boolean newsFetching = false;
     private JSONObject newsDetail = null;
     private int calYear, calMonth;
+    private Event detailEvent = null; private int detailUnit = 0; private boolean showCategories = false; private Button fab;
     private String currentAccount = ""; // empty = guest
     private static final int REQ_PICK_IMAGE = 42;
     private int sortMode = 0; private Event pendingBgEvent; private static final String[] SORT_NAMES={"最近优先","日期顺序","名称","新建优先"};
@@ -265,7 +266,7 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         load(); loadSkin();
         sortMode = getSharedPreferences("daoshuri", MODE_PRIVATE).getInt("sort_mode", 0);
-        updateWidgetData(); scheduleReminders();
+        scheduleReminders();
         Calendar t = today(); calYear = t.get(Calendar.YEAR); calMonth = t.get(Calendar.MONTH);
 
         frame = new FrameLayout(this);
@@ -296,6 +297,18 @@ public class MainActivity extends Activity {
                 LinearLayout.LayoutParams.MATCH_PARENT, dp(76)));
         frame.addView(main, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        fab = new Button(this); fab.setText("＋"); fab.setTextSize(30); fab.setTextColor(Color.WHITE);
+        fab.setTypeface(Typeface.DEFAULT_BOLD); fab.setAllCaps(false);
+        GradientDrawable fabBg = new GradientDrawable(); fabBg.setShape(GradientDrawable.OVAL);
+        fabBg.setColor(Color.rgb(37, 99, 235)); fab.setBackground(fabBg); fab.setElevation(dp(6));
+        FrameLayout.LayoutParams flp = new FrameLayout.LayoutParams(dp(60), dp(60));
+        flp.gravity = Gravity.BOTTOM | Gravity.END; flp.setMargins(0, 0, dp(20), dp(96));
+        fab.setLayoutParams(flp);
+        fab.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            v.animate().rotationBy(90f).setDuration(180).withEndAction(new Runnable() {
+                public void run() { fab.setRotation(0); showEditor(null); } }).start();
+        }});
+        frame.addView(fab);
         setContentView(frame);
         applyBackground();
         render();
@@ -430,7 +443,7 @@ public class MainActivity extends Activity {
         Button b = new Button(this);
         b.setText(s); styleButton(b, primary);
         b.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { if (prefs().getBoolean("haptic", true)) v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY); act.run(); }
+            public void onClick(View v) { act.run(); }
         });
         return b;
     }
@@ -563,13 +576,14 @@ public class MainActivity extends Activity {
 
     // ---- render ----
     private void render() {
-        if (prefs().getBoolean("keep_awake", false)) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         root.removeAllViews();
         root.setPadding(dp(16), dp(16), dp(16), dp(32));
         renderTopBar();
         renderNav();
+        if (fab != null) fab.setVisibility(tab == 0 && detailEvent == null && !showArchive && !showCategories ? View.VISIBLE : View.GONE);
+        if (detailEvent != null) { renderDetail(); return; }
         if (showArchive) { renderArchive(); return; }
+        if (showCategories) { renderCategories(); return; }
         if (tab == 0) renderHome();
         else if (tab == 1) renderTools();
         else if (tab == 2) renderNews();
@@ -659,7 +673,7 @@ public class MainActivity extends Activity {
             lp.setMargins(dp(2), 0, dp(2), 0);
             b.setLayoutParams(lp);
             b.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { tab = idx; showArchive = false; showSettings = false; newsDetail = null; render(); }
+                public void onClick(View v) { tab = idx; showArchive = false; showSettings = false; newsDetail = null; detailEvent = null; showCategories = false; render(); }
             });
             navBar.addView(b);
         }
@@ -740,6 +754,8 @@ public class MainActivity extends Activity {
                 public void run() { filterCategory = cat.equals(filterCategory) ? null : cat; render(); } });
             chip.setLayoutParams(lpWeight()); chips.addView(chip);
         }
+        Button gridChip = btn("▦ 分类", false, new Act() { public void run() { showCategories = true; render(); } });
+        gridChip.setLayoutParams(lpWeight()); chips.addView(gridChip);
         Button addChip = btn("＋ 分类", false, new Act() { public void run() { showAddCategory(); } });
         addChip.setLayoutParams(lpWeight()); chips.addView(addChip);
         chipScroll.addView(chips);
@@ -756,79 +772,286 @@ public class MainActivity extends Activity {
             root.addView(empty);
             return;
         }
-        // v4.1: home is always the blue-top two-column white-card grid (user screenshot)
-        // two-column grid
-        for (int i = 0; i < list.size(); i += 2) {
-            LinearLayout row = new LinearLayout(this);
-            row.setOrientation(LinearLayout.HORIZONTAL);
-            row.addView(eventCard(list.get(i)));
-            if (i + 1 < list.size()) row.addView(eventCard(list.get(i + 1)));
-            else {
-                View spacer = new View(this);
-                spacer.setLayoutParams(lpWeight());
-                row.addView(spacer);
-            }
-            row.setLayoutParams(lpMatch(10));
-            root.addView(row);
+        // v4.2 preview: single-column rounded cards, staggered entrance
+        for (int i = 0; i < list.size(); i++) {
+            View card = eventCard(list.get(i));
+            card.setLayoutParams(lpMatch(12));
+            card.setAlpha(0f); card.setTranslationY(dp(18));
+            final View fc = card; final int delay = i * 70;
+            card.postDelayed(new Runnable() { public void run() {
+                fc.animate().alpha(1f).translationY(0f).setDuration(320).start(); } }, delay);
+            root.addView(card);
         }
     }
 
+    private String emojiFor(Event e) {
+        String n = e.name + e.category;
+        if (n.contains("生日")) return "🎂";
+        if (n.contains("过年") || n.contains("春节")) return "🧧";
+        if (n.contains("圣诞")) return "🎄";
+        if (n.contains("中秋")) return "🌕";
+        if (n.contains("端午")) return "🐲";
+        if (n.contains("情人")) return "💘";
+        if (n.contains("纪念") || n.contains("在一起") || n.contains("结婚")) return "💍";
+        if (n.contains("考试") || n.contains("答辩") || n.contains("论文") || n.contains("学习")) return "📚";
+        if (n.contains("工作")) return "💼";
+        if (n.contains("旅行") || n.contains("飞机") || n.contains("出行")) return "✈️";
+        if (n.contains("生活")) return "🏠";
+        if (n.contains("节日") || n.contains("元旦") || n.contains("国庆")) return "🎉";
+        return "📅";
+    }
+    private float progressFor(Event e) {
+        long d = daysDiff(e);
+        float p;
+        if (d == 0) p = 1f;
+        else if (d > 0) {
+            long total = 365;
+            if (e.createdAt > 0) total = Math.max(1, (effectiveDate(e).getTimeInMillis() - e.createdAt) / 86400000L);
+            p = 1f - (float) d / (float) Math.max(total, d);
+        } else p = Math.min(0.95f, 0.15f + Math.abs(d) / 730f);
+        return Math.max(0.03f, Math.min(1f, p));
+    }
+    private int tint(int color, float f) {
+        return Color.rgb((int)(Color.red(color)*f + 255*(1-f)), (int)(Color.green(color)*f + 255*(1-f)), (int)(Color.blue(color)*f + 255*(1-f)));
+    }
+    private View ringView(final float frac, final int color, int sizeDp, final String center) {
+        View v = new View(this) {
+            protected void onDraw(Canvas c) {
+                float sw = dp(5); float r = (Math.min(getWidth(), getHeight()) - sw) / 2f;
+                float cx = getWidth() / 2f, cy = getHeight() / 2f;
+                Paint bg = new Paint(Paint.ANTI_ALIAS_FLAG); bg.setStyle(Paint.Style.STROKE);
+                bg.setStrokeWidth(sw); bg.setColor(tint(color, 0.18f));
+                c.drawCircle(cx, cy, r, bg);
+                Paint fg = new Paint(Paint.ANTI_ALIAS_FLAG); fg.setStyle(Paint.Style.STROKE);
+                fg.setStrokeWidth(sw); fg.setStrokeCap(Paint.Cap.ROUND); fg.setColor(color);
+                c.drawArc(cx - r, cy - r, cx + r, cy + r, -90, 360f * frac, false, fg);
+                if (center != null) {
+                    Paint tp = new Paint(Paint.ANTI_ALIAS_FLAG); tp.setColor(color);
+                    tp.setTextSize(dp(13)); tp.setTypeface(Typeface.DEFAULT_BOLD); tp.setTextAlign(Paint.Align.CENTER);
+                    c.drawText(center, cx, cy + dp(5), tp);
+                }
+            }
+        };
+        v.setLayoutParams(new LinearLayout.LayoutParams(dp(sizeDp), dp(sizeDp)));
+        return v;
+    }
     private View eventCard(final Event e) {
         long d = daysDiff(e);
-        int color = COLORS[Math.abs(e.color) % COLORS.length];
+        int base = COLORS[Math.abs(e.color) % COLORS.length];
+        final int color = d == 0 ? Color.rgb(22, 163, 74) : (d > 0 ? base : Color.rgb(124, 58, 237));
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
-        GradientDrawable cardBg = new GradientDrawable(); cardBg.setColor(alphaColor(Color.WHITE)); cardBg.setCornerRadius(dp(12)); cardBg.setStroke(Math.max(1, dp(1)), Color.rgb(226,232,240)); card.setBackground(cardBg);
-        card.setElevation(dp(2));
-        card.setLayoutParams(lpWeight());
-
-        String verb = prefs().getBoolean("hide_affix", false) ? "" : (d == 0 ? "就是今天" : (d > 0 ? "还有" : "已经"));
-        TextView top = text((e.pinned ? "📌 " : "") + e.name + (d == 0 ? "" : verb), 17, Color.WHITE, true);
-        top.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
-        top.setGravity(Gravity.CENTER);
-        top.setPadding(dp(6), dp(10), dp(6), dp(10));
-        GradientDrawable td = new GradientDrawable();
-        td.setColor(alphaColor(color));
-        float r = dp(12);
-        td.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
-        top.setBackground(td);
-        card.addView(top);
-
-        TextView num = text(String.valueOf(Math.abs(d)), 58, Color.rgb(64, 64, 64), true); num.setLetterSpacing(-0.02f); num.setTypeface(numTypeface());
-        num.setGravity(Gravity.CENTER);
-        num.setPadding(0, dp(16), 0, 0);
-        card.addView(num);
-        if (d == 0) {
-            TextView unit = text(d == 0 ? "🎉 就是今天" : "天", 13, curSkin.sub, false);
-            unit.setGravity(Gravity.CENTER);
-            card.addView(unit);
-        }
+        GradientDrawable cardBg = new GradientDrawable();
+        cardBg.setColor(alphaColor(tint(color, 0.08f))); cardBg.setCornerRadius(dp(16));
+        cardBg.setStroke(Math.max(1, dp(1)), tint(color, 0.25f));
+        card.setBackground(cardBg); card.setElevation(dp(1));
+        card.setPadding(dp(16), dp(14), dp(16), dp(0));
+        LinearLayout topRow = new LinearLayout(this); topRow.setOrientation(LinearLayout.HORIZONTAL);
+        topRow.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout left = new LinearLayout(this); left.setOrientation(LinearLayout.VERTICAL);
+        left.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        TextView title = text((e.pinned ? "📌 " : "") + e.name, 16, Color.rgb(71, 85, 105), false);
+        left.addView(title);
         Calendar eff = effectiveDate(e);
-        if (true) {
-            TextView bottom = text(fmtShort(eff) + "\n" + lunarStr(eff), 12, Color.rgb(150, 150, 150), false);
-            bottom.setTypeface(Typeface.create(Typeface.SERIF, Typeface.NORMAL));
-            bottom.setGravity(Gravity.CENTER);
-            bottom.setPadding(dp(4), dp(10), dp(4), dp(10));
-            GradientDrawable bd2 = new GradientDrawable();
-            bd2.setColor(alphaColor(Color.rgb(250, 248, 242)));
-            float br = dp(10);
-            bd2.setCornerRadii(new float[]{0, 0, 0, 0, br, br, br, br});
-            bottom.setBackground(bd2);
-            LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            blp.topMargin = dp(14);
-            bottom.setLayoutParams(blp);
-            card.addView(bottom);
-        }
+        TextView date = text(fmt(eff) + " · " + WEEK[eff.get(Calendar.DAY_OF_WEEK) - 1] + " · " + lunarStr(eff), 12, Color.rgb(148, 163, 184), false);
+        left.addView(date);
+        topRow.addView(left);
+        TextView emoji = text(emojiFor(e), 26, Color.BLACK, false);
+        topRow.addView(emoji);
+        card.addView(topRow);
+        LinearLayout mid = new LinearLayout(this); mid.setOrientation(LinearLayout.HORIZONTAL);
+        mid.setGravity(Gravity.CENTER_VERTICAL); mid.setPadding(0, dp(10), 0, dp(12));
+        LinearLayout pill = new LinearLayout(this); pill.setOrientation(LinearLayout.HORIZONTAL);
+        pill.setGravity(Gravity.CENTER_VERTICAL);
+        GradientDrawable pillBg = new GradientDrawable(); pillBg.setColor(alphaColor(Color.WHITE));
+        pillBg.setCornerRadius(dp(999)); pill.setBackground(pillBg);
+        pill.setPadding(dp(14), dp(4), dp(14), dp(4));
+        String verb = prefs().getBoolean("hide_affix", false) ? "" : (d == 0 ? "就是今天" : (d > 0 ? "还有" : "已经"));
+        if (!verb.isEmpty()) pill.addView(text(verb + " ", 14, color, false));
+        final TextView num = text(String.valueOf(Math.abs(d)), 34, color, true);
+        num.setTypeface(Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)); num.setLetterSpacing(-0.02f);
+        pill.addView(num);
+        pill.addView(text(" 天", 14, color, false));
+        mid.addView(pill);
+        View spacer = new View(this);
+        spacer.setLayoutParams(new LinearLayout.LayoutParams(0, 1, 1f)); mid.addView(spacer);
+        mid.addView(ringView(progressFor(e), color, 44, null));
+        card.addView(mid);
+        // thin progress bar at card bottom
+        FrameLayout bar = new FrameLayout(this);
+        GradientDrawable barBg = new GradientDrawable(); barBg.setColor(tint(color, 0.15f));
+        barBg.setCornerRadius(dp(2)); bar.setBackground(barBg);
+        View fill = new View(this);
+        GradientDrawable fillBg = new GradientDrawable(); fillBg.setColor(color); fillBg.setCornerRadius(dp(2));
+        fill.setBackground(fillBg);
+        final float frac = progressFor(e);
+        bar.addView(fill, new FrameLayout.LayoutParams(0, dp(4)));
+        bar.post(new Runnable() { public void run() {
+            // width set after layout via parent card width estimate
+        }});
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(4));
+        blp.bottomMargin = dp(0); bar.setLayoutParams(blp);
+        // set fill width proportionally once measured
+        final FrameLayout fbar = bar; final View ffill = fill;
+        bar.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            public void onLayoutChange(View v, int l, int t, int r, int b, int ol, int ot, int orr, int ob) {
+                FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int)((r - l) * frac), dp(4));
+                ffill.setLayoutParams(lp);
+            }
+        });
+        card.addView(bar);
         if (e.bgPath != null && !e.bgPath.isEmpty()) {
             try {
                 Bitmap bm = BitmapFactory.decodeFile(e.bgPath);
-                if (bm != null) { BitmapDrawable bd = new BitmapDrawable(getResources(), bm); bd.setAlpha(90); card.setBackground(bd); }
+                if (bm != null) { BitmapDrawable bd = new BitmapDrawable(getResources(), bm); bd.setAlpha(70); card.setBackground(bd); }
             } catch (Exception ignored) {}
         }
+        card.setOnTouchListener(new View.OnTouchListener() {
+            public boolean onTouch(View v, android.view.MotionEvent ev) {
+                if (ev.getAction() == android.view.MotionEvent.ACTION_DOWN)
+                    v.animate().scaleX(0.97f).scaleY(0.97f).setDuration(90).start();
+                else if (ev.getAction() == android.view.MotionEvent.ACTION_UP || ev.getAction() == android.view.MotionEvent.ACTION_CANCEL)
+                    v.animate().scaleX(1f).scaleY(1f).setDuration(140).start();
+                return false;
+            }
+        });
         card.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { showEditor(e); }
+            public void onClick(View v) {
+                num.animate().scaleX(1.18f).scaleY(1.18f).setDuration(110)
+                    .withEndAction(new Runnable() { public void run() {
+                        detailEvent = e; detailUnit = 0; render(); } }).start();
+            }
         });
         return card;
+    }
+
+    private void renderCategories() {
+        LinearLayout head = new LinearLayout(this); head.setOrientation(LinearLayout.HORIZONTAL);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        Button back = btn("‹ 返回", false, new Act() { public void run() { showCategories = false; render(); } });
+        head.addView(back);
+        TextView t = text("分类", 24, curSkin.text, true); t.setPadding(dp(12), 0, 0, 0); head.addView(t);
+        head.setLayoutParams(lpMatch(14)); root.addView(head);
+        ArrayList<String> cats = new ArrayList<String>(); cats.add(null); cats.addAll(categories);
+        for (int i = 0; i < cats.size(); i += 2) {
+            LinearLayout row = new LinearLayout(this); row.setOrientation(LinearLayout.HORIZONTAL);
+            row.addView(categoryCover(cats.get(i), i));
+            if (i + 1 < cats.size()) row.addView(categoryCover(cats.get(i + 1), i + 1));
+            else { View sp = new View(this); sp.setLayoutParams(lpWeight()); row.addView(sp); }
+            row.setLayoutParams(lpMatch(12)); root.addView(row);
+        }
+        TextView tip = text("双列封面网格 · 点开看该分类", 12, curSkin.sub, false);
+        tip.setGravity(Gravity.CENTER); root.addView(tip);
+    }
+    private View categoryCover(final String cat, int idx) {
+        int color = COLORS[idx % COLORS.length];
+        LinearLayout card = new LinearLayout(this); card.setOrientation(LinearLayout.VERTICAL);
+        GradientDrawable bg = new GradientDrawable(); bg.setColor(alphaColor(tint(color, 0.10f)));
+        bg.setCornerRadius(dp(16)); bg.setStroke(Math.max(1, dp(1)), tint(color, 0.22f));
+        card.setBackground(bg); card.setPadding(dp(16), dp(16), dp(16), dp(16));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(150), 1f);
+        lp.setMargins(dp(4), 0, dp(4), 0); card.setLayoutParams(lp);
+        Event fake = new Event(); fake.name = cat == null ? "全部" : cat; fake.category = cat == null ? "" : cat;
+        card.addView(text(cat == null ? "🌍" : emojiFor(fake), 30, Color.BLACK, false));
+        TextView name = text(cat == null ? "全部" : cat, 18, Color.rgb(31, 41, 55), true);
+        name.setPadding(0, dp(10), 0, 0); card.addView(name);
+        int cnt = countIn(cat);
+        card.addView(text(cnt + " 个", 13, Color.rgb(100, 116, 139), false));
+        FrameLayout bar = new FrameLayout(this);
+        GradientDrawable bb = new GradientDrawable(); bb.setColor(tint(color, 0.15f)); bb.setCornerRadius(dp(2));
+        bar.setBackground(bb);
+        View fill = new View(this);
+        GradientDrawable fb = new GradientDrawable(); fb.setColor(color); fb.setCornerRadius(dp(2));
+        fill.setBackground(fb);
+        final float frac = Math.min(1f, cnt / 6f);
+        bar.addView(fill, new FrameLayout.LayoutParams(0, dp(4)));
+        final View ff = fill;
+        bar.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            public void onLayoutChange(View v, int l, int t, int r, int b, int ol, int ot, int orr, int ob) {
+                ff.setLayoutParams(new FrameLayout.LayoutParams((int)((r - l) * Math.max(0.08f, frac)), dp(4)));
+            }
+        });
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(4));
+        blp.topMargin = dp(8); bar.setLayoutParams(blp); card.addView(bar);
+        card.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { filterCategory = cat; showCategories = false; tab = 0; render(); }
+        });
+        return card;
+    }
+
+    private void renderDetail() {
+        final Event e = detailEvent;
+        long d = daysDiff(e);
+        int base = COLORS[Math.abs(e.color) % COLORS.length];
+        final int color = d == 0 ? Color.rgb(22, 163, 74) : (d > 0 ? base : Color.rgb(124, 58, 237));
+        LinearLayout head = new LinearLayout(this); head.setOrientation(LinearLayout.HORIZONTAL);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        Button back = btn("‹ 返回", false, new Act() { public void run() { detailEvent = null; render(); } });
+        head.addView(back);
+        Button edit = btn("编辑", false, new Act() { public void run() { showEditor(e); } });
+        LinearLayout.LayoutParams elp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        elp.leftMargin = dp(8); edit.setLayoutParams(elp); head.addView(edit);
+        head.setLayoutParams(lpMatch(14)); root.addView(head);
+        LinearLayout frameCard = new LinearLayout(this); frameCard.setOrientation(LinearLayout.VERTICAL);
+        frameCard.setGravity(Gravity.CENTER_HORIZONTAL);
+        GradientDrawable fbg = new GradientDrawable(); fbg.setColor(alphaColor(tint(color, 0.07f)));
+        fbg.setCornerRadius(dp(24)); fbg.setStroke(Math.max(1, dp(1)), tint(color, 0.30f));
+        frameCard.setBackground(fbg); frameCard.setPadding(dp(20), dp(28), dp(20), dp(28));
+        frameCard.setLayoutParams(lpMatch(16));
+        TextView emoji = text(emojiFor(e), 44, Color.BLACK, false); emoji.setGravity(Gravity.CENTER);
+        frameCard.addView(emoji);
+        TextView name = text(e.name, 26, tint(color, 0.75f), true); name.setGravity(Gravity.CENTER);
+        name.setPadding(0, dp(10), 0, 0); frameCard.addView(name);
+        String verb = d == 0 ? "就是今天" : (d > 0 ? "还有" : "已经");
+        TextView verbTv = text(verb, 15, color, false); verbTv.setGravity(Gravity.CENTER);
+        frameCard.addView(verbTv);
+        long abs = Math.abs(d);
+        final long val; final String unit;
+        if (detailUnit == 1) { val = abs / 7; unit = "周"; }
+        else if (detailUnit == 2) { val = abs / 30; unit = "月"; }
+        else if (detailUnit == 3) { val = abs * 24; unit = "小时"; }
+        else { val = abs; unit = "天"; }
+        LinearLayout circle = new LinearLayout(this); circle.setOrientation(LinearLayout.VERTICAL);
+        circle.setGravity(Gravity.CENTER);
+        GradientDrawable cbg = new GradientDrawable(); cbg.setShape(GradientDrawable.OVAL);
+        cbg.setColor(alphaColor(Color.WHITE)); cbg.setStroke(Math.max(1, dp(1)), tint(color, 0.45f));
+        circle.setBackground(cbg);
+        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(dp(210), dp(210));
+        clp.topMargin = dp(16); clp.bottomMargin = dp(16); circle.setLayoutParams(clp);
+        final TextView big = text("0", 72, color, true);
+        big.setTypeface(Typeface.create(Typeface.MONOSPACE, Typeface.BOLD));
+        big.setGravity(Gravity.CENTER); circle.addView(big);
+        TextView unitTv = text(unit, 17, color, false); unitTv.setGravity(Gravity.CENTER);
+        circle.addView(unitTv);
+        frameCard.addView(circle);
+        // rolling count animation
+        android.animation.ValueAnimator anim = android.animation.ValueAnimator.ofInt(0, (int) Math.min(val, Integer.MAX_VALUE));
+        anim.setDuration(650);
+        anim.addUpdateListener(new android.animation.ValueAnimator.AnimatorUpdateListener() {
+            public void onAnimationUpdate(android.animation.ValueAnimator a) {
+                big.setText(String.valueOf(a.getAnimatedValue()));
+            }
+        });
+        anim.start();
+        Calendar eff = effectiveDate(e);
+        TextView date = text(fmt(eff) + " · " + WEEK[eff.get(Calendar.DAY_OF_WEEK) - 1], 15, Color.rgb(71, 85, 105), false);
+        date.setGravity(Gravity.CENTER); frameCard.addView(date);
+        TextView lunar = text("农历 " + lunarStr(eff), 13, Color.rgb(148, 163, 184), false);
+        lunar.setGravity(Gravity.CENTER); frameCard.addView(lunar);
+        View ring = ringView(progressFor(e), color, 64, Math.round(progressFor(e) * 100) + "%");
+        LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(dp(64), dp(64));
+        rlp.topMargin = dp(16); ring.setLayoutParams(rlp); frameCard.addView(ring);
+        root.addView(frameCard);
+        String[] units = {"天", "周", "月", "小时"};
+        LinearLayout urow = new LinearLayout(this); urow.setOrientation(LinearLayout.HORIZONTAL);
+        for (int i = 0; i < units.length; i++) {
+            final int ui = i;
+            Button ub = btn(units[i], detailUnit == i, new Act() { public void run() { detailUnit = ui; render(); } });
+            ub.setLayoutParams(lpWeight()); urow.addView(ub);
+        }
+        urow.setLayoutParams(lpMatch(14)); root.addView(urow);
+        Button share = btn("生成分享海报", true, new Act() { public void run() { shareCard(e); } });
+        share.setLayoutParams(lpMatch(10)); root.addView(share);
     }
 
     private void renderCalendar() {
@@ -1141,8 +1364,6 @@ public class MainActivity extends Activity {
             try { startActivityForResult(i, 92); } catch (Exception ex) { Toast.makeText(MainActivity.this, "无法打开文件选择", Toast.LENGTH_LONG).show(); }
         }});
         imp.setLayoutParams(lpMatch(10)); root.addView(imp);
-        TextView widgetTip = text("桌面小部件：长按桌面 → 小部件 → 倒数日，显示最近的日子", 12, curSkin.sub, false);
-        widgetTip.setGravity(Gravity.CENTER); widgetTip.setLayoutParams(lpMatch(10)); root.addView(widgetTip);
 
         renderSettings();
         TextView ver = text("当前版本 v" + VERSION_NAME, 13, curSkin.sub, false);
@@ -2471,7 +2692,7 @@ public class MainActivity extends Activity {
                             .setMessage("删了就没了，确认吗？")
                             .setPositiveButton("删除", new DialogInterface.OnClickListener() {
                                 public void onClick(DialogInterface d, int w) {
-                                    events.remove(e); save(); render();
+                                    events.remove(e); if (detailEvent == e) detailEvent = null; save(); render();
                                     Toast.makeText(MainActivity.this, "已删除", Toast.LENGTH_SHORT).show();
                                 }
                             })
@@ -2812,28 +3033,6 @@ public class MainActivity extends Activity {
             }
         } catch (Exception ignored) {}
     }
-    private void updateWidgetData() {
-        try {
-            Event best = null; long bestD = Long.MAX_VALUE;
-            for (Event e : events) {
-                if (e.archived || e.hidden) continue;
-                long d = daysDiff(e);
-                if (e.pinned) { best = e; bestD = d; break; }
-                if (d >= 0 && d < bestD) { bestD = d; best = e; }
-            }
-            String title = best == null ? "倒数日" : best.name + (bestD == 0 ? " 就是今天" : " 还有");
-            String num = best == null ? "—" : String.valueOf(Math.abs(bestD)) + " 天";
-            String date = best == null ? "打开添加日子" : fmtShort(effectiveDate(best));
-            getSharedPreferences("daoshuri", MODE_PRIVATE).edit()
-                    .putString("widget_title", title).putString("widget_num", num).putString("widget_date", date).apply();
-            Intent i = new Intent(this, CountdownWidget.class);
-            i.setAction(android.appwidget.AppWidgetManager.ACTION_APPWIDGET_UPDATE);
-            int[] ids = android.appwidget.AppWidgetManager.getInstance(this)
-                    .getAppWidgetIds(new android.content.ComponentName(this, CountdownWidget.class));
-            i.putExtra(android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_IDS, ids);
-            sendBroadcast(i);
-        } catch (Exception ignored) {}
-    }
     private void shareCard(Event e) {
         try {
             int W = 1080, H = 1350;
@@ -2971,21 +3170,6 @@ public class MainActivity extends Activity {
             } }));
         root.addView(settingRow("隐藏「还有/已经」前后缀", prefs().getBoolean("hide_affix", false) ? "开" : "关", new Act() {
             public void run() { toggleSetting("hide_affix", false); } }));
-        final String[] hours = {"早上8点", "早上9点", "中午12点", "晚上8点"};
-        final int[] hourVals = {8, 9, 12, 20};
-        int curHour = prefs().getInt("remind_hour", 9); int hi = 1;
-        for (int i = 0; i < hourVals.length; i++) if (hourVals[i] == curHour) hi = i;
-        final int hourIdx = hi;
-        root.addView(settingRow("提醒时间", hours[hourIdx], new Act() {
-            public void run() {
-                new AlertDialog.Builder(MainActivity.this).setTitle("提醒时间")
-                        .setSingleChoiceItems(hours, hourIdx, new DialogInterface.OnClickListener() {
-                            public void onClick(DialogInterface d, int w) {
-                                prefs().edit().putInt("remind_hour", hourVals[w]).apply();
-                                scheduleReminders(); d.dismiss(); render();
-                            }
-                        }).setNegativeButton("取消", null).show();
-            } }));
         root.addView(settingRow("修改资料（显示昵称）", prefs().getString("display_name", "东东"), new Act() {
             public void run() { editDisplayName(); } }));
         root.addView(settingRow("账号与安全", currentAccount.isEmpty() ? "游客" : currentAccount, new Act() {
@@ -2999,20 +3183,12 @@ public class MainActivity extends Activity {
         final String[] fontSizes = {"小", "标准", "大", "特大"};
         root.addView(settingRow("字体大小", fontSizes[prefs().getInt("font_size", 1)], new Act() {
             public void run() { chooseSetting("字体大小", fontSizes, "font_size", 1); } }));
-        root.addView(settingRow("震动反馈", prefs().getBoolean("haptic", true) ? "开" : "关", new Act() {
-            public void run() { toggleSetting("haptic", true); } }));
-        root.addView(settingRow("屏幕常亮", prefs().getBoolean("keep_awake", false) ? "开" : "关", new Act() {
-            public void run() { toggleSetting("keep_awake", false); } }));
         root.addView(settingRow("启动页（每日一句）", prefs().getBoolean("show_splash", true) ? "开" : "关", new Act() {
             public void run() { toggleSetting("show_splash", true); } }));
         root.addView(settingRow("清除缓存", cacheSizeStr(), new Act() {
             public void run() { confirmClearCache(); } }));
         root.addView(settingRow("分享APP给朋友", "下载链接", new Act() {
             public void run() { shareApp(); } }));
-        root.addView(settingRow("意见反馈", "", new Act() {
-            public void run() { feedback(); } }));
-        root.addView(settingRow("隐私说明", "", new Act() {
-            public void run() { showPrivacy(); } }));
         root.addView(settingRow("关于倒数日", "v" + VERSION_NAME, new Act() {
             public void run() { showAbout(); } }));
     }
@@ -3052,33 +3228,9 @@ public class MainActivity extends Activity {
         try { startActivity(Intent.createChooser(i, "分享给朋友")); }
         catch (Exception e) { Toast.makeText(this, "没有可用的分享应用", Toast.LENGTH_SHORT).show(); }
     }
-    private void feedback() {
-        final EditText input = new EditText(this);
-        input.setHint("写下你的建议或遇到的问题");
-        input.setMinLines(3);
-        new AlertDialog.Builder(this).setTitle("意见反馈").setView(input)
-                .setPositiveButton("发送", new DialogInterface.OnClickListener() {
-                    public void onClick(DialogInterface d, int w) {
-                        String v = input.getText().toString().trim();
-                        if (v.isEmpty()) { Toast.makeText(MainActivity.this, "先写点内容", Toast.LENGTH_SHORT).show(); return; }
-                        prefs().edit().putString("last_feedback", v).apply();
-                        Intent i = new Intent(Intent.ACTION_SEND);
-                        i.setType("text/plain");
-                        i.putExtra(Intent.EXTRA_SUBJECT, "倒数日APP意见反馈 v" + VERSION_NAME);
-                        i.putExtra(Intent.EXTRA_TEXT, v);
-                        try { startActivity(Intent.createChooser(i, "选择发送方式")); }
-                        catch (Exception e) { Toast.makeText(MainActivity.this, "已保存在本机", Toast.LENGTH_SHORT).show(); }
-                    }
-                }).setNegativeButton("取消", null).show();
-    }
-    private void showPrivacy() {
-        new AlertDialog.Builder(this).setTitle("隐私说明")
-                .setMessage("· 你的日子、分类、记账、订阅、皮肤照片和本地账号都只存在这台手机里，不上传服务器。\n· 账号密码以加盐哈希保存，不存明文。\n· 只有热点新闻、检查更新、二维码生成会联网；新闻在APP内阅读，不跳转外部浏览器。\n· 备份导出由你自己选择文件位置保存。\n· QQ/微信登录尚未接入，不会读取你的QQ/微信信息。")
-                .setPositiveButton("知道了", null).show();
-    }
     private void showAbout() {
         new AlertDialog.Builder(this).setTitle("关于倒数日")
-                .setMessage("倒数日 v" + VERSION_NAME + "\n不再忘记重要的日子。\n\n倒数/纪念日、分类筛选、日历农历、工具箱、热点新闻、相册皮肤、本地账号、桌面小部件、提醒通知。")
+                .setMessage("倒数日 v" + VERSION_NAME + "\n不再忘记重要的日子。\n\n倒数/纪念日、分类筛选、日历农历、工具箱、热点新闻、相册皮肤、本地账号、提醒通知。")
                 .setPositiveButton("检查更新", new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface d, int w) { checkUpdate(); }
                 })
@@ -3204,7 +3356,7 @@ public class MainActivity extends Activity {
             getSharedPreferences("daoshuri", MODE_PRIVATE).edit()
                     .putString(dataPrefix() + "events", arr.toString()).apply();
             saveCategories();
-            updateWidgetData(); scheduleReminders();
+            scheduleReminders();
         } catch (Exception ex) {
             Toast.makeText(this, "保存失败", Toast.LENGTH_SHORT).show();
         }
