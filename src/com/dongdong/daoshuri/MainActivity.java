@@ -90,7 +90,7 @@ public class MainActivity extends Activity {
     static final int VERSION_CODE = 17;
     static final String VERSION_NAME = "4.0";
     static final String UPDATE_URL = "https://raw.githubusercontent.com/jiangyuan23/-/main/version.json";
-    static final String CHANGELOG = "v4.0：热点正文彻底清洗网页标签只留纯文本段落；国外新闻标题、摘要、正文自动翻译成中文，来源名和日期全中文，界面不出现英文；换皮肤和事件库移到设置里，首页顶部只留日历和排序。\nv3.9：热点重做（卡片带图、点开APP内详情看正文不跳浏览器，刷新真拉最新多源打散，国内中新网/科技之家+国外BBC/卫报/NPR/半岛电视台）；全APP UI精修（统一间距字阶配色圆角阴影，导航选中态、各页卡片一致）。\nv3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/科技之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
+    static final String CHANGELOG = "v4.0：热点正文彻底清洗网页标签只留纯文本段落；国外新闻标题、摘要、正文自动翻译成中文，来源名和日期全中文，界面不出现英文；换皮肤和事件库移到设置里，首页顶部只留日历和排序；修复透明度滑杆在蓝白风下没用，现在卡片、导航、按钮实时生效。\nv3.9：热点重做（卡片带图、点开APP内详情看正文不跳浏览器，刷新真拉最新多源打散，国内中新网/科技之家+国外BBC/卫报/NPR/半岛电视台）；全APP UI精修（统一间距字阶配色圆角阴影，导航选中态、各页卡片一致）。\nv3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/科技之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
 
     private final ArrayList<Event> events = new ArrayList<Event>();
     private final ArrayList<String> categories = new ArrayList<String>();
@@ -356,12 +356,16 @@ public class MainActivity extends Activity {
     }
     private int effectiveCardAlpha() {
         if (cardAlpha >= 0) return Math.max(0, Math.min(255, cardAlpha));
+        if (blueWhite()) return 255;
         return photoSkin ? 88 : Math.min(Math.max(curSkin.alpha, 95), 125);
+    }
+    private int alphaColor(int color) {
+        return Color.argb(effectiveCardAlpha(), Color.red(color), Color.green(color), Color.blue(color));
     }
     private GradientDrawable glass(int radiusDp) {
         GradientDrawable d = new GradientDrawable();
         if (blueWhite()) {
-            d.setColor(Color.WHITE);
+            d.setColor(alphaColor(Color.WHITE));
             d.setCornerRadius(dp(Math.max(14, Math.min(radiusDp, 20))));
             d.setStroke(Math.max(1, dp(1)), Color.rgb(226, 232, 240));
             return d;
@@ -375,7 +379,7 @@ public class MainActivity extends Activity {
     private void styleButton(Button b, boolean primary) {
         if (blueWhite()) {
             GradientDrawable bd = new GradientDrawable();
-            bd.setColor(primary ? BW_BLUE : Color.WHITE);
+            bd.setColor(alphaColor(primary ? BW_BLUE : Color.WHITE));
             bd.setCornerRadius(dp(14));
             bd.setStroke(Math.max(1, dp(1)), primary ? BW_BLUE : Color.rgb(210, 220, 232));
             b.setBackground(bd);
@@ -386,7 +390,7 @@ public class MainActivity extends Activity {
             return;
         }
         GradientDrawable d = new GradientDrawable();
-        d.setColor(primary ? Color.argb(215, Color.red(curSkin.accent), Color.green(curSkin.accent), Color.blue(curSkin.accent))
+        d.setColor(primary ? alphaColor(curSkin.accent)
                 : Color.argb(effectiveCardAlpha(), Color.red(curSkin.cardRgb), Color.green(curSkin.cardRgb), Color.blue(curSkin.cardRgb)));
         d.setCornerRadius(dp(Math.max(6, curSkin.radius / 2)));
         d.setStroke(Math.max(1, dp(1)), Color.argb(170, 255, 255, 255));
@@ -581,7 +585,7 @@ public class MainActivity extends Activity {
         topBar.removeAllViews();
         if (!blueWhite()) { topBar.setVisibility(View.GONE); return; }
         topBar.setVisibility(View.VISIBLE);
-        topBar.setBackgroundColor(BW_BLUE);
+        topBar.setBackgroundColor(alphaColor(BW_BLUE));
         topBar.setGravity(Gravity.CENTER_VERTICAL);
         topBar.setPadding(dp(4), 0, dp(4), 0);
         topBar.addView(topIcon("☰", new Act() { public void run() {
@@ -612,11 +616,10 @@ public class MainActivity extends Activity {
         GradientDrawable navBg = new GradientDrawable();
         boolean darkSkin = isDark(curSkin.bg1) && isDark(curSkin.bg2);
         int tabStyle = prefs().getInt("tab_style", 0);
-        if (blueWhite()) navBg.setColor(Color.WHITE);
-        else if (tabStyle == 1) navBg.setColor(Color.argb(40, 255, 255, 255));
+        if (blueWhite()) navBg.setColor(alphaColor(Color.WHITE));
+        else if (tabStyle == 1) navBg.setColor(Color.argb(Math.min(40, effectiveCardAlpha()), 255, 255, 255));
         else if (tabStyle == 2) navBg.setColor(Color.argb(235, 24, 24, 32));
-        else navBg.setColor(photoSkin ? Color.argb(215, 255, 255, 255)
-                : Color.argb(225, Color.red(curSkin.cardRgb), Color.green(curSkin.cardRgb), Color.blue(curSkin.cardRgb)));
+        else navBg.setColor(alphaColor(photoSkin ? Color.WHITE : curSkin.cardRgb));
         navBg.setStroke(Math.max(1, dp(1)), Color.argb(160, 255, 255, 255));
         navBar.setBackground(navBg);
         navBar.setPadding(dp(6), dp(6), dp(6), dp(8));
@@ -636,12 +639,12 @@ public class MainActivity extends Activity {
             b.setPadding(dp(2), dp(4), dp(2), dp(4));
             b.setLineSpacing(0, 1.05f);
             if (blueWhite()) {
-                if (tab == i && !showArchive) b.setBackground(rounded(Color.rgb(219, 234, 254), 16));
+                if (tab == i && !showArchive) b.setBackground(rounded(alphaColor(Color.rgb(219, 234, 254)), 16));
                 else b.setBackgroundColor(Color.TRANSPARENT);
                 b.setTextColor(tab == i && !showArchive ? BW_BLUE : Color.rgb(148, 163, 184));
                 b.setShadowLayer(0, 0, 0, 0);
             } else if (tab == i && !showArchive) {
-                b.setBackground(rounded(curSkin.accent, 16)); b.setTextColor(Color.WHITE);
+                b.setBackground(rounded(alphaColor(curSkin.accent), 16)); b.setTextColor(Color.WHITE);
                 b.setShadowLayer(dp(3), 0, dp(1), Color.argb(150, 0, 0, 0));
             } else {
                 b.setBackgroundColor(Color.TRANSPARENT);
@@ -790,7 +793,7 @@ public class MainActivity extends Activity {
         top.setGravity(Gravity.CENTER);
         top.setPadding(dp(6), dp(blueWhite() ? 10 : 8), dp(6), dp(blueWhite() ? 10 : 8));
         GradientDrawable td = new GradientDrawable();
-        td.setColor(blueWhite() ? color : Color.argb(195, Color.red(color), Color.green(color), Color.blue(color)));
+        td.setColor(alphaColor(color));
         float r = dp(blueWhite() ? 10 : 18);
         td.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
         top.setBackground(td);
@@ -812,7 +815,7 @@ public class MainActivity extends Activity {
             bottom.setGravity(Gravity.CENTER);
             bottom.setPadding(dp(4), dp(10), dp(4), dp(10));
             GradientDrawable bd2 = new GradientDrawable();
-            bd2.setColor(Color.rgb(250, 248, 242));
+            bd2.setColor(alphaColor(Color.rgb(250, 248, 242)));
             float br = dp(10);
             bd2.setCornerRadii(new float[]{0, 0, 0, 0, br, br, br, br});
             bottom.setBackground(bd2);
@@ -2481,7 +2484,7 @@ public class MainActivity extends Activity {
         final Runnable refreshAlpha = new Runnable() { public void run() {
             alphaLabel.setText("皮肤透明度（卡片/框，左全透明 → 右不透明）：" + effectiveCardAlpha());
             GradientDrawable pd = new GradientDrawable();
-            pd.setColor(Color.argb(effectiveCardAlpha(), Color.red(curSkin.cardRgb), Color.green(curSkin.cardRgb), Color.blue(curSkin.cardRgb)));
+            pd.setColor(alphaColor(blueWhite() ? Color.WHITE : curSkin.cardRgb));
             pd.setCornerRadius(dp(16));
             pd.setStroke(Math.max(1, dp(1)), Color.argb(200, 255, 255, 255));
             alphaPreview.setBackground(pd);

@@ -1,6 +1,6 @@
 {
   "versionCode": 17,
   "versionName": "4.0",
-  "changelog": "v4.0：热点正文清洗标签只留纯文本；国外新闻自动翻译中文，来源日期全中文；换皮肤和事件库移到设置，首页只留日历和排序。",
+  "changelog": "v4.0：热点正文清洗标签、国外新闻自动翻译中文；换皮肤和事件库移到设置；修复透明度滑杆蓝白风没用，卡片导航按钮实时生效。",
   "download_url": "https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
