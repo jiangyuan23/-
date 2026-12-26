@@ -1,6 +1,6 @@
 {
-  "versionCode": 63,
-  "versionName": "8.6",
-  "changelog": "v8.6：首页优化5点：分类筛选右侧箭头独立成可点按钮明确表示还能横滑、不再像被切掉；倒数列表去掉时间轴竖线圆点，卡片统一事件名、日期和还有X天；下方今日状态压成一条小卡（今天·月日星期 / 距离最近事件还有X天，农历小字辅助），去掉时段问候；减弱大面积蓝紫渐变只留一个主色，粉色只作小状态点，首页卡片图标改统一线性符号不用emoji。",
+  "versionCode": 64,
+  "versionName": "8.7",
+  "changelog": "v8.7：「我的」页设置行不再带更新高亮，只保留下面「检查更新」行的红点高亮；首页保持原样。",
   "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
