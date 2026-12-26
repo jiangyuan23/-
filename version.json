@@ -1,6 +1,6 @@
 {
-  "versionCode": 26,
-  "versionName": "4.9",
-  "changelog": "v4.9：详情页大字完整日期提醒备注照片、快速新增一句话识别、今天/归档/重复下一次、分享3模板、设置页暖白统一；更新多源防缓存。",
+  "versionCode": 27,
+  "versionName": "5.0",
+  "changelog": "v5.0：事件模板、农历标注、置顶最多3个+分类筛选、只读分享、提前一周/一天/当天提醒；含详情大字、快速新增、分享模板、设置暖白。",
   "download_url": "https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
