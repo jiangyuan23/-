@@ -1,6 +1,6 @@
 {
-  "versionCode": 49,
-  "versionName": "7.2",
-  "changelog": "v7.2：首页今日概览卡、分类标签带数量、事件卡日期不截断与进度条、搜索无结果清除筛选；日历干支年标题与回到今天、今天描边选中填充、周末弱化、滑动切月、选中日完整日期；修正干支年（2026丙午年）；含v7.1设置分组与换肤独立页。",
+  "versionCode": 50,
+  "versionName": "7.3",
+  "changelog": "v7.3：更新弹窗再加速：启动页一打开就预查新版（不等进首页）、进首页立即用预查结果弹窗、最快源拿到新版立马弹、连接/读取超时和重试间隔再缩短、启动页等待缩短。",
   "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }

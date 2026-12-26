@@ -14,6 +14,7 @@ import android.widget.TextView;
 public class SplashActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        MainActivity.prefetchUpdate(); // v7.3: start update check at app open
         if (!getSharedPreferences("daoshuri", MODE_PRIVATE).getBoolean("show_splash", true)) {
             startActivity(new Intent(this, MainActivity.class)); finish(); return;
         }
@@ -86,6 +87,6 @@ public class SplashActivity extends Activity {
                 startActivity(new Intent(SplashActivity.this, MainActivity.class));
                 finish();
             }
-        }, 350);
+        }, 150); // v7.3: shorter splash, popup sooner
     }
 }
