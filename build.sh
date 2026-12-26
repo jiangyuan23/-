@@ -13,7 +13,7 @@ mkdir -p "$OUT/classes" "$OUT/dex" "$OUT/gen"
 "$BT/aapt2" compile --dir "$APP/res" -o "$OUT/res.zip"
 "$BT/aapt2" link -o "$OUT/app-unsigned.apk" -I "$ANDROID_JAR" \
   --manifest "$APP/AndroidManifest.xml" --java "$OUT/gen" "$OUT/res.zip" \
-  --min-sdk-version 24 --target-sdk-version 34 --version-code 54 --version-name 7.7
+  --min-sdk-version 24 --target-sdk-version 34 --version-code 55 --version-name 7.8
 # Compile Java (no third-party deps)
 javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$ANDROID_JAR" -d "$OUT/classes" \
   $(find "$APP/src" "$OUT/gen" -name '*.java')
