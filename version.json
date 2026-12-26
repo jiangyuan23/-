@@ -1,6 +1,6 @@
 {
-  "versionCode": 44,
-  "versionName": "6.7",
-  "changelog": "v6.7：修复打开APP不弹窗提醒更新：GitHub接口源地址改正确参数（?ref=main，不再乱拼时间戳）、删掉缓存严重滞后的更新源、多源并行任一源拿到新版立马弹窗、只拿到旧缓存时自动重试不再误判已是最新。",
+  "versionCode": 45,
+  "versionName": "6.8",
+  "changelog": "v6.8：快速新增弹窗改版（一句话添加、浅底细边、右上×、识别并继续后确认页、遮罩调浅、字体跟主题）；更新提示加速（打开立即并行检查、最快源立马弹窗、超时缩短）。",
   "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
