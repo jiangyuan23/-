@@ -1,6 +1,6 @@
 {
-  "versionCode": 13,
-  "versionName": "3.6",
-  "changelog": "v3.6：「更多」页新增6个自研小软件免费下载（东东天气/记账/笔记/翻译/壁纸/计算器）；东东音乐升级 v2.0 在线免费曲库（ccMixter CC授权）、东东视频升级 v2.0 免费无版权片库。v3.5：蓝白卡片风界面，去掉倒数本页与拍照按钮，设置项收进设置页，新增「更多」页小软件下载。",
+  "versionCode": 14,
+  "versionName": "3.7",
+  "changelog": "v3.7：去掉「更多」小软件下载区，底部导航只留倒数日/工具箱/热点/我的，界面更简洁。v3.5：蓝白卡片风界面，去掉倒数本页与拍照按钮，设置项收进设置页。",
   "download_url": "https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }

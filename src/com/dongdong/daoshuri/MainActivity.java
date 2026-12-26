@@ -90,7 +90,7 @@ public class MainActivity extends Activity {
     static final int VERSION_CODE = 13;
     static final String VERSION_NAME = "3.6";
     static final String UPDATE_URL = "https://raw.githubusercontent.com/jiangyuan23/-/main/version.json";
-    static final String CHANGELOG = "v3.6：「更多」页新增6个自研小软件免费下载（东东天气/记账/笔记/翻译/壁纸/计算器）；东东音乐升级 v2.0 在线免费曲库（ccMixter CC授权）、东东视频升级 v2.0 免费无版权片库。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示；新增「更多」页东东小软件免费下载（东东音乐/东东视频/番茄专注/习惯打卡，均为自研小软件，点免费下载打开中文下载页自动下载安装）。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/IT之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
+    static final String CHANGELOG = "v3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/IT之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
 
     private final ArrayList<Event> events = new ArrayList<Event>();
     private final ArrayList<String> categories = new ArrayList<String>();
@@ -100,7 +100,7 @@ public class MainActivity extends Activity {
     private FrameLayout frame;
     private ImageView bgImage;
     private View bgOverlay;
-    private int tab = 0;                // 0 home 1 tools 2 news 3 more 4 mine (v3.5: books page removed, categories filter on home)
+    private int tab = 0;                // 0 home 1 tools 2 news 3 mine (v3.7: more/mini-apps page removed)
     private int toolReq = 0; private String toolArg = "";
     private MediaRecorder recorder; private File recordFile;
     private String filterCategory = null;
@@ -562,7 +562,6 @@ public class MainActivity extends Activity {
         if (tab == 0) renderHome();
         else if (tab == 1) renderTools();
         else if (tab == 2) renderNews();
-        else if (tab == 3) renderMore();
         else renderMine();
     }
 
@@ -584,7 +583,7 @@ public class MainActivity extends Activity {
         topBar.setGravity(Gravity.CENTER_VERTICAL);
         topBar.setPadding(dp(4), 0, dp(4), 0);
         topBar.addView(topIcon("☰", new Act() { public void run() {
-            String[] items = {"🎨 换皮肤 / 界面风格", "🧰 工具箱", "🔥 热点", "🧩 更多小软件", "👤 我的"};
+            String[] items = {"🎨 换皮肤 / 界面风格", "🧰 工具箱", "🔥 热点", "👤 我的"};
             new AlertDialog.Builder(MainActivity.this).setTitle("倒数日").setItems(items, new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) {
                     if (w == 0) showSkinPicker();
@@ -592,109 +591,17 @@ public class MainActivity extends Activity {
                 }
             }).show();
         }}));
-        String[] titles = {"倒数日", "工具箱", "热点新闻", "更多", "我的"};
+        String[] titles = {"倒数日", "工具箱", "热点新闻", "我的"};
         TextView title = new TextView(this);
-        title.setText(showArchive ? "归档与隐藏" : showSettings ? "设置" : titles[Math.max(0, Math.min(4, tab))]);
+        title.setText(showArchive ? "归档与隐藏" : showSettings ? "设置" : titles[Math.max(0, Math.min(3, tab))]);
         title.setTextSize(23); title.setTextColor(Color.WHITE);
         title.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
         title.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f));
         title.setGravity(Gravity.CENTER_VERTICAL);
         topBar.addView(title);
-        if (tab == 3 && !showArchive) {
-            topBar.addView(topIcon("♥", new Act() { public void run() {
-                Toast.makeText(MainActivity.this, "东东小软件，全部免费", Toast.LENGTH_SHORT).show();
-            }}));
-        } else {
-            topBar.addView(topIcon("＋", new Act() { public void run() {
-                showEditor(null);
-            }}));
-        }
-    }
-
-    // ---- v3.5 more: self-made mini apps download ----
-    private void renderMore() {
-        LinearLayout banner = new LinearLayout(this);
-        banner.setOrientation(LinearLayout.VERTICAL);
-        GradientDrawable bd = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
-                new int[]{BW_BLUE, Color.rgb(46, 204, 190)});
-        bd.setCornerRadius(dp(12));
-        banner.setBackground(bd);
-        banner.setPadding(dp(18), dp(16), dp(18), dp(16));
-        banner.setLayoutParams(lpMatch(14));
-        TextView bt = text("东东小软件 · 免费下载", 20, Color.WHITE, true);
-        bt.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
-        banner.addView(bt);
-        banner.addView(text("自己开发的小工具，点免费下载，浏览器打开自动下载安装", 13, Color.WHITE, false));
-        root.addView(banner);
-        TextView sec = text("更多应用 · 东东自研", 15, Color.rgb(120, 120, 120), false);
-        sec.setTypeface(Typeface.create(Typeface.SERIF, Typeface.NORMAL));
-        sec.setPadding(dp(2), 0, 0, dp(10));
-        root.addView(sec);
-        String[][] apps = {
-            {"🎵", "东东音乐", "DongMusic", "在线免费曲库可搜索播放收藏下载（ccMixter CC授权）+本地播放", "https://rawcdn.githack.com/jiangyuan23/-/main/%E9%9F%B3%E4%B9%90.html", "76,175,80"},
-            {"🎬", "东东视频", "DongVideo", "免费无版权片库可搜索在线看+本地播放", "https://rawcdn.githack.com/jiangyuan23/-/main/%E8%A7%86%E9%A2%91.html", "255,87,34"},
-            {"🍅", "番茄专注", "FocusTimer", "专注计时+番茄钟，25分钟专注，统计完成次数", "https://rawcdn.githack.com/jiangyuan23/-/main/%E4%B8%93%E6%B3%A8.html", "244,67,54"},
-            {"✅", "习惯打卡", "HabitCheck", "每日习惯打卡，连续天数一目了然", "https://rawcdn.githack.com/jiangyuan23/-/main/%E6%89%93%E5%8D%A1.html", "33,150,243"},
-            {"🌤️", "东东天气", "DongWeather", "城市天气查询，未来7天预报（Open-Meteo免费数据）", "https://rawcdn.githack.com/jiangyuan23/-/main/%E5%A4%A9%E6%B0%94.html", "30,136,229"},
-            {"💰", "东东记账", "DongLedger", "收入支出记账，本月结余一目了然", "https://rawcdn.githack.com/jiangyuan23/-/main/%E8%AE%B0%E8%B4%A6.html", "255,143,0"},
-            {"📝", "东东笔记", "DongNotes", "随手记笔记，可搜索编辑", "https://rawcdn.githack.com/jiangyuan23/-/main/%E7%AC%94%E8%AE%B0.html", "142,36,170"},
-            {"🌐", "东东翻译", "DongTranslate", "中英互译，离线常用词典兜底", "https://rawcdn.githack.com/jiangyuan23/-/main/%E7%BF%BB%E8%AF%91.html", "0,150,136"},
-            {"🖼️", "东东壁纸", "DongWallpaper", "免费无版权壁纸，一键设壁纸/存相册", "https://rawcdn.githack.com/jiangyuan23/-/main/%E5%A3%81%E7%BA%B8.html", "57,73,171"},
-            {"🧮", "东东计算器", "DongCalculator", "简洁计算器，带历史记录", "https://rawcdn.githack.com/jiangyuan23/-/main/%E8%AE%A1%E7%AE%97%E5%99%A8.html", "55,71,79"},
-        };
-        for (int i = 0; i < apps.length; i += 2) {
-            LinearLayout row = new LinearLayout(this);
-            row.setOrientation(LinearLayout.HORIZONTAL);
-            row.addView(miniAppCard(apps[i]));
-            if (i + 1 < apps.length) row.addView(miniAppCard(apps[i + 1]));
-            row.setLayoutParams(lpMatch(12));
-            root.addView(row);
-        }
-        TextView tip = text("下载后点开安装，首次可能要允许「安装未知应用」。小软件数据只存本机。", 12, Color.rgb(150, 150, 150), false);
-        tip.setGravity(Gravity.CENTER); tip.setPadding(dp(8), dp(6), dp(8), 0);
-        root.addView(tip);
-    }
-    private View miniAppCard(final String[] a) {
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setGravity(Gravity.CENTER_HORIZONTAL);
-        card.setBackground(glass(12));
-        card.setElevation(dp(2));
-        card.setPadding(dp(14), dp(18), dp(14), dp(16));
-        card.setLayoutParams(lpWeight());
-        String[] rgb = a[5].split(",");
-        TextView icon = text(a[0], 34, Color.WHITE, true);
-        icon.setGravity(Gravity.CENTER);
-        GradientDrawable id = new GradientDrawable();
-        id.setShape(GradientDrawable.OVAL);
-        id.setColor(Color.rgb(Integer.parseInt(rgb[0]), Integer.parseInt(rgb[1]), Integer.parseInt(rgb[2])));
-        icon.setBackground(id);
-        icon.setLayoutParams(new LinearLayout.LayoutParams(dp(76), dp(76)));
-        card.addView(icon);
-        TextView name = text(a[1], 19, Color.rgb(51, 51, 51), true);
-        name.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
-        name.setPadding(0, dp(12), 0, 0);
-        card.addView(name);
-        card.addView(text(a[2], 14, Color.rgb(51, 51, 51), false));
-        TextView desc = text(a[3], 13, Color.rgb(150, 150, 150), false);
-        desc.setGravity(Gravity.CENTER);
-        desc.setPadding(0, dp(8), 0, dp(14));
-        card.addView(desc);
-        Button dl = new Button(this);
-        dl.setText("免费下载"); dl.setAllCaps(false);
-        dl.setTextColor(Color.WHITE); dl.setTypeface(Typeface.DEFAULT_BOLD); dl.setTextSize(16);
-        GradientDrawable gd = new GradientDrawable();
-        gd.setColor(Color.rgb(92, 184, 92)); gd.setCornerRadius(dp(6));
-        dl.setBackground(gd);
-        dl.setPadding(dp(22), dp(8), dp(22), dp(8));
-        dl.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(a[4]))); }
-                catch (Exception ex) { Toast.makeText(MainActivity.this, "打不开下载页，检查网络", Toast.LENGTH_LONG).show(); }
-            }
-        });
-        card.addView(dl);
-        return card;
+        topBar.addView(topIcon("＋", new Act() { public void run() {
+            showEditor(null);
+        }}));
     }
 
     private void renderNav() {
@@ -711,9 +618,9 @@ public class MainActivity extends Activity {
         navBg.setStroke(Math.max(1, dp(1)), Color.argb(160, 255, 255, 255));
         navBar.setBackground(navBg);
         navBar.setPadding(dp(6), dp(6), dp(6), dp(8));
-        String[] icons = {"📅", "🧰", "🔥", "🧩", "👤"};
-        String[] labels = {"倒数日", "工具箱", "热点", "更多", "我的"};
-        for (int i = 0; i < 5; i++) {
+        String[] icons = {"📅", "🧰", "🔥", "👤"};
+        String[] labels = {"倒数日", "工具箱", "热点", "我的"};
+        for (int i = 0; i < 4; i++) {
             final int idx = i;
             Button b = new Button(this);
             b.setText(icons[i] + "\n" + labels[i]);
