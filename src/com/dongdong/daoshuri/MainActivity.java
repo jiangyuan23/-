@@ -87,10 +87,10 @@ public class MainActivity extends Activity {
     private static final String[] COLOR_NAMES = {"蓝色", "橙色", "红色", "绿色", "紫色", "粉色", "天蓝", "深橙"};
     private static final String[] WEEK = {"星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"};
 
-    static final int VERSION_CODE = 16;
-    static final String VERSION_NAME = "3.9";
+    static final int VERSION_CODE = 17;
+    static final String VERSION_NAME = "4.0";
     static final String UPDATE_URL = "https://raw.githubusercontent.com/jiangyuan23/-/main/version.json";
-    static final String CHANGELOG = "v3.9：热点重做（卡片带图、点开APP内详情看正文不跳浏览器，刷新真拉最新多源打散，国内中新网/IT之家+国外BBC/卫报/NPR/半岛电视台）；全APP UI精修（统一间距字阶配色圆角阴影，导航选中态、各页卡片一致）。\nv3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/IT之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
+    static final String CHANGELOG = "v4.0：热点正文彻底清洗网页标签只留纯文本段落；国外新闻标题、摘要、正文自动翻译成中文，来源名和日期全中文，界面不出现英文；换皮肤和事件库移到设置里，首页顶部只留日历和排序。\nv3.9：热点重做（卡片带图、点开APP内详情看正文不跳浏览器，刷新真拉最新多源打散，国内中新网/科技之家+国外BBC/卫报/NPR/半岛电视台）；全APP UI精修（统一间距字阶配色圆角阴影，导航选中态、各页卡片一致）。\nv3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/科技之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
 
     private final ArrayList<Event> events = new ArrayList<Event>();
     private final ArrayList<String> categories = new ArrayList<String>();
@@ -585,10 +585,10 @@ public class MainActivity extends Activity {
         topBar.setGravity(Gravity.CENTER_VERTICAL);
         topBar.setPadding(dp(4), 0, dp(4), 0);
         topBar.addView(topIcon("☰", new Act() { public void run() {
-            String[] items = {"🎨 换皮肤 / 界面风格", "🧰 工具箱", "🔥 热点", "👤 我的"};
+            String[] items = {"⚙️ 设置", "🧰 工具箱", "🔥 热点", "👤 我的"};
             new AlertDialog.Builder(MainActivity.this).setTitle("倒数日").setItems(items, new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) {
-                    if (w == 0) showSkinPicker();
+                    if (w == 0) { tab = 3; showSettings = true; render(); }
                     else { tab = w; showArchive = false; render(); }
                 }
             }).show();
@@ -716,10 +716,6 @@ public class MainActivity extends Activity {
             public void run() { showCalendar = !showCalendar; render(); }
         });
         calBtn.setLayoutParams(lpWeight()); trow.addView(calBtn);
-        Button skinBtn = btn("🎨 换皮肤", false, new Act() { public void run() { showSkinPicker(); } });
-        skinBtn.setLayoutParams(lpWeight()); trow.addView(skinBtn);
-        Button libBtn = btn("🧰 事件库", false, new Act() { public void run() { showEventLibrary(); } });
-        libBtn.setLayoutParams(lpWeight()); trow.addView(libBtn);
         Button sortBtn = btn("⇅ " + SORT_NAMES[sortMode], false, new Act() { public void run() { sortMode = (sortMode + 1) % 4; getSharedPreferences("daoshuri", MODE_PRIVATE).edit().putInt("sort_mode", sortMode).apply(); render(); } });
         sortBtn.setLayoutParams(lpWeight()); trow.addView(sortBtn);
         trow.setLayoutParams(lpMatch(12));
@@ -748,7 +744,7 @@ public class MainActivity extends Activity {
 
         ArrayList<Event> list = visibleEvents();
         if (list.isEmpty()) {
-            TextView empty = text("🌱 还没有日子\n点右上角 ＋ 添加，或去事件库一键添加", 15, curSkin.sub, false);
+            TextView empty = text("🌱 还没有日子\n点右上角 ＋ 添加", 15, curSkin.sub, false);
             empty.setGravity(Gravity.CENTER);
             empty.setPadding(0, dp(30), 0, dp(30));
             root.addView(empty);
@@ -1574,19 +1570,19 @@ public class MainActivity extends Activity {
     // ---- v3.9 news: in-app cards + detail, multi-source CN+world, real refresh ----
     private static final String[][] NEWS_SOURCES = {
             {"🇨🇳 中新网", "https://www.chinanews.com.cn/rss/scroll-news.xml"},
-            {"🇨🇳 IT之家", "https://www.ithome.com/rss/"},
-            {"🌍 BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml"},
-            {"🌍 The Guardian", "https://www.theguardian.com/world/rss"},
-            {"🌍 NPR", "https://feeds.npr.org/1001/rss.xml"},
-            {"🌍 Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml"}};
+            {"🇨🇳 科技之家", "https://www.ithome.com/rss/"},
+            {"🌍 英国广播公司", "https://feeds.bbci.co.uk/news/world/rss.xml"},
+            {"🌍 卫报", "https://www.theguardian.com/world/rss"},
+            {"🌍 全国公共广播电台", "https://feeds.npr.org/1001/rss.xml"},
+            {"🌍 半岛电视台", "https://www.aljazeera.com/xml/rss/all.xml"}};
     private void renderNews() {
         if (newsDetail != null) { renderNewsDetail(); return; }
         root.addView(header("热点新闻", false));
-        TextView sub = text("国内 + 国外实时热点 · 点卡片在 APP 内看，不跳浏览器", 13, curSkin.sub, false);
+        TextView sub = text("国内 + 国外实时热点（国外自动译中文）· 点卡片在应用内看", 13, curSkin.sub, false);
         sub.setLayoutParams(lpMatch(10)); root.addView(sub);
         Button refresh = btn(newsFetching ? "⏳ 正在拉取最新…" : "🔄 刷新热点（拉最新）", true, new Act() { public void run() { fetchNews(true); } });
         refresh.setLayoutParams(lpMatch(12)); root.addView(refresh);
-        String cache = getSharedPreferences("daoshuri", MODE_PRIVATE).getString("news_cache_v39", "");
+        String cache = getSharedPreferences("daoshuri", MODE_PRIVATE).getString("news_cache_v40", "");
         long ts = getSharedPreferences("daoshuri", MODE_PRIVATE).getLong("news_ts", 0);
         if (cache.isEmpty()) {
             TextView loading = text("正在拉取国内外最新热点…", 15, curSkin.sub, false);
@@ -1656,11 +1652,19 @@ public class MainActivity extends Activity {
             card.addView(iv); loadImageInto(iv, img);
         }
         String body = o.optString("body");
-        if (body.isEmpty()) body = o.optString("desc");
-        if (body.isEmpty()) body = "该来源 RSS 未提供正文摘要。";
+        if (o.optBoolean("foreign") && !o.optBoolean("bodyZh") && !body.isEmpty()) {
+            body = "正在翻译成中文，请稍候…";
+            final JSONObject fo = o; final String rawBody = o.optString("body");
+            new Thread(new Runnable() { public void run() {
+                String zh = translateZh(rawBody.length() > 1800 ? rawBody.substring(0, 1800) : rawBody);
+                try { fo.put("body", zh.equals(rawBody.length() > 1800 ? rawBody.substring(0, 1800) : rawBody) ? "（翻译暂时失败，以下为原文）\n" + zh : zh); fo.put("bodyZh", true); } catch (Exception ignored) {}
+                new Handler(Looper.getMainLooper()).post(new Runnable() { public void run() { if (newsDetail == fo) render(); } });
+            } }).start();
+        } else if (body.isEmpty()) body = o.optString("desc");
+        if (body.isEmpty()) body = "该来源未提供正文摘要。";
         TextView bv = text(body, 15, curSkin.text, false);
         bv.setLineSpacing(dp(4), 1.35f); card.addView(bv);
-        TextView src = text("来源：" + o.optString("src") + "（RSS 摘要/全文，APP 内阅读）", 12, curSkin.sub, false);
+        TextView src = text("来源：" + o.optString("src") + "（应用内阅读）", 12, curSkin.sub, false);
         src.setPadding(0, dp(16), 0, 0); card.addView(src);
         root.addView(card);
     }
@@ -1693,7 +1697,7 @@ public class MainActivity extends Activity {
                             String xml = httpGet(u);
                             java.util.regex.Matcher mm = java.util.regex.Pattern.compile("(?s)<item[ >](.*?)</item>").matcher(xml);
                             int cnt = 0;
-                            while (mm.find() && cnt < 12) {
+                            while (mm.find() && cnt < (idx >= 2 ? 8 : 12)) {
                                 String item = mm.group(1);
                                 String title = stripHtml(xmlTag(item, "title"));
                                 if (title.isEmpty()) continue;
@@ -1704,8 +1708,13 @@ public class MainActivity extends Activity {
                                 o.put("title", title);
                                 o.put("link", xmlTag(item, "link"));
                                 o.put("src", NEWS_SOURCES[idx][0]);
-                                String date = xmlTag(item, "pubDate");
-                                o.put("date", date.length() > 25 ? date.substring(0, 25) : date);
+                                o.put("date", cnDate(xmlTag(item, "pubDate")));
+                                o.put("foreign", idx >= 2);
+                                if (idx >= 2) {
+                                    title = translateZh(title);
+                                    desc = translateZh(desc.length() > 400 ? desc.substring(0, 400) : desc);
+                                    o.put("title", title);
+                                }
                                 o.put("desc", desc.length() > 400 ? desc.substring(0, 400) : desc);
                                 o.put("body", body.length() > 3000 ? body.substring(0, 3000) : body);
                                 o.put("img", newsImage(item));
@@ -1731,7 +1740,7 @@ public class MainActivity extends Activity {
                 newsFetching = false;
                 if (out.length() > 0) {
                     getSharedPreferences("daoshuri", MODE_PRIVATE).edit()
-                            .putString("news_cache_v39", out.toString())
+                            .putString("news_cache_v40", out.toString())
                             .putLong("news_ts", System.currentTimeMillis()).apply();
                     final int n = out.length();
                     new Handler(Looper.getMainLooper()).post(new Runnable() {
@@ -1760,12 +1769,83 @@ public class MainActivity extends Activity {
     }
     private String stripHtml(String v) {
         if (v == null) return "";
-        v = v.replaceAll("(?is)<br[^>]*>", "\n").replaceAll("(?is)</p>", "\n\n")
-             .replaceAll("(?is)<[^>]+>", " ");
-        v = v.replace("&nbsp;", " ").replace("&amp;", "&").replace("&lt;", "<")
-             .replace("&gt;", ">").replace("&quot;", "\"").replace("&#39;", "'").replace("&apos;", "'");
-        v = v.replaceAll("[ \\t]+", " ").replaceAll("\n{3,}", "\n\n");
+        for (int k = 0; k < 3; k++) {
+            String before = v;
+            v = decodeEntities(v);
+            v = v.replaceAll("(?is)<script.*?</script>", " ").replaceAll("(?is)<style.*?</style>", " ");
+            v = v.replaceAll("(?is)<br[^>]*>", "\n").replaceAll("(?is)</(p|div|li|h[1-6]|tr|blockquote)>", "\n\n");
+            v = v.replaceAll("(?is)<[^>]+>", " ");
+            if (v.equals(before)) break;
+        }
+        v = decodeEntities(v);
+        v = v.replaceAll("https?://\\S+", " ").replaceAll("www\\.\\S+", " ");
+        v = v.replaceAll("<[^>]*>", " ");
+        v = v.replaceAll("[ \t]+", " ").replaceAll(" *\n *", "\n").replaceAll("\n{3,}", "\n\n");
         return v.trim();
+    }
+    private String decodeEntities(String v) {
+        v = v.replace("&nbsp;", " ").replace("&lt;", "<").replace("&gt;", ">")
+             .replace("&quot;", "\"").replace("&#39;", "'").replace("&apos;", "'")
+             .replace("&mdash;", "—").replace("&ndash;", "–").replace("&hellip;", "…")
+             .replace("&ldquo;", "“").replace("&rdquo;", "”");
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("&#(x[0-9a-fA-F]+|\\d+);").matcher(v);
+        StringBuffer sb = new StringBuffer();
+        while (m.find()) {
+            try {
+                String g = m.group(1);
+                int cp = g.startsWith("x") ? Integer.parseInt(g.substring(1), 16) : Integer.parseInt(g);
+                m.appendReplacement(sb, java.util.regex.Matcher.quoteReplacement(String.valueOf((char) cp)));
+            } catch (Exception e) { m.appendReplacement(sb, " "); }
+        }
+        m.appendTail(sb);
+        return sb.toString().replace("&amp;", "&");
+    }
+    private String cnDate(String d) {
+        String[] fmts = {"EEE, dd MMM yyyy HH:mm:ss Z", "EEE, dd MMM yyyy HH:mm:ss zzz"};
+        for (String f : fmts) {
+            try {
+                java.util.Date dt = new SimpleDateFormat(f, Locale.ENGLISH).parse(d.trim());
+                return new SimpleDateFormat("M月d日 HH:mm", Locale.CHINA).format(dt);
+            } catch (Exception ignored) {}
+        }
+        return "";
+    }
+    private String translateZh(String text) {
+        if (text == null || text.trim().isEmpty()) return text == null ? "" : text;
+        int han = 0, letters = 0;
+        for (char c : text.toCharArray()) { if (c >= 0x4E00 && c <= 0x9FFF) han++; else if (Character.isLetter(c)) letters++; }
+        if (han > letters) return text;
+        StringBuilder out = new StringBuilder();
+        for (String para : text.split("\n")) {
+            if (para.trim().isEmpty()) { out.append("\n"); continue; }
+            int i = 0;
+            while (i < para.length()) {
+                int end = Math.min(para.length(), i + 420);
+                String chunk = para.substring(i, end);
+                String zh = translateChunk(chunk);
+                out.append(zh == null ? chunk : zh);
+                i = end;
+            }
+            out.append("\n");
+        }
+        return out.toString().trim();
+    }
+    private String translateChunk(String chunk) {
+        try {
+            String u = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-CN&dt=t&q="
+                    + java.net.URLEncoder.encode(chunk, "UTF-8");
+            JSONArray parts = new JSONArray(httpGet(u)).getJSONArray(0);
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < parts.length(); i++) sb.append(parts.getJSONArray(i).optString(0));
+            if (sb.length() > 0) return sb.toString();
+        } catch (Exception ignored) {}
+        try {
+            String u = "https://api.mymemory.translated.net/get?langpair=en|zh-CN&q="
+                    + java.net.URLEncoder.encode(chunk, "UTF-8");
+            String t = new JSONObject(httpGet(u)).getJSONObject("responseData").optString("translatedText");
+            if (!t.isEmpty() && !t.toUpperCase().contains("QUERY") && !t.toUpperCase().contains("INVALID")) return t;
+        } catch (Exception ignored) {}
+        return null;
     }
     private String xmlTag(String s, String tag) {
         java.util.regex.Matcher m = java.util.regex.Pattern.compile("(?s)<" + tag + ">(.*?)</" + tag + ">").matcher(s);
