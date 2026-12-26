@@ -92,8 +92,8 @@ public class MainActivity extends Activity {
     private static final String[] COLOR_NAMES = {"蓝色", "橙色", "红色", "绿色", "紫色", "粉色", "天蓝", "深橙"};
     private static final String[] WEEK = {"星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"};
 
-    static final int VERSION_CODE = 56;
-    static final String VERSION_NAME = "7.9";
+    static final int VERSION_CODE = 57;
+    static final String VERSION_NAME = "8.0";
     // v6.7: all fetched in parallel, first newer wins immediately.
     // GitHub API source must be exactly .../contents/version.json?ref=main
     // (no extra &t= cache-buster appended: buildUpdateUrl leaves it untouched).
@@ -107,7 +107,7 @@ public class MainActivity extends Activity {
         if (base.contains("api.github.com")) return base; // already ?ref=main, append nothing
         return base + (base.contains("?") ? "&" : "?") + "t=" + stamp;
     }
-    static final String CHANGELOG = "v7.9：今日桌宠卡从首页顶部挪到事件列表下方，改紧凑横条（左桌宠、中间今天日期农历、右侧最近事件），桌宠放大明显可点、长按换形象。\nv7.8：桌宠可长按从相册选图片做2D小人（圆形裁切、存本机持久化，重启还在），可恢复小猫；点它照样跳动说话。\nv7.7：今日卡加桌宠互动：点小猫会跳动并轮换说话（跟最近事件相关），今日卡底色/描边/问候/状态胶囊全部跟当前主题配色。\nv7.6：今日状态卡动态文案：按时段问候（早上好/下午好/晚上好/夜深了），按最近事件距离变文案（就是今天/明天就是/临近了/慢慢期待），今天多个事件显示个数，没有未来事件时提示添加。\nv7.5：日历农历改回简洁版：每格只显示农历日（如十九），初一显示农历月名（如冬月），选中日详情仍显示完整农历干支年月日；主页加今日提醒条（今日日期、农历与离最近事件还有几天，点进详情）。\nv7.4：日历加上农历：每格下方显示完整农历月日小字（如冬月十九，初一显示月份），选中日详情显示农历干支年月日。\nv7.3：更新弹窗再加速：启动页一打开就预查新版（不等进首页）、进首页立即用预查结果弹窗、最快源拿到新版立马弹、连接/读取超时和重试间隔再缩短。\nv7.2：首页日历改版8点：首页今日概览卡（公历/星期/农历干支/最近日子）、分类标签带数量、事件卡日期行不截断、卡片底部进度条、搜索无结果可清除筛选；日历标题带干支年与回到今天、今天描边与选中填充区分且周末弱化、左右滑动切月、选中日详情完整日期与事件倒数。修正干支年（2026年为丙午年）。\nv7.1：设置改分组列表行（外观/首页显示/日历与数据/通用，统一行高、当前值和箭头）；换肤改独立页面：当前主题预览、内置主题与主题配色双列小预览卡、自定义背景/卡片/强调色与透明度/圆角/玻璃透明度滑杆、底部固定「应用主题/保存为我的主题」。\nv7.0：颜色规范统一：全APP只用一个主题主色（按钮/大数字/选中态）、分类只用小圆点区分、背景改中性纯色、卡片白/深卡；换皮肤每套主题显示背景·卡片·主色组合预览；设置/换肤改版：分组卡片、统一行（名称左/值右/›）、换肤入口带当前主题三色点、玻璃通透度带预览与恢复、主题按浅色/深色分组。\nv6.9：布局收紧：分类标签横滑加右侧渐隐和›提示、首页改全宽事件列表不再单卡靠左、日历选中日显示当天事件卡片（没事件可点＋添加日子并预填日期）、我的页收紧间距统一图标行高并加版本检查更新行。\nv6.8：快速新增弹窗改版（一句话添加、浅底细边、右上×、识别并继续后确认页、遮罩调浅、字体跟主题）；更新提示加速：打开APP立即并行检查（不等启动页和延迟）、最快源拿到新版立马弹窗、连接/读取超时缩短、删掉慢的重定向源、重试间隔缩短。\nv6.7：修复打开APP不弹窗提醒更新：GitHub接口源地址改正确参数（?ref=main，不再乱拼时间戳）、删掉缓存严重滞后的更新源、多源并行任一源拿到新版立马弹窗、只拿到旧缓存时自动重试不再误判已是最新。\nv6.6：弹窗底色改为当前主题底色，不再是白底（含快速新增、更新弹窗和全部弹窗），和主题配色成一套。\nv6.5：修复打开APP不弹窗提醒更新：更新源改多源并行检查、国内加速源优先、短超时，谁先拿到新版谁立刻弹窗；点稍后下次打开还会提醒。\nv6.4：所有弹窗跟随主题配色（底色、卡片、主色、圆角），含快速新增和更新弹窗。\nv6.3：修复打开APP不弹窗提醒更新（更新源加GitHub官方接口防缓存、失败自动重试多次、打开和回到APP都检查，有新版必弹居中卡片）。\nv6.2：设置里删掉归档与隐藏、备份导出/导入、密码保护（应用锁）；新增17套主题（松烟青、酒红梅、靛灰蓝、焦糖棕、紫藤灰、孔雀蓝绿、樱花粉、天空蓝、抹茶绿、葡萄紫、石板灰、柠檬黄、珊瑚橙、湖水青、玫瑰红、靛青蓝、奶茶棕），低饱和深主色、白卡，在换皮肤色板预览选择。\nv6.1：更新提醒改为居中弹出小卡片，不再贴在页面顶部；点「稍后」关闭小卡片，点「立即更新」直接下载安装。\nv6.0：首页改轻快色块风（分类Chip横滑、双列柔和色块网格、图标，颜色控制在蓝/粉/绿/杏四组）；旅行事件显示为票根卡；设置可切换时间轴视图、详情页进度环可开关。\nv5.9：删除夜间模式主题（其余18套主题保留，午夜墨蓝、深海蓝深色主题不变；原来选了夜间模式的自动切回雾紫默认）。\nv5.8：再新增8套主题（梅子灰紫、陶土红、橄榄绿、雾霭蓝、柚子黄绿、墨灰极简、午夜墨蓝深色、深海蓝深色）。\nv5.7：新增6套主题（薄荷绿、莓果粉、蜂蜜金、鸢尾紫、云朵蓝、青瓷绿），白卡，在换皮肤色板预览选择。\nv5.6：设置新增苹果玻璃通透度滑杆，拖动实时改变卡片、导航、按钮毛玻璃透明度并保存。\nv5.5：删除工具箱入口及页面，我的页快捷入口只保留热点；修复自动更新提醒：打开/回到APP必查新版，有新版弹窗+顶部条提醒，不再被稍后记录挡住，更新源提速。\nv5.4：新增五套主题（雾紫默认、森林绿、暖杏橘、海盐蓝、夜间模式），在设置「换皮肤」里选择，全APP底色、主色、卡片和文字同步生效并保存。\nv5.3：打开APP自动检查新版，有新版在页面顶部显示提醒条，可点「立即更新」下载安装，或点「稍后」当天不再提醒（手动检查更新不受影响）。\nv5.2：周期算法明确（每周/每月/每年/农历每年）；每月固定日（如发薪日31号）遇到当月没有该日可选提前到月末或顺延下月1日，编辑页可选并说明，每年2月29日同理；首页排序默认按日期，可选置顶优先/最近优先/名称/新建优先。\nv5.1：单位切换加分钟、提醒30/7/1/当天/自定义、导入系统日历去重可撤销、自然日与精确时刻计算说明。\nv5.0：事件模板、农历标注、置顶最多3个+分类筛选、只读分享文本、提前一周/一天/当天提醒。\nv4.9：详情页大字完整日期提醒备注照片、快速新增一句话识别日期、今天/归档/重复下一次状态、分享卡片3套模板；检查更新多源防缓存。\nv4.8：检查更新换多源（国内加速源优先、原源备用），防缓存，确保能刷到新版。\nv4.7：日历每格下方显示农历小字，登记的纪念日标点和名称；日历下方显示选中日的农历与纪念日内容，点日期切换。\nv4.6：「我的」页重排（只留一个标题、横向个人信息卡与统计、账号管理两行、隐藏未开放的QQ/微信登录、工具箱/热点并排、设置改列表行；暖白底白卡、深灰正文、统一线性图标与16–20圆角，去掉大面积浅紫渐变和彩色表情）。\nv4.5：配色对比度修正（小字辅助色加深、蓝紫小字改深蓝紫，浅蓝紫只留大数字和装饰，日期提醒更清楚）。\nv4.4：添加/编辑界面简化（事件名、目标日公历农历切换、倒数本分类、置顶开关、重复点选、进阶设置折叠收纳颜色备注提醒等、大保存按钮，删掉单选框堆叠）。\nv4.3：温柔日记风试版（暖白底、蓝紫主色、淡杏辅助、白圆角卡、主视觉大卡、接下来的日子列表、圆形添加按钮；苹果式大圆角毛玻璃通透柔和阴影；底部改为倒数日/日历/我的，工具箱和热点移到我的页，功能不丢；设置删掉没用/重复项，只留真有用有反应的；v4.2已保留可回退）。\nv4.2：按新版预览重做首页（圆角卡片极淡底色边框、等宽大数字底衬、emoji角落、细进度条+进度环、分类Chip与双列封面网格）；详情页相框大数字、单位切换（天/周/月/小时）、进度环、生成分享海报；入场交错淡入、点击脉冲、按压回弹、添加按钮旋转展开、数字滚动计数；删掉桌面小部件；设置删掉震动反馈、屏幕常亮、意见反馈、隐私说明、提醒时间。\nv4.1：首页固定蓝顶栏双列白卡彩色顶条大数字底部米色日期农历条；国外新闻多源翻译重试，失败不显示英文；透明度滑杆在蓝白风下明显生效；删掉没用或点了没反应的设置项。\nv4.0：热点正文彻底清洗网页标签只留纯文本段落；国外新闻标题、摘要、正文自动翻译成中文，来源名和日期全中文，界面不出现英文；换皮肤和事件库移到设置里，首页顶部只留日历和排序；修复透明度滑杆在蓝白风下没用，现在卡片、导航、按钮实时生效。\nv3.9：热点重做（卡片带图、点开APP内详情看正文不跳浏览器，刷新真拉最新多源打散，国内中新网/科技之家+国外BBC/卫报/NPR/半岛电视台）；全APP UI精修（统一间距字阶配色圆角阴影，导航选中态、各页卡片一致）。\nv3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/科技之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
+    static final String CHANGELOG = "v8.0：桌宠强互动：可拖动、点它说话、喂食/玩耍按钮、心情值（持久化，隔天会降，互动提升）。\nv7.9：今日桌宠卡从首页顶部挪到事件列表下方，改紧凑横条（左桌宠、中间今天日期农历、右侧最近事件），桌宠放大明显可点、长按换形象。\nv7.8：桌宠可长按从相册选图片做2D小人（圆形裁切、存本机持久化，重启还在），可恢复小猫；点它照样跳动说话。\nv7.7：今日卡加桌宠互动：点小猫会跳动并轮换说话（跟最近事件相关），今日卡底色/描边/问候/状态胶囊全部跟当前主题配色。\nv7.6：今日状态卡动态文案：按时段问候（早上好/下午好/晚上好/夜深了），按最近事件距离变文案（就是今天/明天就是/临近了/慢慢期待），今天多个事件显示个数，没有未来事件时提示添加。\nv7.5：日历农历改回简洁版：每格只显示农历日（如十九），初一显示农历月名（如冬月），选中日详情仍显示完整农历干支年月日；主页加今日提醒条（今日日期、农历与离最近事件还有几天，点进详情）。\nv7.4：日历加上农历：每格下方显示完整农历月日小字（如冬月十九，初一显示月份），选中日详情显示农历干支年月日。\nv7.3：更新弹窗再加速：启动页一打开就预查新版（不等进首页）、进首页立即用预查结果弹窗、最快源拿到新版立马弹、连接/读取超时和重试间隔再缩短。\nv7.2：首页日历改版8点：首页今日概览卡（公历/星期/农历干支/最近日子）、分类标签带数量、事件卡日期行不截断、卡片底部进度条、搜索无结果可清除筛选；日历标题带干支年与回到今天、今天描边与选中填充区分且周末弱化、左右滑动切月、选中日详情完整日期与事件倒数。修正干支年（2026年为丙午年）。\nv7.1：设置改分组列表行（外观/首页显示/日历与数据/通用，统一行高、当前值和箭头）；换肤改独立页面：当前主题预览、内置主题与主题配色双列小预览卡、自定义背景/卡片/强调色与透明度/圆角/玻璃透明度滑杆、底部固定「应用主题/保存为我的主题」。\nv7.0：颜色规范统一：全APP只用一个主题主色（按钮/大数字/选中态）、分类只用小圆点区分、背景改中性纯色、卡片白/深卡；换皮肤每套主题显示背景·卡片·主色组合预览；设置/换肤改版：分组卡片、统一行（名称左/值右/›）、换肤入口带当前主题三色点、玻璃通透度带预览与恢复、主题按浅色/深色分组。\nv6.9：布局收紧：分类标签横滑加右侧渐隐和›提示、首页改全宽事件列表不再单卡靠左、日历选中日显示当天事件卡片（没事件可点＋添加日子并预填日期）、我的页收紧间距统一图标行高并加版本检查更新行。\nv6.8：快速新增弹窗改版（一句话添加、浅底细边、右上×、识别并继续后确认页、遮罩调浅、字体跟主题）；更新提示加速：打开APP立即并行检查（不等启动页和延迟）、最快源拿到新版立马弹窗、连接/读取超时缩短、删掉慢的重定向源、重试间隔缩短。\nv6.7：修复打开APP不弹窗提醒更新：GitHub接口源地址改正确参数（?ref=main，不再乱拼时间戳）、删掉缓存严重滞后的更新源、多源并行任一源拿到新版立马弹窗、只拿到旧缓存时自动重试不再误判已是最新。\nv6.6：弹窗底色改为当前主题底色，不再是白底（含快速新增、更新弹窗和全部弹窗），和主题配色成一套。\nv6.5：修复打开APP不弹窗提醒更新：更新源改多源并行检查、国内加速源优先、短超时，谁先拿到新版谁立刻弹窗；点稍后下次打开还会提醒。\nv6.4：所有弹窗跟随主题配色（底色、卡片、主色、圆角），含快速新增和更新弹窗。\nv6.3：修复打开APP不弹窗提醒更新（更新源加GitHub官方接口防缓存、失败自动重试多次、打开和回到APP都检查，有新版必弹居中卡片）。\nv6.2：设置里删掉归档与隐藏、备份导出/导入、密码保护（应用锁）；新增17套主题（松烟青、酒红梅、靛灰蓝、焦糖棕、紫藤灰、孔雀蓝绿、樱花粉、天空蓝、抹茶绿、葡萄紫、石板灰、柠檬黄、珊瑚橙、湖水青、玫瑰红、靛青蓝、奶茶棕），低饱和深主色、白卡，在换皮肤色板预览选择。\nv6.1：更新提醒改为居中弹出小卡片，不再贴在页面顶部；点「稍后」关闭小卡片，点「立即更新」直接下载安装。\nv6.0：首页改轻快色块风（分类Chip横滑、双列柔和色块网格、图标，颜色控制在蓝/粉/绿/杏四组）；旅行事件显示为票根卡；设置可切换时间轴视图、详情页进度环可开关。\nv5.9：删除夜间模式主题（其余18套主题保留，午夜墨蓝、深海蓝深色主题不变；原来选了夜间模式的自动切回雾紫默认）。\nv5.8：再新增8套主题（梅子灰紫、陶土红、橄榄绿、雾霭蓝、柚子黄绿、墨灰极简、午夜墨蓝深色、深海蓝深色）。\nv5.7：新增6套主题（薄荷绿、莓果粉、蜂蜜金、鸢尾紫、云朵蓝、青瓷绿），白卡，在换皮肤色板预览选择。\nv5.6：设置新增苹果玻璃通透度滑杆，拖动实时改变卡片、导航、按钮毛玻璃透明度并保存。\nv5.5：删除工具箱入口及页面，我的页快捷入口只保留热点；修复自动更新提醒：打开/回到APP必查新版，有新版弹窗+顶部条提醒，不再被稍后记录挡住，更新源提速。\nv5.4：新增五套主题（雾紫默认、森林绿、暖杏橘、海盐蓝、夜间模式），在设置「换皮肤」里选择，全APP底色、主色、卡片和文字同步生效并保存。\nv5.3：打开APP自动检查新版，有新版在页面顶部显示提醒条，可点「立即更新」下载安装，或点「稍后」当天不再提醒（手动检查更新不受影响）。\nv5.2：周期算法明确（每周/每月/每年/农历每年）；每月固定日（如发薪日31号）遇到当月没有该日可选提前到月末或顺延下月1日，编辑页可选并说明，每年2月29日同理；首页排序默认按日期，可选置顶优先/最近优先/名称/新建优先。\nv5.1：单位切换加分钟、提醒30/7/1/当天/自定义、导入系统日历去重可撤销、自然日与精确时刻计算说明。\nv5.0：事件模板、农历标注、置顶最多3个+分类筛选、只读分享文本、提前一周/一天/当天提醒。\nv4.9：详情页大字完整日期提醒备注照片、快速新增一句话识别日期、今天/归档/重复下一次状态、分享卡片3套模板；检查更新多源防缓存。\nv4.8：检查更新换多源（国内加速源优先、原源备用），防缓存，确保能刷到新版。\nv4.7：日历每格下方显示农历小字，登记的纪念日标点和名称；日历下方显示选中日的农历与纪念日内容，点日期切换。\nv4.6：「我的」页重排（只留一个标题、横向个人信息卡与统计、账号管理两行、隐藏未开放的QQ/微信登录、工具箱/热点并排、设置改列表行；暖白底白卡、深灰正文、统一线性图标与16–20圆角，去掉大面积浅紫渐变和彩色表情）。\nv4.5：配色对比度修正（小字辅助色加深、蓝紫小字改深蓝紫，浅蓝紫只留大数字和装饰，日期提醒更清楚）。\nv4.4：添加/编辑界面简化（事件名、目标日公历农历切换、倒数本分类、置顶开关、重复点选、进阶设置折叠收纳颜色备注提醒等、大保存按钮，删掉单选框堆叠）。\nv4.3：温柔日记风试版（暖白底、蓝紫主色、淡杏辅助、白圆角卡、主视觉大卡、接下来的日子列表、圆形添加按钮；苹果式大圆角毛玻璃通透柔和阴影；底部改为倒数日/日历/我的，工具箱和热点移到我的页，功能不丢；设置删掉没用/重复项，只留真有用有反应的；v4.2已保留可回退）。\nv4.2：按新版预览重做首页（圆角卡片极淡底色边框、等宽大数字底衬、emoji角落、细进度条+进度环、分类Chip与双列封面网格）；详情页相框大数字、单位切换（天/周/月/小时）、进度环、生成分享海报；入场交错淡入、点击脉冲、按压回弹、添加按钮旋转展开、数字滚动计数；删掉桌面小部件；设置删掉震动反馈、屏幕常亮、意见反馈、隐私说明、提醒时间。\nv4.1：首页固定蓝顶栏双列白卡彩色顶条大数字底部米色日期农历条；国外新闻多源翻译重试，失败不显示英文；透明度滑杆在蓝白风下明显生效；删掉没用或点了没反应的设置项。\nv4.0：热点正文彻底清洗网页标签只留纯文本段落；国外新闻标题、摘要、正文自动翻译成中文，来源名和日期全中文，界面不出现英文；换皮肤和事件库移到设置里，首页顶部只留日历和排序；修复透明度滑杆在蓝白风下没用，现在卡片、导航、按钮实时生效。\nv3.9：热点重做（卡片带图、点开APP内详情看正文不跳浏览器，刷新真拉最新多源打散，国内中新网/科技之家+国外BBC/卫报/NPR/半岛电视台）；全APP UI精修（统一间距字阶配色圆角阴影，导航选中态、各页卡片一致）。\nv3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/科技之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
 
     private final ArrayList<Event> events = new ArrayList<Event>();
     private final ArrayList<String> categories = new ArrayList<String>();
@@ -1194,8 +1194,7 @@ public class MainActivity extends Activity {
         else dynCopy = "距离" + nearest.name + "还有" + nearestD + "天";
         final Event nearestF = nearest;
         LinearLayout overview = new LinearLayout(this);
-        overview.setOrientation(LinearLayout.HORIZONTAL);
-        overview.setGravity(Gravity.CENTER_VERTICAL);
+        overview.setOrientation(LinearLayout.VERTICAL);
         GradientDrawable ovBg = new GradientDrawable();
         ovBg.setColor(themeNight() ? themeCard() : alphaColor(themeCard())); ovBg.setCornerRadius(dp(20));
         ovBg.setStroke(Math.max(1, dp(1)), tint(themePrimary(), 0.45f));
@@ -1208,8 +1207,13 @@ public class MainActivity extends Activity {
         ovDate.setSingleLine(true); ovLeft.addView(ovDate);
         TextView ovLunar = text("农历 " + lunarStr(now), 12, themeSub(), false);
         ovLunar.setPadding(0, dp(2), 0, 0); ovLeft.addView(ovLunar);
-        final TextView petSpeech = text("点桌宠聊聊 · 长按换形象", 11, themePrimary(), false);
+        final TextView petSpeech = text("拖我 · 点我说话 · 长按换形象", 11, themePrimary(), false);
         petSpeech.setPadding(0, dp(3), 0, 0); ovLeft.addView(petSpeech);
+        final int[] petMood = {prefs().getInt("pet_mood", 60)};
+        long petDay = prefs().getLong("pet_mood_day", 0);
+        long todayDay = now.getTimeInMillis() / 86400000L;
+        if (petDay > 0 && todayDay > petDay) petMood[0] = Math.max(10, petMood[0] - (int)Math.min(30, (todayDay-petDay)*10));
+        prefs().edit().putInt("pet_mood", petMood[0]).putLong("pet_mood_day", todayDay).apply();
         final FrameLayout pet = new FrameLayout(this);
         GradientDrawable petBg = new GradientDrawable(); petBg.setShape(GradientDrawable.OVAL);
         petBg.setColor(themeNight() ? themeTint() : Color.WHITE);
@@ -1233,56 +1237,118 @@ public class MainActivity extends Activity {
         }
         LinearLayout.LayoutParams petLp = new LinearLayout.LayoutParams(dp(62), dp(62));
         petLp.rightMargin = dp(10); pet.setLayoutParams(petLp);
-        pet.setOnLongClickListener(new View.OnLongClickListener() {
-            public boolean onLongClick(View v) {
+        final Runnable petLong = new Runnable() { public void run() {
                 new AlertDialog.Builder(MainActivity.this)
                     .setTitle("桌宠形象")
-                    .setItems(new String[]{"从相册选图片做2D小人", "恢复小猫"}, new DialogInterface.OnClickListener() {
+                    .setItems(new String[]{"从相册选图片做2D小人", "恢复小猫", "回到原位"}, new DialogInterface.OnClickListener() {
                         public void onClick(DialogInterface d, int which) {
                             if (which == 0) {
-                                Intent i = new Intent(Intent.ACTION_PICK);
-                                i.setType("image/*");
+                                Intent i = new Intent(Intent.ACTION_PICK); i.setType("image/*");
                                 try { startActivityForResult(Intent.createChooser(i, "选择桌宠图片"), 96); }
                                 catch (Exception e) { Toast.makeText(MainActivity.this, "打不开相册", Toast.LENGTH_SHORT).show(); }
-                            } else {
+                            } else if (which == 1) {
                                 prefs().edit().putBoolean("pet_custom", false).apply();
-                                new File(getFilesDir(), "pet_custom.jpg").delete();
-                                render();
-                            }
+                                new File(getFilesDir(), "pet_custom.jpg").delete(); render();
+                            } else pet.animate().translationX(0).translationY(0).setDuration(220).start();
                         }
                     }).show();
+        }};
+        final String[] petLines = nearest == null
+            ? new String[]{"喵～加个日子吧", "今天也要开心呀", "点 ＋ 记下期待吧", "喂我一点好吃的嘛"}
+            : nearestD == 0 ? new String[]{"🎉 今天就是「" + nearest.name + "」！", "喵呜～值得庆祝", "别忘了拍照留念", "今天心情超好！"}
+            : nearestD == 1 ? new String[]{"明天就是「" + nearest.name + "」啦", "今晚早点休息哦", "喵～准备好了吗", "陪我玩一会儿吧"}
+            : new String[]{"「" + nearest.name + "」还有 " + nearestD + " 天", "慢慢期待，我陪你等", "喵～今天也要加油", "拖我走走也行哦"};
+        final int[] petIdx = {0};
+        final TextView[] moodRef = new TextView[1];
+        final View[] moodFillRef = new View[1];
+        final Runnable[] moodUpdate = new Runnable[1];
+        moodUpdate[0] = new Runnable() { public void run() {
+            petMood[0] = Math.max(0, Math.min(100, petMood[0]));
+            prefs().edit().putInt("pet_mood", petMood[0]).putLong("pet_mood_day", todayDay).apply();
+            if (moodRef[0] != null) moodRef[0].setText("心情 " + petMood[0] + (petMood[0]>=80?" · 超开心 😻":petMood[0]>=55?" · 开心 😺":petMood[0]>=30?" · 一般 🐱":" · 想被陪陪 🥺"));
+            if (moodFillRef[0] != null) moodFillRef[0].post(new Runnable(){public void run(){
+                View parent=(View)moodFillRef[0].getParent();
+                if(parent!=null) moodFillRef[0].setLayoutParams(new FrameLayout.LayoutParams((int)(parent.getWidth()*petMood[0]/100f), dp(6)));
+            }});
+        }};
+        final Runnable petTalk = new Runnable() { public void run() {
+            petSpeech.setText(petLines[petIdx[0] % petLines.length]); petIdx[0]++;
+            petMood[0] += 2; moodUpdate[0].run();
+            pet.animate().cancel(); pet.setScaleX(1f); pet.setScaleY(1f);
+            float keepY = pet.getTranslationY();
+            pet.animate().scaleX(1.22f).scaleY(0.82f).setDuration(110)
+                .withEndAction(new Runnable() { public void run() {
+                    pet.animate().scaleX(0.94f).scaleY(1.16f).translationY(keepY-dp(10)).setDuration(140)
+                        .withEndAction(new Runnable() { public void run() {
+                            pet.animate().scaleX(1f).scaleY(1f).translationY(keepY).setDuration(160).start();
+                        }}).start();
+                }}).start();
+        }};
+        pet.setOnTouchListener(new View.OnTouchListener() {
+            float downX, downY, startTX, startTY; long downT; boolean moved, longFired;
+            public boolean onTouch(View v, android.view.MotionEvent ev) {
+                if (ev.getAction() == android.view.MotionEvent.ACTION_DOWN) {
+                    downX = ev.getRawX(); downY = ev.getRawY(); startTX = v.getTranslationX(); startTY = v.getTranslationY();
+                    downT = System.currentTimeMillis(); moved = false; longFired = false;
+                    v.getParent().requestDisallowInterceptTouchEvent(true);
+                    v.postDelayed(new Runnable(){public void run(){ if(!moved && System.currentTimeMillis()-downT>=480){ longFired=true; petLong.run(); } }}, 500);
+                    return true;
+                } else if (ev.getAction() == android.view.MotionEvent.ACTION_MOVE) {
+                    float dx = ev.getRawX()-downX, dy = ev.getRawY()-downY;
+                    if (Math.abs(dx) > dp(8) || Math.abs(dy) > dp(8)) moved = true;
+                    if (moved) {
+                        v.setTranslationX(Math.max(-dp(10), Math.min(dp(220), startTX+dx)));
+                        v.setTranslationY(Math.max(-dp(46), Math.min(dp(46), startTY+dy)));
+                        petSpeech.setText("哇～被你拖着走啦");
+                    }
+                    return true;
+                } else if (ev.getAction() == android.view.MotionEvent.ACTION_UP || ev.getAction() == android.view.MotionEvent.ACTION_CANCEL) {
+                    v.getParent().requestDisallowInterceptTouchEvent(false);
+                    if (!moved && !longFired && System.currentTimeMillis()-downT < 480) petTalk.run();
+                    else if (moved) { petMood[0] += 3; moodUpdate[0].run(); petSpeech.setText("嘿嘿，好玩！长按可回到原位"); }
+                    return true;
+                }
                 return true;
             }
         });
-        final String[] petLines = nearest == null
-            ? new String[]{"喵～加个日子吧", "今天也要开心呀", "点 ＋ 记下期待吧"}
-            : nearestD == 0 ? new String[]{"🎉 今天就是「" + nearest.name + "」！", "喵呜～值得庆祝", "别忘了拍照留念"}
-            : nearestD == 1 ? new String[]{"明天就是「" + nearest.name + "」啦", "今晚早点休息哦", "喵～准备好了吗"}
-            : new String[]{"「" + nearest.name + "」还有 " + nearestD + " 天", "慢慢期待，我陪你等", "喵～今天也要加油"};
-        final int[] petIdx = {0};
-        pet.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                petSpeech.setText(petLines[petIdx[0] % petLines.length]); petIdx[0]++;
-                v.animate().cancel();
-                v.setScaleX(1f); v.setScaleY(1f); v.setTranslationY(0f);
-                v.animate().scaleX(1.25f).scaleY(0.8f).setDuration(110)
-                    .withEndAction(new Runnable() { public void run() {
-                        pet.animate().scaleX(0.92f).scaleY(1.18f).translationY(-dp(10)).setDuration(140)
-                            .withEndAction(new Runnable() { public void run() {
-                                pet.animate().scaleX(1f).scaleY(1f).translationY(0f).setDuration(160).start();
-                            }}).start();
-                    }}).start();
-            }
-        });
-        overview.addView(pet);
-        overview.addView(ovLeft);
+        LinearLayout ovTop = new LinearLayout(this); ovTop.setOrientation(LinearLayout.HORIZONTAL); ovTop.setGravity(Gravity.CENTER_VERTICAL);
+        ovTop.addView(pet);
+        ovTop.addView(ovLeft);
         TextView ovNear = text(dynCopy, 14, themeText(), false);
         ovNear.setPadding(dp(8), 0, 0, 0);
         ovNear.setLayoutParams(new LinearLayout.LayoutParams(dp(118), LinearLayout.LayoutParams.WRAP_CONTENT));
         ovNear.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
         ovNear.setSingleLine(false); ovNear.setMaxLines(2);
         ovNear.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        overview.addView(ovNear);
+        ovTop.addView(ovNear);
+        overview.addView(ovTop);
+        LinearLayout moodRow = new LinearLayout(this); moodRow.setOrientation(LinearLayout.HORIZONTAL); moodRow.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams moodLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        moodLp.topMargin = dp(10); moodRow.setLayoutParams(moodLp);
+        LinearLayout moodLeft = new LinearLayout(this); moodLeft.setOrientation(LinearLayout.VERTICAL);
+        moodLeft.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        final TextView moodText = text("", 12, themePrimary(), true); moodRef[0] = moodText; moodLeft.addView(moodText);
+        FrameLayout moodBar = new FrameLayout(this);
+        GradientDrawable moodBg = new GradientDrawable(); moodBg.setColor(tint(themePrimary(),0.16f)); moodBg.setCornerRadius(dp(3)); moodBar.setBackground(moodBg);
+        View moodFill = new View(this); GradientDrawable moodFg = new GradientDrawable(); moodFg.setColor(themePrimary()); moodFg.setCornerRadius(dp(3)); moodFill.setBackground(moodFg);
+        moodFillRef[0] = moodFill; moodBar.addView(moodFill, new FrameLayout.LayoutParams(0, dp(6)));
+        LinearLayout.LayoutParams barLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(6)); barLp.topMargin=dp(4); barLp.rightMargin=dp(10); moodBar.setLayoutParams(barLp);
+        moodLeft.addView(moodBar); moodRow.addView(moodLeft);
+        Button feedBtn = btn("🍪 喂食", true, new Act(){ public void run(){
+            petMood[0] += 12; moodUpdate[0].run(); petSpeech.setText("好吃好吃，谢谢你！😻");
+            pet.animate().scaleX(1.28f).scaleY(1.28f).setDuration(160).withEndAction(new Runnable(){public void run(){pet.animate().scaleX(1f).scaleY(1f).setDuration(180).start();}}).start();
+        }});
+        Button playBtn = btn("🧶 玩耍", false, new Act(){ public void run(){
+            petMood[0] += 8; moodUpdate[0].run(); petSpeech.setText("来追毛线球啦！🧶");
+            float keepX = pet.getTranslationX();
+            pet.animate().translationX(keepX+dp(36)).rotation(12f).setDuration(180).withEndAction(new Runnable(){public void run(){
+                pet.animate().translationX(keepX).rotation(0f).setDuration(220).start();}}).start();
+        }});
+        LinearLayout.LayoutParams fbLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(38)); fbLp.rightMargin=dp(8); feedBtn.setLayoutParams(fbLp);
+        playBtn.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(38)));
+        moodRow.addView(feedBtn); moodRow.addView(playBtn);
+        overview.addView(moodRow);
+        moodUpdate[0].run();
         overview.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 if (nearestF != null) { detailEvent = nearestF; detailUnit = 0; render(); }

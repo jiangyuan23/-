@@ -1,6 +1,6 @@
 {
-  "versionCode": 56,
-  "versionName": "7.9",
-  "changelog": "v7.9：今日桌宠卡从首页顶部挪到事件列表下方，改紧凑横条（左桌宠、中间今天日期农历、右侧最近事件），桌宠放大明显可点、长按换形象。",
+  "versionCode": 57,
+  "versionName": "8.0",
+  "changelog": "v8.0：今日桌宠卡挪到事件列表下方，图二紧凑布局；桌宠在卡内强互动：可拖动、点说话、喂食/玩耍按钮、心情值持久化。",
   "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
