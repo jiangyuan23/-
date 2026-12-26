@@ -91,20 +91,20 @@ public class MainActivity extends Activity {
     private static final String[] COLOR_NAMES = {"蓝色", "橙色", "红色", "绿色", "紫色", "粉色", "天蓝", "深橙"};
     private static final String[] WEEK = {"星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"};
 
-    static final int VERSION_CODE = 37;
-    static final String VERSION_NAME = "6.0";
+    static final int VERSION_CODE = 38;
+    static final String VERSION_NAME = "6.1";
     static final String[] UPDATE_URLS = {
         "https://raw.githubusercontent.com/jiangyuan23/-/main/version.json",
         "https://cdn.jsdelivr.net/gh/jiangyuan23/-@main/version.json",
         "https://rawcdn.githack.com/jiangyuan23/-/main/version.json"};
-    static final String CHANGELOG = "v6.0：首页改轻快色块风（分类Chip横滑、双列柔和色块网格、图标，颜色控制在蓝/粉/绿/杏四组）；旅行事件显示为票根卡；设置可切换时间轴视图、详情页进度环可开关。\nv5.9：删除夜间模式主题（其余18套主题保留，午夜墨蓝、深海蓝深色主题不变；原来选了夜间模式的自动切回雾紫默认）。\nv5.8：再新增8套主题（梅子灰紫、陶土红、橄榄绿、雾霭蓝、柚子黄绿、墨灰极简、午夜墨蓝深色、深海蓝深色）。\nv5.7：新增6套主题（薄荷绿、莓果粉、蜂蜜金、鸢尾紫、云朵蓝、青瓷绿），白卡，在换皮肤色板预览选择。\nv5.6：设置新增苹果玻璃通透度滑杆，拖动实时改变卡片、导航、按钮毛玻璃透明度并保存。\nv5.5：删除工具箱入口及页面，我的页快捷入口只保留热点；修复自动更新提醒：打开/回到APP必查新版，有新版弹窗+顶部条提醒，不再被稍后记录挡住，更新源提速。\nv5.4：新增五套主题（雾紫默认、森林绿、暖杏橘、海盐蓝、夜间模式），在设置「换皮肤」里选择，全APP底色、主色、卡片和文字同步生效并保存。\nv5.3：打开APP自动检查新版，有新版在页面顶部显示提醒条，可点「立即更新」下载安装，或点「稍后」当天不再提醒（手动检查更新不受影响）。\nv5.2：周期算法明确（每周/每月/每年/农历每年）；每月固定日（如发薪日31号）遇到当月没有该日可选提前到月末或顺延下月1日，编辑页可选并说明，每年2月29日同理；首页排序默认按日期，可选置顶优先/最近优先/名称/新建优先。\nv5.1：单位切换加分钟、提醒30/7/1/当天/自定义、导入系统日历去重可撤销、自然日与精确时刻计算说明。\nv5.0：事件模板、农历标注、置顶最多3个+分类筛选、只读分享文本、提前一周/一天/当天提醒。\nv4.9：详情页大字完整日期提醒备注照片、快速新增一句话识别日期、今天/归档/重复下一次状态、分享卡片3套模板；检查更新多源防缓存。\nv4.8：检查更新换多源（国内加速源优先、原源备用），防缓存，确保能刷到新版。\nv4.7：日历每格下方显示农历小字，登记的纪念日标点和名称；日历下方显示选中日的农历与纪念日内容，点日期切换。\nv4.6：「我的」页重排（只留一个标题、横向个人信息卡与统计、账号管理两行、隐藏未开放的QQ/微信登录、工具箱/热点并排、设置改列表行；暖白底白卡、深灰正文、统一线性图标与16–20圆角，去掉大面积浅紫渐变和彩色表情）。\nv4.5：配色对比度修正（小字辅助色加深、蓝紫小字改深蓝紫，浅蓝紫只留大数字和装饰，日期提醒更清楚）。\nv4.4：添加/编辑界面简化（事件名、目标日公历农历切换、倒数本分类、置顶开关、重复点选、进阶设置折叠收纳颜色备注提醒等、大保存按钮，删掉单选框堆叠）。\nv4.3：温柔日记风试版（暖白底、蓝紫主色、淡杏辅助、白圆角卡、主视觉大卡、接下来的日子列表、圆形添加按钮；苹果式大圆角毛玻璃通透柔和阴影；底部改为倒数日/日历/我的，工具箱和热点移到我的页，功能不丢；设置删掉没用/重复项，只留真有用有反应的；v4.2已保留可回退）。\nv4.2：按新版预览重做首页（圆角卡片极淡底色边框、等宽大数字底衬、emoji角落、细进度条+进度环、分类Chip与双列封面网格）；详情页相框大数字、单位切换（天/周/月/小时）、进度环、生成分享海报；入场交错淡入、点击脉冲、按压回弹、添加按钮旋转展开、数字滚动计数；删掉桌面小部件；设置删掉震动反馈、屏幕常亮、意见反馈、隐私说明、提醒时间。\nv4.1：首页固定蓝顶栏双列白卡彩色顶条大数字底部米色日期农历条；国外新闻多源翻译重试，失败不显示英文；透明度滑杆在蓝白风下明显生效；删掉没用或点了没反应的设置项。\nv4.0：热点正文彻底清洗网页标签只留纯文本段落；国外新闻标题、摘要、正文自动翻译成中文，来源名和日期全中文，界面不出现英文；换皮肤和事件库移到设置里，首页顶部只留日历和排序；修复透明度滑杆在蓝白风下没用，现在卡片、导航、按钮实时生效。\nv3.9：热点重做（卡片带图、点开APP内详情看正文不跳浏览器，刷新真拉最新多源打散，国内中新网/科技之家+国外BBC/卫报/NPR/半岛电视台）；全APP UI精修（统一间距字阶配色圆角阴影，导航选中态、各页卡片一致）。\nv3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/科技之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
+    static final String CHANGELOG = "v6.1：更新提醒改为居中弹出小卡片，不再贴在页面顶部；点「稍后」关闭小卡片，点「立即更新」直接下载安装。\nv6.0：首页改轻快色块风（分类Chip横滑、双列柔和色块网格、图标，颜色控制在蓝/粉/绿/杏四组）；旅行事件显示为票根卡；设置可切换时间轴视图、详情页进度环可开关。\nv5.9：删除夜间模式主题（其余18套主题保留，午夜墨蓝、深海蓝深色主题不变；原来选了夜间模式的自动切回雾紫默认）。\nv5.8：再新增8套主题（梅子灰紫、陶土红、橄榄绿、雾霭蓝、柚子黄绿、墨灰极简、午夜墨蓝深色、深海蓝深色）。\nv5.7：新增6套主题（薄荷绿、莓果粉、蜂蜜金、鸢尾紫、云朵蓝、青瓷绿），白卡，在换皮肤色板预览选择。\nv5.6：设置新增苹果玻璃通透度滑杆，拖动实时改变卡片、导航、按钮毛玻璃透明度并保存。\nv5.5：删除工具箱入口及页面，我的页快捷入口只保留热点；修复自动更新提醒：打开/回到APP必查新版，有新版弹窗+顶部条提醒，不再被稍后记录挡住，更新源提速。\nv5.4：新增五套主题（雾紫默认、森林绿、暖杏橘、海盐蓝、夜间模式），在设置「换皮肤」里选择，全APP底色、主色、卡片和文字同步生效并保存。\nv5.3：打开APP自动检查新版，有新版在页面顶部显示提醒条，可点「立即更新」下载安装，或点「稍后」当天不再提醒（手动检查更新不受影响）。\nv5.2：周期算法明确（每周/每月/每年/农历每年）；每月固定日（如发薪日31号）遇到当月没有该日可选提前到月末或顺延下月1日，编辑页可选并说明，每年2月29日同理；首页排序默认按日期，可选置顶优先/最近优先/名称/新建优先。\nv5.1：单位切换加分钟、提醒30/7/1/当天/自定义、导入系统日历去重可撤销、自然日与精确时刻计算说明。\nv5.0：事件模板、农历标注、置顶最多3个+分类筛选、只读分享文本、提前一周/一天/当天提醒。\nv4.9：详情页大字完整日期提醒备注照片、快速新增一句话识别日期、今天/归档/重复下一次状态、分享卡片3套模板；检查更新多源防缓存。\nv4.8：检查更新换多源（国内加速源优先、原源备用），防缓存，确保能刷到新版。\nv4.7：日历每格下方显示农历小字，登记的纪念日标点和名称；日历下方显示选中日的农历与纪念日内容，点日期切换。\nv4.6：「我的」页重排（只留一个标题、横向个人信息卡与统计、账号管理两行、隐藏未开放的QQ/微信登录、工具箱/热点并排、设置改列表行；暖白底白卡、深灰正文、统一线性图标与16–20圆角，去掉大面积浅紫渐变和彩色表情）。\nv4.5：配色对比度修正（小字辅助色加深、蓝紫小字改深蓝紫，浅蓝紫只留大数字和装饰，日期提醒更清楚）。\nv4.4：添加/编辑界面简化（事件名、目标日公历农历切换、倒数本分类、置顶开关、重复点选、进阶设置折叠收纳颜色备注提醒等、大保存按钮，删掉单选框堆叠）。\nv4.3：温柔日记风试版（暖白底、蓝紫主色、淡杏辅助、白圆角卡、主视觉大卡、接下来的日子列表、圆形添加按钮；苹果式大圆角毛玻璃通透柔和阴影；底部改为倒数日/日历/我的，工具箱和热点移到我的页，功能不丢；设置删掉没用/重复项，只留真有用有反应的；v4.2已保留可回退）。\nv4.2：按新版预览重做首页（圆角卡片极淡底色边框、等宽大数字底衬、emoji角落、细进度条+进度环、分类Chip与双列封面网格）；详情页相框大数字、单位切换（天/周/月/小时）、进度环、生成分享海报；入场交错淡入、点击脉冲、按压回弹、添加按钮旋转展开、数字滚动计数；删掉桌面小部件；设置删掉震动反馈、屏幕常亮、意见反馈、隐私说明、提醒时间。\nv4.1：首页固定蓝顶栏双列白卡彩色顶条大数字底部米色日期农历条；国外新闻多源翻译重试，失败不显示英文；透明度滑杆在蓝白风下明显生效；删掉没用或点了没反应的设置项。\nv4.0：热点正文彻底清洗网页标签只留纯文本段落；国外新闻标题、摘要、正文自动翻译成中文，来源名和日期全中文，界面不出现英文；换皮肤和事件库移到设置里，首页顶部只留日历和排序；修复透明度滑杆在蓝白风下没用，现在卡片、导航、按钮实时生效。\nv3.9：热点重做（卡片带图、点开APP内详情看正文不跳浏览器，刷新真拉最新多源打散，国内中新网/科技之家+国外BBC/卫报/NPR/半岛电视台）；全APP UI精修（统一间距字阶配色圆角阴影，导航选中态、各页卡片一致）。\nv3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/科技之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
 
     private final ArrayList<Event> events = new ArrayList<Event>();
     private final ArrayList<String> categories = new ArrayList<String>();
     private LinearLayout root;          // scrollable content
     private LinearLayout navBar;
     private LinearLayout topBar;
-    private LinearLayout updateBanner;
+    private AlertDialog updateDialog;
     private int pendingUpdateCode = 0;
     private String pendingUpdateUrl = "";
     private boolean autoUpdateChecked = false;
@@ -320,12 +320,6 @@ public class MainActivity extends Activity {
         topBar.setOrientation(LinearLayout.HORIZONTAL);
         main.addView(topBar, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, dp(58)));
-        updateBanner = new LinearLayout(this);
-        updateBanner.setOrientation(LinearLayout.HORIZONTAL);
-        updateBanner.setGravity(Gravity.CENTER_VERTICAL);
-        updateBanner.setVisibility(View.GONE);
-        main.addView(updateBanner, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         ScrollView scroll = new ScrollView(this);
         root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -355,7 +349,7 @@ public class MainActivity extends Activity {
         applyBackground();
         render();
         checkAppLock();
-        // v5.3: silently check for a new version on launch; banner only, no toast on failure
+        // v6.1: silently check on launch; centered popup card only, no top banner
         new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
             public void run() { autoCheckUpdate(); }
         }, 900);
@@ -4296,44 +4290,99 @@ public class MainActivity extends Activity {
         getSharedPreferences("daoshuri", MODE_PRIVATE).edit()
                 .putInt("update_snooze_code", pendingUpdateCode)
                 .putString("update_snooze_date", todayKey()).apply();
-        if (updateBanner != null) updateBanner.setVisibility(View.GONE);
     }
-    // Top-of-page banner: shown on launch when a newer version exists.
-    private void showUpdateBanner(final int code, final String name, final String log, final String dl) {
-        if (updateBanner == null) return;
+    // v6.1: centered popup card (not a top banner). One card at a time.
+    private void showUpdateCard(final int code, final String name, final String log, final String dl) {
+        if (isFinishing()) return;
+        if (updateDialog != null && updateDialog.isShowing()) return;
         pendingUpdateCode = code; pendingUpdateUrl = dl;
-        updateBanner.removeAllViews();
-        updateBanner.setBackgroundColor(Color.rgb(238, 240, 250));
-        updateBanner.setPadding(dp(16), dp(10), dp(12), dp(10));
-        LinearLayout texts = new LinearLayout(this);
-        texts.setOrientation(LinearLayout.VERTICAL);
+
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(dp(24), dp(24), dp(24), dp(20));
+        GradientDrawable cardBg = new GradientDrawable();
+        cardBg.setColor(themeCard());
+        cardBg.setCornerRadius(dp(28));
+        cardBg.setStroke(Math.max(1, dp(1)), themeTint());
+        card.setBackground(cardBg);
+        card.setElevation(dp(10));
+
+        TextView icon = new TextView(this);
+        icon.setText("↑");
+        icon.setTextSize(26); icon.setGravity(Gravity.CENTER);
+        icon.setTextColor(themeNight() ? Color.rgb(25,27,34) : Color.WHITE);
+        icon.setTypeface(Typeface.DEFAULT_BOLD);
+        GradientDrawable iconBg = new GradientDrawable();
+        iconBg.setShape(GradientDrawable.OVAL); iconBg.setColor(themePrimary());
+        icon.setBackground(iconBg);
+        LinearLayout.LayoutParams iconLp = new LinearLayout.LayoutParams(dp(56), dp(56));
+        iconLp.gravity = Gravity.CENTER_HORIZONTAL; iconLp.bottomMargin = dp(14);
+        card.addView(icon, iconLp);
+
         TextView title = new TextView(this);
-        title.setText("发现新版 v" + name + "，点「立即更新」升级");
-        title.setTextSize(15); title.setTextColor(themeText());
-        title.setTypeface(Typeface.DEFAULT_BOLD);
-        texts.addView(title);
+        title.setText("发现新版 v" + name);
+        title.setTextSize(21); title.setGravity(Gravity.CENTER);
+        title.setTextColor(themeText()); title.setTypeface(Typeface.DEFAULT_BOLD);
+        card.addView(title);
+
+        TextView sub = new TextView(this);
+        sub.setText("当前版本 v" + VERSION_NAME + "，更新后数据不会丢失");
+        sub.setTextSize(14); sub.setGravity(Gravity.CENTER); sub.setTextColor(themeSub());
+        sub.setPadding(0, dp(6), 0, dp(14));
+        card.addView(sub);
+
         String brief = log == null ? "" : log.trim();
-        if (brief.length() > 56) brief = brief.substring(0, 56) + "…";
         if (!brief.isEmpty()) {
-            TextView sub = new TextView(this);
-            sub.setText(brief); sub.setTextSize(12); sub.setTextColor(themeSub());
-            sub.setPadding(0, dp(2), dp(8), 0);
-            texts.addView(sub);
+            TextView body = new TextView(this);
+            body.setText(brief);
+            body.setTextSize(15); body.setTextColor(themeText());
+            body.setLineSpacing(dp(3), 1.2f);
+            body.setPadding(dp(14), dp(12), dp(14), dp(12));
+            GradientDrawable bodyBg = new GradientDrawable();
+            bodyBg.setColor(themeTint()); bodyBg.setCornerRadius(dp(18));
+            body.setBackground(bodyBg);
+            ScrollView bodyScroll = new ScrollView(this);
+            bodyScroll.addView(body);
+            LinearLayout.LayoutParams bodyLp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            bodyLp.bottomMargin = dp(18);
+            card.addView(bodyScroll, bodyLp);
         }
-        texts.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-        updateBanner.addView(texts);
-        Button later = btn("稍后", false, new Act() { public void run() { snoozeUpdate(); } });
-        later.setTextSize(14);
-        later.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(44)));
-        updateBanner.addView(later);
-        Button now = btn("立即更新", true, new Act() { public void run() { downloadAndInstall(pendingUpdateUrl); } });
-        now.setTextSize(14);
-        LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(44));
-        nlp.setMargins(dp(8), 0, 0, 0); now.setLayoutParams(nlp);
-        updateBanner.addView(now);
-        updateBanner.setVisibility(View.VISIBLE);
+
+        LinearLayout actions = new LinearLayout(this);
+        actions.setOrientation(LinearLayout.HORIZONTAL);
+        Button later = btn("稍后", false, new Act() { public void run() {
+            snoozeUpdate();
+            if (updateDialog != null) updateDialog.dismiss();
+        }});
+        later.setTextSize(16);
+        LinearLayout.LayoutParams laterLp = new LinearLayout.LayoutParams(0, dp(52), 1f);
+        laterLp.rightMargin = dp(6); actions.addView(later, laterLp);
+        Button now = btn("立即更新", true, new Act() { public void run() {
+            if (updateDialog != null) updateDialog.dismiss();
+            downloadAndInstall(dl);
+        }});
+        now.setTextSize(16);
+        LinearLayout.LayoutParams nowLp = new LinearLayout.LayoutParams(0, dp(52), 1.25f);
+        nowLp.leftMargin = dp(6); actions.addView(now, nowLp);
+        card.addView(actions);
+
+        updateDialog = new AlertDialog.Builder(this).setView(card).create();
+        updateDialog.setCanceledOnTouchOutside(true);
+        updateDialog.setOnDismissListener(new DialogInterface.OnDismissListener() {
+            public void onDismiss(DialogInterface d) { updateDialog = null; }
+        });
+        updateDialog.show();
+        if (updateDialog.getWindow() != null) {
+            updateDialog.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.TRANSPARENT));
+            int width = Math.min(dp(360), (int) (getResources().getDisplayMetrics().widthPixels * 0.88f));
+            updateDialog.getWindow().setLayout(width, WindowManager.LayoutParams.WRAP_CONTENT);
+            updateDialog.getWindow().setGravity(Gravity.CENTER);
+        }
+        card.setAlpha(0f); card.setScaleX(0.92f); card.setScaleY(0.92f);
+        card.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(180).start();
     }
-    // Launch/resume check: if a newer version exists, always dialog + banner.
+    // Launch/resume check: if a newer version exists, show one centered popup card.
     private long lastAutoCheckAt = 0;
     private void autoCheckUpdate() {
         long now = System.currentTimeMillis();
@@ -4350,15 +4399,7 @@ public class MainActivity extends Activity {
                     final String dl = o.optString("download_url", "");
                     new Handler(Looper.getMainLooper()).post(new Runnable() {
                         public void run() {
-                            if (isFinishing()) return;
-                            showUpdateBanner(code, name, log, dl);
-                            new AlertDialog.Builder(MainActivity.this)
-                                    .setTitle("发现新版 v" + name)
-                                    .setMessage(log)
-                                    .setPositiveButton("立即更新", new DialogInterface.OnClickListener() {
-                                        public void onClick(DialogInterface d, int w) { downloadAndInstall(dl); }
-                                    })
-                                    .setNegativeButton("稍后", null).show();
+                            showUpdateCard(code, name, log, dl);
                         }
                     });
                 } catch (Exception ignored) { /* silent if offline */ }
@@ -4384,16 +4425,7 @@ public class MainActivity extends Activity {
                     new Handler(Looper.getMainLooper()).post(new Runnable() {
                         public void run() {
                             if (code > VERSION_CODE) {
-                                showUpdateBanner(code, name, log, dl);
-                                new AlertDialog.Builder(MainActivity.this)
-                                        .setTitle("发现新版 v" + name)
-                                        .setMessage(log)
-                                        .setPositiveButton("立即更新", new DialogInterface.OnClickListener() {
-                                            public void onClick(DialogInterface d, int w) { downloadAndInstall(dl); }
-                                        })
-                                        .setNegativeButton("稍后", new DialogInterface.OnClickListener() {
-                                            public void onClick(DialogInterface d, int w) { snoozeUpdate(); }
-                                        }).show();
+                                showUpdateCard(code, name, log, dl);
                             } else {
                                 Toast.makeText(MainActivity.this, "已是最新版 v" + VERSION_NAME, Toast.LENGTH_LONG).show();
                             }

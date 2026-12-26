@@ -1,6 +1,6 @@
 {
-  "versionCode": 37,
-  "versionName": "6.0",
-  "changelog": "v6.0：首页轻快色块风（分类Chip、双列柔和色块网格、图标）；旅行票根卡；时间轴视图可选；详情进度环可选。",
+  "versionCode": 38,
+  "versionName": "6.1",
+  "changelog": "v6.1：更新提醒改为居中弹出小卡片，不再贴在页面顶部；点「稍后」关闭，点「立即更新」直接下载安装。",
   "download_url": "https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
