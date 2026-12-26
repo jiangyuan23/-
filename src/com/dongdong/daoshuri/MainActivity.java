@@ -90,13 +90,13 @@ public class MainActivity extends Activity {
     private static final String[] COLOR_NAMES = {"蓝色", "橙色", "红色", "绿色", "紫色", "粉色", "天蓝", "深橙"};
     private static final String[] WEEK = {"星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"};
 
-    static final int VERSION_CODE = 31;
-    static final String VERSION_NAME = "5.4";
+    static final int VERSION_CODE = 36;
+    static final String VERSION_NAME = "5.9";
     static final String[] UPDATE_URLS = {
-        "https://rawcdn.githack.com/jiangyuan23/-/main/version.json",
         "https://raw.githubusercontent.com/jiangyuan23/-/main/version.json",
-        "https://cdn.jsdelivr.net/gh/jiangyuan23/-@main/version.json"};
-    static final String CHANGELOG = "v5.4：新增五套主题（雾紫默认、森林绿、暖杏橘、海盐蓝、夜间模式），在设置「换皮肤」里选择，全APP底色、主色、卡片和文字同步生效并保存。\nv5.3：打开APP自动检查新版，有新版在页面顶部显示提醒条，可点「立即更新」下载安装，或点「稍后」当天不再提醒（手动检查更新不受影响）。\nv5.2：周期算法明确（每周/每月/每年/农历每年）；每月固定日（如发薪日31号）遇到当月没有该日可选提前到月末或顺延下月1日，编辑页可选并说明，每年2月29日同理；首页排序默认按日期，可选置顶优先/最近优先/名称/新建优先。\nv5.1：单位切换加分钟、提醒30/7/1/当天/自定义、导入系统日历去重可撤销、自然日与精确时刻计算说明。\nv5.0：事件模板、农历标注、置顶最多3个+分类筛选、只读分享文本、提前一周/一天/当天提醒。\nv4.9：详情页大字完整日期提醒备注照片、快速新增一句话识别日期、今天/归档/重复下一次状态、分享卡片3套模板；检查更新多源防缓存。\nv4.8：检查更新换多源（国内加速源优先、原源备用），防缓存，确保能刷到新版。\nv4.7：日历每格下方显示农历小字，登记的纪念日标点和名称；日历下方显示选中日的农历与纪念日内容，点日期切换。\nv4.6：「我的」页重排（只留一个标题、横向个人信息卡与统计、账号管理两行、隐藏未开放的QQ/微信登录、工具箱/热点并排、设置改列表行；暖白底白卡、深灰正文、统一线性图标与16–20圆角，去掉大面积浅紫渐变和彩色表情）。\nv4.5：配色对比度修正（小字辅助色加深、蓝紫小字改深蓝紫，浅蓝紫只留大数字和装饰，日期提醒更清楚）。\nv4.4：添加/编辑界面简化（事件名、目标日公历农历切换、倒数本分类、置顶开关、重复点选、进阶设置折叠收纳颜色备注提醒等、大保存按钮，删掉单选框堆叠）。\nv4.3：温柔日记风试版（暖白底、蓝紫主色、淡杏辅助、白圆角卡、主视觉大卡、接下来的日子列表、圆形添加按钮；苹果式大圆角毛玻璃通透柔和阴影；底部改为倒数日/日历/我的，工具箱和热点移到我的页，功能不丢；设置删掉没用/重复项，只留真有用有反应的；v4.2已保留可回退）。\nv4.2：按新版预览重做首页（圆角卡片极淡底色边框、等宽大数字底衬、emoji角落、细进度条+进度环、分类Chip与双列封面网格）；详情页相框大数字、单位切换（天/周/月/小时）、进度环、生成分享海报；入场交错淡入、点击脉冲、按压回弹、添加按钮旋转展开、数字滚动计数；删掉桌面小部件；设置删掉震动反馈、屏幕常亮、意见反馈、隐私说明、提醒时间。\nv4.1：首页固定蓝顶栏双列白卡彩色顶条大数字底部米色日期农历条；国外新闻多源翻译重试，失败不显示英文；透明度滑杆在蓝白风下明显生效；删掉没用或点了没反应的设置项。\nv4.0：热点正文彻底清洗网页标签只留纯文本段落；国外新闻标题、摘要、正文自动翻译成中文，来源名和日期全中文，界面不出现英文；换皮肤和事件库移到设置里，首页顶部只留日历和排序；修复透明度滑杆在蓝白风下没用，现在卡片、导航、按钮实时生效。\nv3.9：热点重做（卡片带图、点开APP内详情看正文不跳浏览器，刷新真拉最新多源打散，国内中新网/科技之家+国外BBC/卫报/NPR/半岛电视台）；全APP UI精修（统一间距字阶配色圆角阴影，导航选中态、各页卡片一致）。\nv3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/科技之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
+        "https://cdn.jsdelivr.net/gh/jiangyuan23/-@main/version.json",
+        "https://rawcdn.githack.com/jiangyuan23/-/main/version.json"};
+    static final String CHANGELOG = "v5.9：删除夜间模式主题（其余18套主题保留，午夜墨蓝、深海蓝深色主题不变；原来选了夜间模式的自动切回雾紫默认）。\nv5.8：再新增8套主题（梅子灰紫、陶土红、橄榄绿、雾霭蓝、柚子黄绿、墨灰极简、午夜墨蓝深色、深海蓝深色）。\nv5.7：新增6套主题（薄荷绿、莓果粉、蜂蜜金、鸢尾紫、云朵蓝、青瓷绿），白卡，在换皮肤色板预览选择。\nv5.6：设置新增苹果玻璃通透度滑杆，拖动实时改变卡片、导航、按钮毛玻璃透明度并保存。\nv5.5：删除工具箱入口及页面，我的页快捷入口只保留热点；修复自动更新提醒：打开/回到APP必查新版，有新版弹窗+顶部条提醒，不再被稍后记录挡住，更新源提速。\nv5.4：新增五套主题（雾紫默认、森林绿、暖杏橘、海盐蓝、夜间模式），在设置「换皮肤」里选择，全APP底色、主色、卡片和文字同步生效并保存。\nv5.3：打开APP自动检查新版，有新版在页面顶部显示提醒条，可点「立即更新」下载安装，或点「稍后」当天不再提醒（手动检查更新不受影响）。\nv5.2：周期算法明确（每周/每月/每年/农历每年）；每月固定日（如发薪日31号）遇到当月没有该日可选提前到月末或顺延下月1日，编辑页可选并说明，每年2月29日同理；首页排序默认按日期，可选置顶优先/最近优先/名称/新建优先。\nv5.1：单位切换加分钟、提醒30/7/1/当天/自定义、导入系统日历去重可撤销、自然日与精确时刻计算说明。\nv5.0：事件模板、农历标注、置顶最多3个+分类筛选、只读分享文本、提前一周/一天/当天提醒。\nv4.9：详情页大字完整日期提醒备注照片、快速新增一句话识别日期、今天/归档/重复下一次状态、分享卡片3套模板；检查更新多源防缓存。\nv4.8：检查更新换多源（国内加速源优先、原源备用），防缓存，确保能刷到新版。\nv4.7：日历每格下方显示农历小字，登记的纪念日标点和名称；日历下方显示选中日的农历与纪念日内容，点日期切换。\nv4.6：「我的」页重排（只留一个标题、横向个人信息卡与统计、账号管理两行、隐藏未开放的QQ/微信登录、工具箱/热点并排、设置改列表行；暖白底白卡、深灰正文、统一线性图标与16–20圆角，去掉大面积浅紫渐变和彩色表情）。\nv4.5：配色对比度修正（小字辅助色加深、蓝紫小字改深蓝紫，浅蓝紫只留大数字和装饰，日期提醒更清楚）。\nv4.4：添加/编辑界面简化（事件名、目标日公历农历切换、倒数本分类、置顶开关、重复点选、进阶设置折叠收纳颜色备注提醒等、大保存按钮，删掉单选框堆叠）。\nv4.3：温柔日记风试版（暖白底、蓝紫主色、淡杏辅助、白圆角卡、主视觉大卡、接下来的日子列表、圆形添加按钮；苹果式大圆角毛玻璃通透柔和阴影；底部改为倒数日/日历/我的，工具箱和热点移到我的页，功能不丢；设置删掉没用/重复项，只留真有用有反应的；v4.2已保留可回退）。\nv4.2：按新版预览重做首页（圆角卡片极淡底色边框、等宽大数字底衬、emoji角落、细进度条+进度环、分类Chip与双列封面网格）；详情页相框大数字、单位切换（天/周/月/小时）、进度环、生成分享海报；入场交错淡入、点击脉冲、按压回弹、添加按钮旋转展开、数字滚动计数；删掉桌面小部件；设置删掉震动反馈、屏幕常亮、意见反馈、隐私说明、提醒时间。\nv4.1：首页固定蓝顶栏双列白卡彩色顶条大数字底部米色日期农历条；国外新闻多源翻译重试，失败不显示英文；透明度滑杆在蓝白风下明显生效；删掉没用或点了没反应的设置项。\nv4.0：热点正文彻底清洗网页标签只留纯文本段落；国外新闻标题、摘要、正文自动翻译成中文，来源名和日期全中文，界面不出现英文；换皮肤和事件库移到设置里，首页顶部只留日历和排序；修复透明度滑杆在蓝白风下没用，现在卡片、导航、按钮实时生效。\nv3.9：热点重做（卡片带图、点开APP内详情看正文不跳浏览器，刷新真拉最新多源打散，国内中新网/科技之家+国外BBC/卫报/NPR/半岛电视台）；全APP UI精修（统一间距字阶配色圆角阴影，导航选中态、各页卡片一致）。\nv3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/科技之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
 
     private final ArrayList<Event> events = new ArrayList<Event>();
     private final ArrayList<String> categories = new ArrayList<String>();
@@ -166,22 +166,22 @@ public class MainActivity extends Activity {
     private boolean isDark(int c) { return (0.299 * Color.red(c) + 0.587 * Color.green(c) + 0.114 * Color.blue(c)) < 110; }
     // v3.5 blue-white card style (original layout inspired by screenshot); 1=blue-white default, 0=glass skins
     private boolean blueWhite() { return getSharedPreferences("daoshuri", MODE_PRIVATE).getInt("ui_style", 1) == 1; }
-    // v5.4 five themes: 雾紫 / 森林绿 / 暖杏橘 / 海盐蓝 / 夜间
-    private static final String[] THEME_NAMES = {"雾紫（默认）", "森林绿", "暖杏橘", "海盐蓝", "夜间模式"};
-    private static final int[] THEME_BG = {rgb(247,246,242), rgb(244,247,242), rgb(255,246,241), rgb(242,246,250), rgb(25,27,34)};
-    private static final int[] THEME_BG2 = {rgb(238,240,250), rgb(232,240,232), rgb(255,238,228), rgb(230,238,246), rgb(25,27,34)};
-    private static final int[] THEME_PRIMARY = {rgb(91,106,168), rgb(66,106,77), rgb(162,77,66), rgb(49,95,138), rgb(175,192,255)};
-    private static final int[] THEME_LIGHT = {rgb(113,131,198), rgb(94,140,105), rgb(196,112,96), rgb(84,133,178), rgb(175,192,255)};
-    private static final int[] THEME_CARD = {rgb(255,255,255), rgb(255,255,255), rgb(255,255,255), rgb(255,255,255), rgb(37,40,50)};
-    private static final int[] THEME_TEXT = {rgb(51,51,51), rgb(43,54,46), rgb(61,43,40), rgb(38,50,63), rgb(242,242,244)};
-    private static final int[] THEME_SUB = {rgb(108,111,121), rgb(96,112,100), rgb(122,96,90), rgb(92,108,124), rgb(184,188,200)};
-    private static final int[] THEME_TINT = {rgb(238,240,250), rgb(231,240,233), rgb(255,236,228), rgb(229,238,247), rgb(48,54,74)};
+    // v5.9 themes (夜间模式 removed; 午夜墨蓝/深海蓝 dark kept)
+    private static final String[] THEME_NAMES = {"雾紫（默认）", "森林绿", "暖杏橘", "海盐蓝", "薄荷绿", "莓果粉", "蜂蜜金", "鸢尾紫", "云朵蓝", "青瓷绿", "梅子灰紫", "陶土红", "橄榄绿", "雾霭蓝", "柚子黄绿", "墨灰极简", "午夜墨蓝", "深海蓝"};
+    private static final int[] THEME_BG = {rgb(247,246,242), rgb(244,247,242), rgb(255,246,241), rgb(242,246,250), rgb(242,248,244), rgb(255,242,245), rgb(255,248,232), rgb(243,240,255), rgb(240,246,255), rgb(238,246,243), rgb(246,242,246), rgb(250,243,240), rgb(244,246,238), rgb(240,244,248), rgb(248,250,238), rgb(245,245,245), rgb(18,22,38), rgb(10,32,48)};
+    private static final int[] THEME_BG2 = {rgb(238,240,250), rgb(232,240,232), rgb(255,238,228), rgb(230,238,246), rgb(226,242,232), rgb(255,228,236), rgb(255,240,200), rgb(232,226,255), rgb(224,238,255), rgb(220,240,232), rgb(238,230,240), rgb(246,230,224), rgb(232,238,220), rgb(226,234,244), rgb(238,246,214), rgb(235,235,235), rgb(18,22,38), rgb(10,32,48)};
+    private static final int[] THEME_PRIMARY = {rgb(91,106,168), rgb(66,106,77), rgb(162,77,66), rgb(49,95,138), rgb(47,125,91), rgb(168,58,94), rgb(154,107,18), rgb(102,80,164), rgb(58,110,165), rgb(62,124,107), rgb(122,92,130), rgb(164,82,62), rgb(96,116,52), rgb(82,110,140), rgb(110,140,40), rgb(70,70,70), rgb(170,190,255), rgb(120,200,230)};
+    private static final int[] THEME_LIGHT = {rgb(113,131,198), rgb(94,140,105), rgb(196,112,96), rgb(84,133,178), rgb(92,184,138), rgb(214,110,150), rgb(212,164,55), rgb(145,125,210), rgb(110,168,220), rgb(105,175,155), rgb(170,140,180), rgb(204,130,110), rgb(150,170,100), rgb(140,170,200), rgb(175,205,90), rgb(140,140,140), rgb(170,190,255), rgb(120,200,230)};
+    private static final int[] THEME_CARD = {rgb(255,255,255), rgb(255,255,255), rgb(255,255,255), rgb(255,255,255), rgb(255,255,255), rgb(255,255,255), rgb(255,255,255), rgb(255,255,255), rgb(255,255,255), rgb(255,255,255), rgb(255,255,255), rgb(255,255,255), rgb(255,255,255), rgb(255,255,255), rgb(255,255,255), rgb(255,255,255), rgb(32,38,58), rgb(20,48,68)};
+    private static final int[] THEME_TEXT = {rgb(51,51,51), rgb(43,54,46), rgb(61,43,40), rgb(38,50,63), rgb(38,54,46), rgb(61,38,48), rgb(61,50,30), rgb(48,42,70), rgb(36,50,68), rgb(38,56,52), rgb(56,44,62), rgb(62,42,36), rgb(48,56,38), rgb(40,52,66), rgb(50,58,36), rgb(40,40,40), rgb(240,242,250), rgb(235,245,250)};
+    private static final int[] THEME_SUB = {rgb(108,111,121), rgb(96,112,100), rgb(122,96,90), rgb(92,108,124), rgb(92,112,100), rgb(122,92,104), rgb(120,104,72), rgb(104,96,128), rgb(90,110,130), rgb(90,112,106), rgb(116,100,124), rgb(124,98,90), rgb(104,114,88), rgb(96,112,128), rgb(106,118,84), rgb(110,110,110), rgb(180,190,215), rgb(170,200,215)};
+    private static final int[] THEME_TINT = {rgb(238,240,250), rgb(231,240,233), rgb(255,236,228), rgb(229,238,247), rgb(226,242,232), rgb(255,228,236), rgb(255,240,200), rgb(232,226,255), rgb(224,238,255), rgb(220,240,232), rgb(238,230,240), rgb(246,230,224), rgb(232,238,220), rgb(226,234,244), rgb(238,246,214), rgb(235,235,235), rgb(42,50,78), rgb(28,62,86)};
     private int themeIndex() { int i=getSharedPreferences("daoshuri",MODE_PRIVATE).getInt("theme_index",0); return i<0||i>=THEME_NAMES.length?0:i; }
     private int themeBg(){return THEME_BG[themeIndex()];} private int themeBg2(){return THEME_BG2[themeIndex()];}
     private int themePrimary(){return THEME_PRIMARY[themeIndex()];} private int themeLight(){return THEME_LIGHT[themeIndex()];}
     private int themeCard(){return THEME_CARD[themeIndex()];} private int themeText(){return THEME_TEXT[themeIndex()];}
     private int themeSub(){return THEME_SUB[themeIndex()];} private int themeTint(){return THEME_TINT[themeIndex()];}
-    private boolean themeNight(){return themeIndex()==4;}
+    private boolean themeNight(){int i=themeIndex(); return i==16||i==17;}
     private void setUiStyle(int style) {
         getSharedPreferences("daoshuri", MODE_PRIVATE).edit().putInt("ui_style", style).apply();
         loadSkin(); applyBackground(); render();
@@ -189,6 +189,12 @@ public class MainActivity extends Activity {
 
     private void loadSkin() {
         SharedPreferences sp = getSharedPreferences("daoshuri", MODE_PRIVATE);
+        if (!sp.getBoolean("v59_theme_migrated", false)) {
+            int ti = sp.getInt("theme_index", 0);
+            // v5.9 removed 夜间模式 (old index 4): fall back to 雾紫; later themes shift down one
+            if (ti == 4) ti = 0; else if (ti > 4) ti = ti - 1;
+            sp.edit().putInt("theme_index", ti).putBoolean("v59_theme_migrated", true).apply();
+        }
         if (!sp.getBoolean("v41_home_migrated", false)) {
             sp.edit().putInt("ui_style", 1).putInt("home_layout", 0).putBoolean("v41_home_migrated", true).apply();
         }
@@ -684,7 +690,6 @@ public class MainActivity extends Activity {
         if (showArchive) { renderArchive(); return; }
         if (showCategories) { renderCategories(); return; }
         if (tab == 0) renderHome();
-        else if (tab == 1) renderTools();
         else if (tab == 2) renderNews();
         else if (tab == 4) renderCalendarPage();
         else renderMine();
@@ -713,7 +718,7 @@ public class MainActivity extends Activity {
         topBar.setBackgroundColor((blueWhite() || tab == 3 || showArchive) ? themeBg() : alphaColor(themeLight()));
         topBar.setGravity(Gravity.CENTER_VERTICAL);
         topBar.setPadding(dp(16), dp(4), dp(12), 0);
-        String[] titles = {"倒数日", "工具箱", "热点新闻", "我的", "日历"};
+        String[] titles = {"倒数日", "我的", "热点新闻", "我的", "日历"};
         TextView title = new TextView(this);
         title.setText(showArchive ? "归档与隐藏" : showSettings ? "设置" : titles[Math.max(0, Math.min(4, tab))]);
         title.setTextSize(30); title.setTextColor((blueWhite() || tab == 3 || showArchive) ? themeText() : Color.WHITE);
@@ -739,7 +744,7 @@ public class MainActivity extends Activity {
         int[] targets = {0, 4, 3};
         for (int i = 0; i < 3; i++) {
             final int idx = targets[i];
-            boolean selected = (tab == idx) || (idx == 3 && (tab == 1 || tab == 2));
+            boolean selected = (tab == idx) || (idx == 3 && tab == 2);
             Button b = new Button(this);
             b.setText(icons[i] + "\n" + labels[i]);
             b.setContentDescription(labels[i]);
@@ -1451,6 +1456,33 @@ public class MainActivity extends Activity {
         r1.setLayoutParams(lpMatch(10));
         root.addView(r1);
         LinearLayout r2 = new LinearLayout(this); r2.setOrientation(LinearLayout.HORIZONTAL);
+        // Apple glass transparency slider (realtime)
+        LinearLayout glassBox = new LinearLayout(this);
+        glassBox.setOrientation(LinearLayout.VERTICAL);
+        glassBox.setBackground(glass(20)); glassBox.setPadding(dp(16), dp(12), dp(16), dp(12));
+        glassBox.setLayoutParams(lpMatch(10));
+        final TextView glassLabel = text("苹果玻璃通透度：" + Math.round(effectiveCardAlpha()*100/255f) + "%（左更通透 → 右更实）", 15, themeText(), true);
+        glassBox.addView(glassLabel);
+        final TextView glassPreview = text("预览卡片 · 毛玻璃效果", 14, themeText(), false);
+        glassPreview.setGravity(Gravity.CENTER); glassPreview.setPadding(dp(12), dp(14), dp(12), dp(14));
+        LinearLayout.LayoutParams gplp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        gplp.setMargins(0, dp(10), 0, dp(6)); glassPreview.setLayoutParams(gplp);
+        glassPreview.setBackground(glass(18)); glassBox.addView(glassPreview);
+        SeekBar glassBar = new SeekBar(this);
+        glassBar.setMax(255); glassBar.setProgress(effectiveCardAlpha());
+        glassBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            public void onProgressChanged(SeekBar sb, int prog, boolean fromUser) {
+                cardAlpha = prog;
+                getSharedPreferences("daoshuri", MODE_PRIVATE).edit().putInt("card_alpha", prog).apply();
+                glassLabel.setText("苹果玻璃通透度：" + Math.round(prog*100/255f) + "%（左更通透 → 右更实）");
+                glassPreview.setBackground(glass(18));
+                renderNav(); renderTopBar();
+            }
+            public void onStartTrackingTouch(SeekBar sb) {}
+            public void onStopTrackingTouch(SeekBar sb) { render(); }
+        });
+        glassBox.addView(glassBar);
+        root.addView(glassBox);
         Button lib = btn("▦ 事件库", false, new Act() { public void run() { showEventLibrary(); } });
         lib.setLayoutParams(lpWeight()); r2.addView(lib);
         Button arch = btn("▤ 归档与隐藏", false, new Act() {
@@ -1660,15 +1692,6 @@ public class MainActivity extends Activity {
         LinearLayout entryRow = new LinearLayout(this);
         entryRow.setOrientation(LinearLayout.HORIZONTAL);
         entryRow.setLayoutParams(lpMatch(0));
-        LinearLayout toolsEntry = mineGroup();
-        toolsEntry.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-        toolsEntry.addView(mineRow("▤", "工具箱", "", new Act() {
-            public void run() { tab = 1; showSettings = false; render(); }
-        }, false));
-        entryRow.addView(toolsEntry);
-        View gap = new View(this);
-        gap.setLayoutParams(new LinearLayout.LayoutParams(dp(12), 1));
-        entryRow.addView(gap);
         LinearLayout newsEntry = mineGroup();
         newsEntry.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
         newsEntry.addView(mineRow("◉", "热点", "", new Act() {
@@ -1698,6 +1721,33 @@ public class MainActivity extends Activity {
         root.addView(head);
         Button skin = btn("◐ 换皮肤（当前：" + skinName() + "）", false, new Act() { public void run() { showSkinPicker(); } });
         skin.setLayoutParams(lpMatch(10)); root.addView(skin);
+        // Apple glass transparency slider (realtime)
+        LinearLayout glassBox = new LinearLayout(this);
+        glassBox.setOrientation(LinearLayout.VERTICAL);
+        glassBox.setBackground(glass(20)); glassBox.setPadding(dp(16), dp(12), dp(16), dp(12));
+        glassBox.setLayoutParams(lpMatch(10));
+        final TextView glassLabel = text("苹果玻璃通透度：" + Math.round(effectiveCardAlpha()*100/255f) + "%（左更通透 → 右更实）", 15, themeText(), true);
+        glassBox.addView(glassLabel);
+        final TextView glassPreview = text("预览卡片 · 毛玻璃效果", 14, themeText(), false);
+        glassPreview.setGravity(Gravity.CENTER); glassPreview.setPadding(dp(12), dp(14), dp(12), dp(14));
+        LinearLayout.LayoutParams gplp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        gplp.setMargins(0, dp(10), 0, dp(6)); glassPreview.setLayoutParams(gplp);
+        glassPreview.setBackground(glass(18)); glassBox.addView(glassPreview);
+        SeekBar glassBar = new SeekBar(this);
+        glassBar.setMax(255); glassBar.setProgress(effectiveCardAlpha());
+        glassBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            public void onProgressChanged(SeekBar sb, int prog, boolean fromUser) {
+                cardAlpha = prog;
+                getSharedPreferences("daoshuri", MODE_PRIVATE).edit().putInt("card_alpha", prog).apply();
+                glassLabel.setText("苹果玻璃通透度：" + Math.round(prog*100/255f) + "%（左更通透 → 右更实）");
+                glassPreview.setBackground(glass(18));
+                renderNav(); renderTopBar();
+            }
+            public void onStartTrackingTouch(SeekBar sb) {}
+            public void onStopTrackingTouch(SeekBar sb) { render(); }
+        });
+        glassBox.addView(glassBar);
+        root.addView(glassBox);
         Button lib = btn("▦ 事件库", false, new Act() { public void run() { showEventLibrary(); } });
         lib.setLayoutParams(lpMatch(10)); root.addView(lib);
         Button arch = btn("▤ 归档与隐藏", false, new Act() {
@@ -2429,7 +2479,7 @@ public class MainActivity extends Activity {
     }
     private String httpPostForm(String urlStr, String form) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(urlStr).openConnection();
-        c.setConnectTimeout(10000); c.setReadTimeout(20000);
+        c.setConnectTimeout(6000); c.setReadTimeout(8000);
         c.setRequestMethod("POST"); c.setDoOutput(true); c.setUseCaches(false);
         c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36");
         c.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
@@ -2470,83 +2520,6 @@ public class MainActivity extends Activity {
         return v.trim();
     }
 
-    // ---- v3 toolbox ----
-    private void renderTools() {
-        root.addView(header("工具箱", false));
-        TextView sub = text("按你的 skill 和空间栏挑的实用工具，分类放好", 13, curSkin.sub, false);
-        sub.setLayoutParams(lpMatch(12)); root.addView(sub);
-        toolSection("🖼 图像处理", new String[][]{
-                {"🗜 图片压缩", "compress"}, {"🔄 格式转换", "convert"},
-                {"🧩 九宫格切图", "nine"}, {"💧 图片水印", "watermark"},
-                {"🔳 二维码生成", "qr"}, {"🔦 补光灯", "light"}});
-        toolSection("🏠 生活服务", new String[][]{
-                {"💳 会员订阅", "subs"}, {"📒 账本记账", "ledger"},
-                {"🧧 礼金记账", "gift"}, {"📏 单位换算", "unit"},
-                {"💱 货币换算", "fx"}, {"⏱ 时间计算", "timecalc"}});
-        toolSection("🎓 学习工作", new String[][]{
-                {"🔢 字数统计", "words"}, {"🔐 密码生成", "pwd"},
-                {"🍅 番茄钟", "tomato"}, {"🎲 随机抽签", "random"},
-                {"🧮 日期计算器", "datecalc"}, {"⭐ 里程碑", "mile"}});
-        toolSection("🎵 影音小工具", new String[][]{
-                {"🎙 录音机", "record"}, {"🧰 事件库", "lib"},
-                {"📅 日历视图", "cal"}, {"🗄 归档隐藏", "arch"}});
-    }
-    private void toolSection(String title, String[][] tools) {
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setBackground(glass(18));
-        box.setPadding(dp(12), dp(10), dp(12), dp(12));
-        box.setLayoutParams(lpMatch(12));
-        TextView t = text(title, 17, curSkin.text, true);
-        t.setPadding(0, 0, 0, dp(8));
-        box.addView(t);
-        for (int i = 0; i < tools.length; i += 4) {
-            LinearLayout row = new LinearLayout(this);
-            row.setOrientation(LinearLayout.HORIZONTAL);
-            for (int j = i; j < Math.min(i + 4, tools.length); j++) {
-                final String key = tools[j][1];
-                Button b = new Button(this);
-                b.setText(tools[j][0]); b.setTextSize(12); b.setAllCaps(false);
-                styleButton(b, false);
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(58), 1f);
-                lp.setMargins(dp(3), dp(3), dp(3), dp(3));
-                b.setLayoutParams(lp);
-                b.setOnClickListener(new View.OnClickListener() {
-                    public void onClick(View v) { openTool(key); }
-                });
-                row.addView(b);
-            }
-            box.addView(row);
-        }
-        root.addView(box);
-    }
-    private void openTool(String key) {
-        if (key.equals("compress") || key.equals("convert") || key.equals("nine") || key.equals("watermark")) {
-            toolArg = key;
-            Intent i = new Intent(Intent.ACTION_GET_CONTENT);
-            i.setType("image/*"); i.addCategory(Intent.CATEGORY_OPENABLE);
-            try { startActivityForResult(Intent.createChooser(i, "选择图片"), 77); }
-            catch (Exception e) { Toast.makeText(this, "打不开相册", Toast.LENGTH_LONG).show(); }
-        }
-        else if (key.equals("qr")) toolQr();
-        else if (key.equals("light")) toolLight();
-        else if (key.equals("subs")) toolList("subs", "会员订阅管理", "名称（如网易云音乐）", "每月金额", true);
-        else if (key.equals("ledger")) toolList("ledger", "账本记账", "项目（如午饭）", "金额（支出填正数）", false);
-        else if (key.equals("gift")) toolList("gift", "礼金记账", "姓名/事由", "金额", false);
-        else if (key.equals("unit")) toolUnit();
-        else if (key.equals("fx")) toolFx();
-        else if (key.equals("timecalc")) toolTime();
-        else if (key.equals("words")) toolWords();
-        else if (key.equals("pwd")) toolPwd();
-        else if (key.equals("tomato")) toolTomato();
-        else if (key.equals("random")) toolRandom();
-        else if (key.equals("datecalc")) showCalculator();
-        else if (key.equals("mile")) showMilestones();
-        else if (key.equals("lib")) showEventLibrary();
-        else if (key.equals("cal")) { tab = 0; showCalendar = true; render(); }
-        else if (key.equals("arch")) { showArchive = true; render(); }
-        else if (key.equals("record")) toolRecord();
-    }
     private Bitmap loadBitmap(Uri uri) throws Exception {
         InputStream in = getContentResolver().openInputStream(uri);
         Bitmap b = BitmapFactory.decodeStream(in);
@@ -3960,7 +3933,7 @@ public class MainActivity extends Activity {
     }
     private void showAbout() {
         new AlertDialog.Builder(this).setTitle("关于倒数日")
-                .setMessage("倒数日 v" + VERSION_NAME + "\n不再忘记重要的日子。\n\n倒数/纪念日、分类筛选、日历农历、工具箱、热点新闻、相册皮肤、本地账号、提醒通知。")
+                .setMessage("倒数日 v" + VERSION_NAME + "\n不再忘记重要的日子。\n\n倒数/纪念日、分类筛选、日历农历、热点新闻、相册皮肤、本地账号、提醒通知。")
                 .setPositiveButton("检查更新", new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface d, int w) { checkUpdate(); }
                 })
@@ -4096,7 +4069,7 @@ public class MainActivity extends Activity {
     // ---- update ----
     private String httpGet(String urlStr) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(urlStr).openConnection();
-        c.setConnectTimeout(10000); c.setReadTimeout(20000);
+        c.setConnectTimeout(6000); c.setReadTimeout(8000);
         c.setUseCaches(false);
         c.setRequestProperty("User-Agent", "dao-shu-ri-app");
         c.setRequestProperty("Cache-Control", "no-cache, no-store, max-age=0");
@@ -4181,25 +4154,43 @@ public class MainActivity extends Activity {
         updateBanner.addView(now);
         updateBanner.setVisibility(View.VISIBLE);
     }
-    // Silent launch check: banner only, never toast/dialog on failure or when up to date.
+    // Launch/resume check: if a newer version exists, always dialog + banner.
+    private long lastAutoCheckAt = 0;
     private void autoCheckUpdate() {
-        if (autoUpdateChecked) return;
-        autoUpdateChecked = true;
+        long now = System.currentTimeMillis();
+        if (now - lastAutoCheckAt < 15000) return;
+        lastAutoCheckAt = now;
         new Thread(new Runnable() {
             public void run() {
                 try {
                     final JSONObject o = fetchLatestUpdate();
                     final int code = o.optInt("versionCode", 0);
-                    if (code <= VERSION_CODE || isUpdateSnoozed(code)) return;
+                    if (code <= VERSION_CODE) return;
                     final String name = o.optString("versionName", "");
                     final String log = o.optString("changelog", "");
                     final String dl = o.optString("download_url", "");
                     new Handler(Looper.getMainLooper()).post(new Runnable() {
-                        public void run() { showUpdateBanner(code, name, log, dl); }
+                        public void run() {
+                            if (isFinishing()) return;
+                            showUpdateBanner(code, name, log, dl);
+                            new AlertDialog.Builder(MainActivity.this)
+                                    .setTitle("发现新版 v" + name)
+                                    .setMessage(log)
+                                    .setPositiveButton("立即更新", new DialogInterface.OnClickListener() {
+                                        public void onClick(DialogInterface d, int w) { downloadAndInstall(dl); }
+                                    })
+                                    .setNegativeButton("稍后", null).show();
+                        }
                     });
-                } catch (Exception ignored) { /* silent on launch */ }
+                } catch (Exception ignored) { /* silent if offline */ }
             }
         }).start();
+    }
+    @Override protected void onResume() {
+        super.onResume();
+        new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
+            public void run() { autoCheckUpdate(); }
+        }, 600);
     }
     private void checkUpdate() {
         Toast.makeText(this, "正在检查更新…", Toast.LENGTH_SHORT).show();

@@ -1,6 +1,6 @@
 {
-  "versionCode": 35,
-  "versionName": "5.8",
-  "changelog": "v5.8：删工具箱；自动更新打开必提醒；玻璃通透度滑杆；共19套主题。",
+  "versionCode": 36,
+  "versionName": "5.9",
+  "changelog": "v5.9：删除夜间模式主题，其余18套主题保留（午夜墨蓝、深海蓝深色不变）；原选夜间模式自动切回雾紫。",
   "download_url": "https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
