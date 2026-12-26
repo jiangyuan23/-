@@ -10,6 +10,12 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.media.MediaRecorder;
+import android.content.ContentValues;
+import android.provider.MediaStore;
+import android.os.Build;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
@@ -69,10 +75,10 @@ public class MainActivity extends Activity {
     private static final String[] COLOR_NAMES = {"蓝色", "橙色", "红色", "绿色", "紫色", "粉色", "天蓝", "深橙"};
     private static final String[] WEEK = {"星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"};
 
-    static final int VERSION_CODE = 6;
-    static final String VERSION_NAME = "2.1";
+    static final int VERSION_CODE = 7;
+    static final String VERSION_NAME = "3.0";
     static final String UPDATE_URL = "https://raw.githubusercontent.com/jiangyuan23/-/main/version.json";
-    static final String CHANGELOG = "v2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
+    static final String CHANGELOG = "v3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/IT之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
 
     private final ArrayList<Event> events = new ArrayList<Event>();
     private final ArrayList<String> categories = new ArrayList<String>();
@@ -81,7 +87,9 @@ public class MainActivity extends Activity {
     private FrameLayout frame;
     private ImageView bgImage;
     private View bgOverlay;
-    private int tab = 0;                // 0 home 1 books 2 mine
+    private int tab = 0;                // 0 home 1 books 2 tools 3 news 4 mine
+    private int toolReq = 0; private String toolArg = "";
+    private MediaRecorder recorder; private File recordFile;
     private String filterCategory = null;
     private String searchQuery = "";
     private boolean showCalendar = false;
@@ -229,6 +237,9 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == 77 && resultCode == RESULT_OK && data != null && data.getData() != null) {
+            handleToolImage(data.getData()); return;
+        }
         if (requestCode == REQ_PICK_IMAGE && resultCode == RESULT_OK && data != null && data.getData() != null) {
             try {
                 InputStream in = getContentResolver().openInputStream(data.getData());
@@ -392,6 +403,8 @@ public class MainActivity extends Activity {
         if (showArchive) { renderArchive(); return; }
         if (tab == 0) renderHome();
         else if (tab == 1) renderBooks();
+        else if (tab == 2) renderTools();
+        else if (tab == 3) renderNews();
         else renderMine();
     }
 
@@ -399,11 +412,11 @@ public class MainActivity extends Activity {
         navBar.removeAllViews();
         navBar.setBackground(glass(0));
         navBar.setPadding(dp(8), dp(6), dp(8), dp(6));
-        String[] labels = {"📅 倒数日", "📚 倒数本", "👤 我的"};
-        for (int i = 0; i < 3; i++) {
+        String[] labels = {"📅倒数日", "📚倒数本", "🧰工具箱", "🔥热点", "👤我的"};
+        for (int i = 0; i < 5; i++) {
             final int idx = i;
             Button b = new Button(this);
-            b.setText(labels[i]); b.setAllCaps(false); b.setTextSize(15);
+            b.setText(labels[i]); b.setAllCaps(false); b.setTextSize(13);
             if (tab == i && !showArchive) {
                 b.setBackground(rounded(curSkin.accent, 16)); b.setTextColor(Color.WHITE);
             } else {
@@ -436,6 +449,7 @@ public class MainActivity extends Activity {
 
     private void renderHome() {
         root.addView(header(filterCategory == null ? "倒数日" : filterCategory, true));
+        View mood = moodBanner(); if (mood != null) root.addView(mood);
         TextView sub = text(fmt(today()) + " · " + lunarStr(today()) + " · 重要的日子，一个都别忘", 13, curSkin.sub, false);
         sub.setLayoutParams(lpMatch(10));
         root.addView(sub);
@@ -991,6 +1005,572 @@ public class MainActivity extends Activity {
         holder[0] = new AlertDialog.Builder(this).setTitle("事件库（一键添加）")
                 .setView(sv).setNegativeButton("关闭", null).show();
     }
+
+    // ---- v3 atmosphere ----
+    private View moodBanner() {
+        Calendar t = today();
+        int m = t.get(Calendar.MONTH) + 1, d = t.get(Calendar.DAY_OF_MONTH);
+        String lunar = lunarStr(t);
+        String title = null, sub = ""; int c1 = 0, c2 = 0;
+        for (Event e : events) {
+            if (e.archived || e.hidden) continue;
+            if (daysDiff(e) == 0) {
+                String n = e.name;
+                if (n.contains("生日")) { title = "🎂 生日快乐！"; sub = "今天是「" + n + "」，粉彩氛围为你庆祝"; c1 = rgb(255,107,171); c2 = rgb(255,183,213); }
+                else if (n.contains("过年") || n.contains("春节") || n.contains("除夕")) { title = "🧧 新年快乐！"; sub = "今天是「" + n + "」，红红火火过大年"; c1 = rgb(200,16,46); c2 = rgb(255,140,0); }
+                else if (n.contains("圣诞")) { title = "🎄 圣诞快乐！"; sub = "今天是「" + n + "」"; c1 = rgb(16,122,62); c2 = rgb(200,16,46); }
+                else { title = "🎉 就是今天！"; sub = "「" + n + "」到了，好好庆祝一下"; c1 = rgb(124,58,237); c2 = rgb(255,45,120); }
+                break;
+            }
+        }
+        if (title == null) {
+            if (lunar.contains("正月 初一") || lunar.contains("正月初一")) { title = "🧧 春节快乐！"; sub = "农历正月初一，红金喜庆氛围"; c1 = rgb(200,16,46); c2 = rgb(255,170,0); }
+            else if (lunar.contains("腊月 三十") || lunar.contains("腊月 廿九")) { title = "🧨 除夕团圆"; sub = "今晚吃年夜饭，守岁迎新年"; c1 = rgb(180,10,40); c2 = rgb(255,140,0); }
+            else if (lunar.contains("八月 十五")) { title = "🌕 中秋快乐！"; sub = "月圆人团圆"; c1 = rgb(30,41,120); c2 = rgb(245,180,60); }
+            else if (lunar.contains("五月 初五")) { title = "🐲 端午安康"; sub = "吃粽子，赛龙舟"; c1 = rgb(5,150,105); c2 = rgb(120,200,80); }
+            else if (m == 1 && d == 1) { title = "🎆 元旦快乐！"; sub = "新年第一天"; c1 = rgb(220,38,38); c2 = rgb(255,170,0); }
+            else if (m == 2 && d == 14) { title = "💘 情人节快乐"; sub = "浪漫粉色氛围"; c1 = rgb(255,45,120); c2 = rgb(255,150,190); }
+            else if (m == 10 && d == 1) { title = "🇨🇳 国庆快乐！"; sub = "红金氛围，祖国生日"; c1 = rgb(200,16,46); c2 = rgb(255,170,0); }
+            else if (m == 12 && d == 25) { title = "🎄 圣诞快乐！"; sub = "绿红圣诞氛围"; c1 = rgb(16,122,62); c2 = rgb(200,16,46); }
+            else if (m == 6 && d == 1) { title = "🎈 儿童节快乐"; sub = "保持童心"; c1 = rgb(66,133,244); c2 = rgb(255,200,60); }
+            else if (m == 9 && d == 10) { title = "💐 教师节快乐"; sub = "感谢老师"; c1 = rgb(124,58,237); c2 = rgb(255,150,190); }
+        }
+        if (title == null) return null;
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER);
+        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, new int[]{c1, c2});
+        g.setCornerRadius(dp(20));
+        box.setBackground(g);
+        box.setPadding(dp(16), dp(18), dp(16), dp(18));
+        box.setLayoutParams(lpMatch(12));
+        TextView tv = text(title, 24, Color.WHITE, true); tv.setGravity(Gravity.CENTER);
+        box.addView(tv);
+        TextView sv = text(sub, 14, Color.WHITE, false); sv.setGravity(Gravity.CENTER);
+        sv.setPadding(0, dp(4), 0, 0);
+        box.addView(sv);
+        return box;
+    }
+
+    // ---- v3 news ----
+    private static final String[][] NEWS_SOURCES = {
+            {"中新网即时新闻", "https://www.chinanews.com.cn/rss/scroll-news.xml"},
+            {"IT之家", "https://www.ithome.com/rss/"}};
+    private void renderNews() {
+        root.addView(header("热点新闻", false));
+        TextView sub = text("实时 RSS · 中新网 / IT之家 · 点标题看原文", 13, curSkin.sub, false);
+        sub.setLayoutParams(lpMatch(10)); root.addView(sub);
+        Button refresh = btn("🔄 刷新热点", true, new Act() { public void run() { fetchNews(true); } });
+        refresh.setLayoutParams(lpMatch(12)); root.addView(refresh);
+        String cache = getSharedPreferences("daoshuri", MODE_PRIVATE).getString("news_cache", "");
+        long ts = getSharedPreferences("daoshuri", MODE_PRIVATE).getLong("news_ts", 0);
+        if (cache.isEmpty()) {
+            TextView loading = text("正在拉取最新热点…", 15, curSkin.sub, false);
+            loading.setGravity(Gravity.CENTER); loading.setPadding(0, dp(30), 0, dp(30));
+            root.addView(loading);
+            fetchNews(false);
+            return;
+        }
+        TextView when = text("更新于 " + new SimpleDateFormat("M月d日 HH:mm", Locale.CHINA).format(new java.util.Date(ts)) + "（缓存，点刷新拉最新）", 12, curSkin.sub, false);
+        when.setLayoutParams(lpMatch(10)); root.addView(when);
+        try {
+            JSONArray arr = new JSONArray(cache);
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject o = arr.getJSONObject(i);
+                final String link = o.optString("link");
+                LinearLayout card = new LinearLayout(this);
+                card.setOrientation(LinearLayout.VERTICAL);
+                card.setBackground(glass(16));
+                card.setPadding(dp(14), dp(12), dp(14), dp(12));
+                card.setLayoutParams(lpMatch(8));
+                card.addView(text((i + 1) + ". " + o.optString("title"), 15, curSkin.text, true));
+                card.addView(text(o.optString("src") + " · " + o.optString("date"), 12, curSkin.sub, false));
+                card.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) {
+                        try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(link))); }
+                        catch (Exception e) { Toast.makeText(MainActivity.this, "打不开链接", Toast.LENGTH_SHORT).show(); }
+                    }
+                });
+                root.addView(card);
+            }
+        } catch (Exception ignored) {}
+        if (System.currentTimeMillis() - ts > 3600000L) fetchNews(false);
+    }
+    private boolean newsFetching = false;
+    private void fetchNews(final boolean manual) {
+        if (newsFetching) return;
+        newsFetching = true;
+        new Thread(new Runnable() {
+            public void run() {
+                JSONArray out = new JSONArray();
+                for (String[] src : NEWS_SOURCES) {
+                    try {
+                        String xml = httpGet(src[1]);
+                        java.util.regex.Matcher mm = java.util.regex.Pattern.compile("(?s)<item>(.*?)</item>").matcher(xml);
+                        int cnt = 0;
+                        while (mm.find() && cnt < 15) {
+                            String item = mm.group(1);
+                            String title = xmlTag(item, "title");
+                            String link = xmlTag(item, "link");
+                            String date = xmlTag(item, "pubDate");
+                            if (title.isEmpty()) continue;
+                            JSONObject o = new JSONObject();
+                            o.put("title", title); o.put("link", link);
+                            o.put("src", src[0]); o.put("date", date.length() > 25 ? date.substring(0, 25) : date);
+                            out.put(o); cnt++;
+                        }
+                    } catch (Exception ignored) {}
+                }
+                newsFetching = false;
+                if (out.length() > 0) {
+                    getSharedPreferences("daoshuri", MODE_PRIVATE).edit()
+                            .putString("news_cache", out.toString())
+                            .putLong("news_ts", System.currentTimeMillis()).apply();
+                    new Handler(Looper.getMainLooper()).post(new Runnable() {
+                        public void run() { if (tab == 3) render(); if (manual) Toast.makeText(MainActivity.this, "热点已刷新", Toast.LENGTH_SHORT).show(); }
+                    });
+                } else if (manual) toast("拉取失败，显示缓存");
+            }
+        }).start();
+    }
+    private String xmlTag(String s, String tag) {
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("(?s)<" + tag + ">(.*?)</" + tag + ">").matcher(s);
+        if (!m.find()) return "";
+        String v = m.group(1).trim();
+        v = v.replaceAll("(?s)<!\\[CDATA\\[(.*?)\\]\\]>", "$1");
+        return v.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"").trim();
+    }
+
+    // ---- v3 toolbox ----
+    private void renderTools() {
+        root.addView(header("工具箱", false));
+        TextView sub = text("按你的 skill 和空间栏挑的实用工具，分类放好", 13, curSkin.sub, false);
+        sub.setLayoutParams(lpMatch(12)); root.addView(sub);
+        toolSection("🖼 图像处理", new String[][]{
+                {"🗜 图片压缩", "compress"}, {"🔄 格式转换", "convert"},
+                {"🧩 九宫格切图", "nine"}, {"💧 图片水印", "watermark"},
+                {"🔳 二维码生成", "qr"}, {"🔦 补光灯", "light"}});
+        toolSection("🏠 生活服务", new String[][]{
+                {"💳 会员订阅", "subs"}, {"📒 账本记账", "ledger"},
+                {"🧧 礼金记账", "gift"}, {"📏 单位换算", "unit"},
+                {"💱 货币换算", "fx"}, {"⏱ 时间计算", "timecalc"}});
+        toolSection("🎓 学习工作", new String[][]{
+                {"🔢 字数统计", "words"}, {"🔐 密码生成", "pwd"},
+                {"🍅 番茄钟", "tomato"}, {"🎲 随机抽签", "random"},
+                {"🧮 日期计算器", "datecalc"}, {"⭐ 里程碑", "mile"}});
+        toolSection("🎵 影音小工具", new String[][]{
+                {"🎙 录音机", "record"}, {"🧰 事件库", "lib"},
+                {"📅 日历视图", "cal"}, {"🗄 归档隐藏", "arch"}});
+    }
+    private void toolSection(String title, String[][] tools) {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setBackground(glass(18));
+        box.setPadding(dp(12), dp(10), dp(12), dp(12));
+        box.setLayoutParams(lpMatch(12));
+        TextView t = text(title, 17, curSkin.text, true);
+        t.setPadding(0, 0, 0, dp(8));
+        box.addView(t);
+        for (int i = 0; i < tools.length; i += 4) {
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            for (int j = i; j < Math.min(i + 4, tools.length); j++) {
+                final String key = tools[j][1];
+                Button b = new Button(this);
+                b.setText(tools[j][0]); b.setTextSize(12); b.setAllCaps(false);
+                styleButton(b, false);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(58), 1f);
+                lp.setMargins(dp(3), dp(3), dp(3), dp(3));
+                b.setLayoutParams(lp);
+                b.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { openTool(key); }
+                });
+                row.addView(b);
+            }
+            box.addView(row);
+        }
+        root.addView(box);
+    }
+    private void openTool(String key) {
+        if (key.equals("compress") || key.equals("convert") || key.equals("nine") || key.equals("watermark")) {
+            toolArg = key;
+            Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+            i.setType("image/*"); i.addCategory(Intent.CATEGORY_OPENABLE);
+            try { startActivityForResult(Intent.createChooser(i, "选择图片"), 77); }
+            catch (Exception e) { Toast.makeText(this, "打不开相册", Toast.LENGTH_LONG).show(); }
+        }
+        else if (key.equals("qr")) toolQr();
+        else if (key.equals("light")) toolLight();
+        else if (key.equals("subs")) toolList("subs", "会员订阅管理", "名称（如网易云音乐）", "每月金额", true);
+        else if (key.equals("ledger")) toolList("ledger", "账本记账", "项目（如午饭）", "金额（支出填正数）", false);
+        else if (key.equals("gift")) toolList("gift", "礼金记账", "姓名/事由", "金额", false);
+        else if (key.equals("unit")) toolUnit();
+        else if (key.equals("fx")) toolFx();
+        else if (key.equals("timecalc")) toolTime();
+        else if (key.equals("words")) toolWords();
+        else if (key.equals("pwd")) toolPwd();
+        else if (key.equals("tomato")) toolTomato();
+        else if (key.equals("random")) toolRandom();
+        else if (key.equals("datecalc")) showCalculator();
+        else if (key.equals("mile")) showMilestones();
+        else if (key.equals("lib")) showEventLibrary();
+        else if (key.equals("cal")) { tab = 0; showCalendar = true; render(); }
+        else if (key.equals("arch")) { showArchive = true; render(); }
+        else if (key.equals("record")) toolRecord();
+    }
+    private Bitmap loadBitmap(Uri uri) throws Exception {
+        InputStream in = getContentResolver().openInputStream(uri);
+        Bitmap b = BitmapFactory.decodeStream(in);
+        in.close();
+        return b;
+    }
+    private String saveToGallery(Bitmap bmp, String name, Bitmap.CompressFormat fmt, int quality) {
+        try {
+            if (Build.VERSION.SDK_INT >= 29) {
+                ContentValues cv = new ContentValues();
+                cv.put(MediaStore.Images.Media.DISPLAY_NAME, name);
+                cv.put(MediaStore.Images.Media.MIME_TYPE, fmt == Bitmap.CompressFormat.PNG ? "image/png" : "image/jpeg");
+                cv.put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/倒数日工具箱");
+                Uri uri = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv);
+                OutputStream out = getContentResolver().openOutputStream(uri);
+                bmp.compress(fmt, quality, out); out.close();
+                return "已存相册 Pictures/倒数日工具箱/" + name;
+            } else {
+                File dir = new File(getExternalFilesDir(null), "工具箱");
+                dir.mkdirs();
+                File f = new File(dir, name);
+                FileOutputStream out = new FileOutputStream(f);
+                bmp.compress(fmt, quality, out); out.close();
+                return "已存 " + f.getAbsolutePath();
+            }
+        } catch (Exception e) { return "保存失败：" + e.getMessage(); }
+    }
+    private void handleToolImage(final Uri uri) {
+        Toast.makeText(this, "处理中…", Toast.LENGTH_SHORT).show();
+        new Thread(new Runnable() {
+            public void run() {
+                try {
+                    Bitmap bmp = loadBitmap(uri);
+                    if (bmp == null) { toast("图片读取失败"); return; }
+                    String ts = String.valueOf(System.currentTimeMillis() % 100000000);
+                    if (toolArg.equals("compress")) {
+                        int w = bmp.getWidth(), h = bmp.getHeight();
+                        float scale = Math.min(1f, 1600f / Math.max(w, h));
+                        Bitmap small = Bitmap.createScaledBitmap(bmp, (int)(w*scale), (int)(h*scale), true);
+                        toast(saveToGallery(small, "压缩_" + ts + ".jpg", Bitmap.CompressFormat.JPEG, 70)
+                                + "\n" + w + "×" + h + " → " + small.getWidth() + "×" + small.getHeight());
+                    } else if (toolArg.equals("convert")) {
+                        toast(saveToGallery(bmp, "转换_" + ts + ".png", Bitmap.CompressFormat.PNG, 100) + "（PNG）\n"
+                                + saveToGallery(bmp, "转换_" + ts + ".jpg", Bitmap.CompressFormat.JPEG, 92) + "（JPG）");
+                    } else if (toolArg.equals("nine")) {
+                        int w = bmp.getWidth() / 3, h = bmp.getHeight() / 3;
+                        for (int r = 0; r < 3; r++) for (int c = 0; c < 3; c++) {
+                            Bitmap part = Bitmap.createBitmap(bmp, c * w, r * h, w, h);
+                            saveToGallery(part, "九宫格_" + ts + "_" + (r * 3 + c + 1) + ".jpg", Bitmap.CompressFormat.JPEG, 92);
+                        }
+                        toast("九宫格 9 张已存相册，按 1-9 顺序发朋友圈");
+                    } else if (toolArg.equals("watermark")) {
+                        Bitmap copy = bmp.copy(Bitmap.Config.ARGB_8888, true);
+                        Canvas canvas = new Canvas(copy);
+                        Paint paint = new Paint();
+                        paint.setColor(Color.argb(180, 255, 255, 255));
+                        paint.setTextSize(Math.max(28, copy.getWidth() / 18f));
+                        paint.setShadowLayer(4, 2, 2, Color.argb(160, 0, 0, 0));
+                        paint.setTypeface(Typeface.DEFAULT_BOLD);
+                        String wm = "东东 · 倒数日";
+                        canvas.drawText(wm, copy.getWidth() - paint.measureText(wm) - 24,
+                                copy.getHeight() - 24, paint);
+                        toast(saveToGallery(copy, "水印_" + ts + ".jpg", Bitmap.CompressFormat.JPEG, 92));
+                    }
+                } catch (Exception e) { toast("处理失败，换一张图试试"); }
+            }
+        }).start();
+    }
+    private LinearLayout dialogForm() {
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(20), dp(10), dp(20), dp(10));
+        return f;
+    }
+    private void toolQr() {
+        LinearLayout form = dialogForm();
+        final EditText input = new EditText(this);
+        input.setHint("输入文字或链接");
+        form.addView(input);
+        final ImageView iv = new ImageView(this);
+        iv.setLayoutParams(new LinearLayout.LayoutParams(dp(240), dp(240)));
+        form.addView(iv);
+        Button gen = btn("生成二维码（需联网）", true, new Act() {
+            public void run() {
+                final String txt = input.getText().toString().trim();
+                if (txt.isEmpty()) return;
+                new Thread(new Runnable() {
+                    public void run() {
+                        try {
+                            String url = "https://api.qrserver.com/v1/create-qr-code/?size=600x600&data="
+                                    + java.net.URLEncoder.encode(txt, "UTF-8");
+                            HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+                            c.setConnectTimeout(10000); c.setReadTimeout(15000);
+                            final Bitmap bmp = BitmapFactory.decodeStream(c.getInputStream());
+                            new Handler(Looper.getMainLooper()).post(new Runnable() {
+                                public void run() {
+                                    iv.setImageBitmap(bmp);
+                                    toast(saveToGallery(bmp, "二维码_" + (System.currentTimeMillis() % 100000) + ".png",
+                                            Bitmap.CompressFormat.PNG, 100));
+                                }
+                            });
+                        } catch (Exception e) { toast("生成失败，检查网络"); }
+                    }
+                }).start();
+            }
+        });
+        form.addView(gen);
+        new AlertDialog.Builder(this).setTitle("二维码生成").setView(form).setPositiveButton("关闭", null).show();
+    }
+    private void toolLight() {
+        LinearLayout form = dialogForm();
+        TextView tv = text("💡", 60, Color.rgb(255,200,60), true);
+        tv.setGravity(Gravity.CENTER);
+        form.addView(tv);
+        form.addView(text("把屏幕亮度调到最高就是补光灯，关掉对话框恢复。", 14, Color.GRAY, false));
+        final float old = getWindow().getAttributes().screenBrightness;
+        android.view.WindowManager.LayoutParams lp = getWindow().getAttributes();
+        lp.screenBrightness = 1f; getWindow().setAttributes(lp);
+        new AlertDialog.Builder(this).setTitle("补光灯").setView(form)
+                .setPositiveButton("关灯", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) {
+                        android.view.WindowManager.LayoutParams p = getWindow().getAttributes();
+                        p.screenBrightness = old; getWindow().setAttributes(p);
+                    }
+                }).show();
+    }
+    private JSONArray toolData(String key) {
+        try { return new JSONArray(getSharedPreferences("daoshuri", MODE_PRIVATE).getString("tool_" + key, "[]")); }
+        catch (Exception e) { return new JSONArray(); }
+    }
+    private void toolList(final String key, final String title, String hint1, String hint2, final boolean monthly) {
+        LinearLayout form = dialogForm();
+        final TextView listTv = text("", 15, Color.rgb(28,28,30), false);
+        form.addView(listTv);
+        final EditText in1 = new EditText(this); in1.setHint(hint1); form.addView(in1);
+        final EditText in2 = new EditText(this); in2.setHint(hint2);
+        in2.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        form.addView(in2);
+        final Runnable refresh = new Runnable() {
+            public void run() {
+                JSONArray arr = toolData(key);
+                StringBuilder sb = new StringBuilder();
+                double total = 0;
+                for (int i = 0; i < arr.length(); i++) {
+                    JSONObject o = arr.optJSONObject(i);
+                    if (o == null) continue;
+                    sb.append("• ").append(o.optString("name")).append("  ¥").append(o.optDouble("amount"))
+                            .append(monthly ? "/月" : "").append("  ").append(o.optString("date")).append("\n");
+                    total += o.optDouble("amount");
+                }
+                if (arr.length() == 0) sb.append("还没有记录，下面添加。\n");
+                sb.append("\n合计：¥").append(String.format(Locale.CHINA, "%.2f", total)).append(monthly ? "/月" : "");
+                listTv.setText(sb.toString());
+            }
+        };
+        Button add = btn("添加", true, new Act() {
+            public void run() {
+                String n = in1.getText().toString().trim();
+                if (n.isEmpty()) return;
+                double amt = 0;
+                try { amt = Double.parseDouble(in2.getText().toString().trim()); } catch (Exception ignored) {}
+                try {
+                    JSONArray arr = toolData(key);
+                    JSONObject o = new JSONObject();
+                    o.put("name", n); o.put("amount", amt);
+                    o.put("date", new SimpleDateFormat("M月d日", Locale.CHINA).format(new java.util.Date()));
+                    arr.put(o);
+                    getSharedPreferences("daoshuri", MODE_PRIVATE).edit().putString("tool_" + key, arr.toString()).apply();
+                } catch (Exception ignored) {}
+                in1.setText(""); in2.setText(""); refresh.run();
+            }
+        });
+        form.addView(add);
+        Button clear = btn("清空全部", false, new Act() {
+            public void run() {
+                getSharedPreferences("daoshuri", MODE_PRIVATE).edit().putString("tool_" + key, "[]").apply();
+                refresh.run();
+            }
+        });
+        form.addView(clear);
+        refresh.run();
+        ScrollView sv = new ScrollView(this); sv.addView(form);
+        new AlertDialog.Builder(this).setTitle(title).setView(sv).setPositiveButton("关闭", null).show();
+    }
+    private void toolUnit() {
+        LinearLayout form = dialogForm();
+        final EditText input = new EditText(this);
+        input.setHint("数值"); input.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        form.addView(input);
+        final TextView out = text("", 15, Color.rgb(28,28,30), false);
+        String[][] units = {{"米→厘米/千米/英尺", "len"}, {"千克→斤/磅", "weight"}, {"℃→℉", "temp"}, {"平方米→亩", "area"}};
+        for (final String[] u : units) {
+            Button b = btn(u[0], false, new Act() {
+                public void run() {
+                    double v = 0;
+                    try { v = Double.parseDouble(input.getText().toString().trim()); } catch (Exception e) { return; }
+                    if (u[1].equals("len")) out.setText(v + " 米 = " + v * 100 + " 厘米 = " + v / 1000 + " 千米 = " + String.format(Locale.CHINA, "%.2f", v * 3.28084) + " 英尺");
+                    else if (u[1].equals("weight")) out.setText(v + " 千克 = " + v * 2 + " 斤 = " + String.format(Locale.CHINA, "%.2f", v * 2.20462) + " 磅");
+                    else if (u[1].equals("temp")) out.setText(v + "℃ = " + String.format(Locale.CHINA, "%.1f", v * 9 / 5 + 32) + "℉");
+                    else out.setText(v + " 平方米 = " + String.format(Locale.CHINA, "%.3f", v / 666.67) + " 亩");
+                }
+            });
+            b.setLayoutParams(lpMatch(8)); form.addView(b);
+        }
+        form.addView(out);
+        new AlertDialog.Builder(this).setTitle("单位换算").setView(form).setPositiveButton("关闭", null).show();
+    }
+    private void toolFx() {
+        LinearLayout form = dialogForm();
+        form.addView(text("静态参考汇率（非实时，约数）：1美元≈7.2元，1欧元≈7.8元，1英镑≈9.1元，100日元≈4.7元，1港元≈0.92元", 13, Color.GRAY, false));
+        final EditText input = new EditText(this);
+        input.setHint("人民币金额"); input.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        form.addView(input);
+        final TextView out = text("", 15, Color.rgb(28,28,30), false);
+        Button b = btn("换算", true, new Act() {
+            public void run() {
+                double v = 0;
+                try { v = Double.parseDouble(input.getText().toString().trim()); } catch (Exception e) { return; }
+                out.setText("¥" + v + " ≈ $" + String.format(Locale.CHINA, "%.2f", v / 7.2)
+                        + " / €" + String.format(Locale.CHINA, "%.2f", v / 7.8)
+                        + " / £" + String.format(Locale.CHINA, "%.2f", v / 9.1)
+                        + " / " + String.format(Locale.CHINA, "%.0f", v / 0.047) + "日元"
+                        + " / " + String.format(Locale.CHINA, "%.2f", v / 0.92) + "港元");
+            }
+        });
+        form.addView(b); form.addView(out);
+        new AlertDialog.Builder(this).setTitle("货币换算（静态汇率）").setView(form).setPositiveButton("关闭", null).show();
+    }
+    private void toolTime() {
+        LinearLayout form = dialogForm();
+        final EditText input = new EditText(this);
+        input.setHint("分钟数"); input.setInputType(InputType.TYPE_CLASS_NUMBER);
+        form.addView(input);
+        final TextView out = text("现在：" + new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.CHINA).format(new java.util.Date())
+                + "\n时间戳：" + System.currentTimeMillis() / 1000, 15, Color.rgb(28,28,30), false);
+        Button b = btn("分钟换算", true, new Act() {
+            public void run() {
+                long v = 0;
+                try { v = Long.parseLong(input.getText().toString().trim()); } catch (Exception e) { return; }
+                out.setText(v + " 分钟 = " + v / 60 + " 小时 " + v % 60 + " 分 = " + String.format(Locale.CHINA, "%.2f", v / 1440.0) + " 天");
+            }
+        });
+        form.addView(b); form.addView(out);
+        new AlertDialog.Builder(this).setTitle("时间计算器").setView(form).setPositiveButton("关闭", null).show();
+    }
+    private void toolWords() {
+        LinearLayout form = dialogForm();
+        final EditText input = new EditText(this);
+        input.setHint("粘贴文字"); input.setMinLines(4);
+        form.addView(input);
+        final TextView out = text("", 15, Color.rgb(28,28,30), true);
+        Button b = btn("统计", true, new Act() {
+            public void run() {
+                String s = input.getText().toString();
+                int han = 0;
+                for (char c : s.toCharArray()) if (c >= 0x4e00 && c <= 0x9fa5) han++;
+                out.setText("总字符 " + s.length() + " · 汉字 " + han + " · 不含空格 " + s.replaceAll("\\s", "").length());
+            }
+        });
+        form.addView(b); form.addView(out);
+        new AlertDialog.Builder(this).setTitle("字数统计").setView(form).setPositiveButton("关闭", null).show();
+    }
+    private void toolPwd() {
+        final String chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%";
+        StringBuilder sb = new StringBuilder();
+        java.security.SecureRandom r = new java.security.SecureRandom();
+        for (int i = 0; i < 16; i++) sb.append(chars.charAt(r.nextInt(chars.length())));
+        new AlertDialog.Builder(this).setTitle("随机密码（16位）")
+                .setMessage(sb.toString())
+                .setPositiveButton("再来一个", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) { toolPwd(); }
+                })
+                .setNegativeButton("关闭", null).show();
+    }
+    private void toolTomato() {
+        LinearLayout form = dialogForm();
+        final TextView tv = text("25:00", 44, Color.rgb(220,38,38), true);
+        tv.setGravity(Gravity.CENTER);
+        form.addView(tv);
+        final int[] sec = {1500};
+        final boolean[] running = {false};
+        final Handler h = new Handler(Looper.getMainLooper());
+        final Runnable[] tick = new Runnable[1];
+        tick[0] = new Runnable() {
+            public void run() {
+                if (!running[0]) return;
+                sec[0]--;
+                tv.setText(String.format(Locale.CHINA, "%02d:%02d", sec[0] / 60, sec[0] % 60));
+                if (sec[0] <= 0) { running[0] = false; tv.setText("🍅 完成！休息5分钟"); return; }
+                h.postDelayed(tick[0], 1000);
+            }
+        };
+        Button start = btn("开始/暂停", true, new Act() {
+            public void run() {
+                running[0] = !running[0];
+                if (running[0]) h.postDelayed(tick[0], 1000);
+            }
+        });
+        form.addView(start);
+        new AlertDialog.Builder(this).setTitle("番茄钟 25分钟").setView(form)
+                .setPositiveButton("关闭", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) { running[0] = false; }
+                }).show();
+    }
+    private void toolRandom() {
+        LinearLayout form = dialogForm();
+        final EditText input = new EditText(this);
+        input.setHint("选项用空格或逗号隔开，如：火锅 烧烤 麻辣烫");
+        form.addView(input);
+        final TextView out = text("", 20, Color.rgb(220,38,38), true);
+        out.setGravity(Gravity.CENTER);
+        Button b = btn("抽一个", true, new Act() {
+            public void run() {
+                String[] parts = input.getText().toString().trim().split("[\\s,，]+");
+                if (parts.length == 0 || parts[0].isEmpty()) return;
+                out.setText("🎲 " + parts[new java.util.Random().nextInt(parts.length)]);
+            }
+        });
+        form.addView(b); form.addView(out);
+        new AlertDialog.Builder(this).setTitle("随机抽签（纠结终结者）").setView(form).setPositiveButton("关闭", null).show();
+    }
+    private void toolRecord() {
+        LinearLayout form = dialogForm();
+        final TextView tv = text("点开始录音，再点停止，存到 APP 目录", 14, Color.GRAY, false);
+        form.addView(tv);
+        Button b = btn("🎙 开始/停止录音", true, new Act() {
+            public void run() {
+                try {
+                    if (recorder == null) {
+                        if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                            requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO}, 55);
+                            tv.setText("请先允许录音权限，再点一次");
+                            return;
+                        }
+                        recordFile = new File(getExternalFilesDir(null), "录音_" + System.currentTimeMillis() + ".m4a");
+                        recorder = new MediaRecorder();
+                        recorder.setAudioSource(MediaRecorder.AudioSource.MIC);
+                        recorder.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4);
+                        recorder.setAudioEncoder(MediaRecorder.AudioEncoder.AAC);
+                        recorder.setOutputFile(recordFile.getAbsolutePath());
+                        recorder.prepare(); recorder.start();
+                        tv.setText("🔴 录音中…再点停止");
+                    } else {
+                        recorder.stop(); recorder.release(); recorder = null;
+                        tv.setText("已保存：" + recordFile.getAbsolutePath());
+                    }
+                } catch (Exception e) { tv.setText("录音失败：" + e.getMessage()); recorder = null; }
+            }
+        });
+        form.addView(b);
+        new AlertDialog.Builder(this).setTitle("录音机").setView(form).setPositiveButton("关闭", null).show();
+    }
+
 
     // ---- editor ----
     private void showEditor(final Event existing) {
