@@ -1,6 +1,6 @@
 {
-  "versionCode": 58,
-  "versionName": "8.1",
-  "changelog": "v8.1：修复桌宠长按弹窗白底，改跟当前主题底色；排查全部弹窗，日期选择弹窗也跟主题，不再出现白底。",
+  "versionCode": 59,
+  "versionName": "8.2",
+  "changelog": "v8.2：有新版必提醒：打开/回到APP必弹更新卡片；没更新前「我的」和「设置/检查更新」带红点高亮显示新版本号，点检查更新直接弹窗。",
   "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
