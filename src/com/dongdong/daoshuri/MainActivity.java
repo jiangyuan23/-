@@ -92,8 +92,8 @@ public class MainActivity extends Activity {
     private static final String[] COLOR_NAMES = {"蓝色", "橙色", "红色", "绿色", "紫色", "粉色", "天蓝", "深橙"};
     private static final String[] WEEK = {"星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"};
 
-    static final int VERSION_CODE = 59;
-    static final String VERSION_NAME = "8.2";
+    static final int VERSION_CODE = 60;
+    static final String VERSION_NAME = "8.3";
     // v6.7: all fetched in parallel, first newer wins immediately.
     // GitHub API source must be exactly .../contents/version.json?ref=main
     // (no extra &t= cache-buster appended: buildUpdateUrl leaves it untouched).
@@ -107,7 +107,7 @@ public class MainActivity extends Activity {
         if (base.contains("api.github.com")) return base; // already ?ref=main, append nothing
         return base + (base.contains("?") ? "&" : "?") + "t=" + stamp;
     }
-    static final String CHANGELOG = "v8.2：有新版必提醒：打开/回到APP必弹更新卡片；没更新前「我的」和「设置/检查更新」带红点高亮显示新版本号，点检查更新直接弹窗。\nv8.1：修复桌宠长按弹窗白底，改跟当前主题底色；排查全部弹窗，日期选择弹窗也跟主题，不再出现白底。\nv8.0：桌宠强互动：可拖动、点它说话、喂食/玩耍按钮、心情值（持久化，隔天会降，互动提升）。\nv7.9：今日桌宠卡从首页顶部挪到事件列表下方，改紧凑横条（左桌宠、中间今天日期农历、右侧最近事件），桌宠放大明显可点、长按换形象。\nv7.8：桌宠可长按从相册选图片做2D小人（圆形裁切、存本机持久化，重启还在），可恢复小猫；点它照样跳动说话。\nv7.7：今日卡加桌宠互动：点小猫会跳动并轮换说话（跟最近事件相关），今日卡底色/描边/问候/状态胶囊全部跟当前主题配色。\nv7.6：今日状态卡动态文案：按时段问候（早上好/下午好/晚上好/夜深了），按最近事件距离变文案（就是今天/明天就是/临近了/慢慢期待），今天多个事件显示个数，没有未来事件时提示添加。\nv7.5：日历农历改回简洁版：每格只显示农历日（如十九），初一显示农历月名（如冬月），选中日详情仍显示完整农历干支年月日；主页加今日提醒条（今日日期、农历与离最近事件还有几天，点进详情）。\nv7.4：日历加上农历：每格下方显示完整农历月日小字（如冬月十九，初一显示月份），选中日详情显示农历干支年月日。\nv7.3：更新弹窗再加速：启动页一打开就预查新版（不等进首页）、进首页立即用预查结果弹窗、最快源拿到新版立马弹、连接/读取超时和重试间隔再缩短。\nv7.2：首页日历改版8点：首页今日概览卡（公历/星期/农历干支/最近日子）、分类标签带数量、事件卡日期行不截断、卡片底部进度条、搜索无结果可清除筛选；日历标题带干支年与回到今天、今天描边与选中填充区分且周末弱化、左右滑动切月、选中日详情完整日期与事件倒数。修正干支年（2026年为丙午年）。\nv7.1：设置改分组列表行（外观/首页显示/日历与数据/通用，统一行高、当前值和箭头）；换肤改独立页面：当前主题预览、内置主题与主题配色双列小预览卡、自定义背景/卡片/强调色与透明度/圆角/玻璃透明度滑杆、底部固定「应用主题/保存为我的主题」。\nv7.0：颜色规范统一：全APP只用一个主题主色（按钮/大数字/选中态）、分类只用小圆点区分、背景改中性纯色、卡片白/深卡；换皮肤每套主题显示背景·卡片·主色组合预览；设置/换肤改版：分组卡片、统一行（名称左/值右/›）、换肤入口带当前主题三色点、玻璃通透度带预览与恢复、主题按浅色/深色分组。\nv6.9：布局收紧：分类标签横滑加右侧渐隐和›提示、首页改全宽事件列表不再单卡靠左、日历选中日显示当天事件卡片（没事件可点＋添加日子并预填日期）、我的页收紧间距统一图标行高并加版本检查更新行。\nv6.8：快速新增弹窗改版（一句话添加、浅底细边、右上×、识别并继续后确认页、遮罩调浅、字体跟主题）；更新提示加速：打开APP立即并行检查（不等启动页和延迟）、最快源拿到新版立马弹窗、连接/读取超时缩短、删掉慢的重定向源、重试间隔缩短。\nv6.7：修复打开APP不弹窗提醒更新：GitHub接口源地址改正确参数（?ref=main，不再乱拼时间戳）、删掉缓存严重滞后的更新源、多源并行任一源拿到新版立马弹窗、只拿到旧缓存时自动重试不再误判已是最新。\nv6.6：弹窗底色改为当前主题底色，不再是白底（含快速新增、更新弹窗和全部弹窗），和主题配色成一套。\nv6.5：修复打开APP不弹窗提醒更新：更新源改多源并行检查、国内加速源优先、短超时，谁先拿到新版谁立刻弹窗；点稍后下次打开还会提醒。\nv6.4：所有弹窗跟随主题配色（底色、卡片、主色、圆角），含快速新增和更新弹窗。\nv6.3：修复打开APP不弹窗提醒更新（更新源加GitHub官方接口防缓存、失败自动重试多次、打开和回到APP都检查，有新版必弹居中卡片）。\nv6.2：设置里删掉归档与隐藏、备份导出/导入、密码保护（应用锁）；新增17套主题（松烟青、酒红梅、靛灰蓝、焦糖棕、紫藤灰、孔雀蓝绿、樱花粉、天空蓝、抹茶绿、葡萄紫、石板灰、柠檬黄、珊瑚橙、湖水青、玫瑰红、靛青蓝、奶茶棕），低饱和深主色、白卡，在换皮肤色板预览选择。\nv6.1：更新提醒改为居中弹出小卡片，不再贴在页面顶部；点「稍后」关闭小卡片，点「立即更新」直接下载安装。\nv6.0：首页改轻快色块风（分类Chip横滑、双列柔和色块网格、图标，颜色控制在蓝/粉/绿/杏四组）；旅行事件显示为票根卡；设置可切换时间轴视图、详情页进度环可开关。\nv5.9：删除夜间模式主题（其余18套主题保留，午夜墨蓝、深海蓝深色主题不变；原来选了夜间模式的自动切回雾紫默认）。\nv5.8：再新增8套主题（梅子灰紫、陶土红、橄榄绿、雾霭蓝、柚子黄绿、墨灰极简、午夜墨蓝深色、深海蓝深色）。\nv5.7：新增6套主题（薄荷绿、莓果粉、蜂蜜金、鸢尾紫、云朵蓝、青瓷绿），白卡，在换皮肤色板预览选择。\nv5.6：设置新增苹果玻璃通透度滑杆，拖动实时改变卡片、导航、按钮毛玻璃透明度并保存。\nv5.5：删除工具箱入口及页面，我的页快捷入口只保留热点；修复自动更新提醒：打开/回到APP必查新版，有新版弹窗+顶部条提醒，不再被稍后记录挡住，更新源提速。\nv5.4：新增五套主题（雾紫默认、森林绿、暖杏橘、海盐蓝、夜间模式），在设置「换皮肤」里选择，全APP底色、主色、卡片和文字同步生效并保存。\nv5.3：打开APP自动检查新版，有新版在页面顶部显示提醒条，可点「立即更新」下载安装，或点「稍后」当天不再提醒（手动检查更新不受影响）。\nv5.2：周期算法明确（每周/每月/每年/农历每年）；每月固定日（如发薪日31号）遇到当月没有该日可选提前到月末或顺延下月1日，编辑页可选并说明，每年2月29日同理；首页排序默认按日期，可选置顶优先/最近优先/名称/新建优先。\nv5.1：单位切换加分钟、提醒30/7/1/当天/自定义、导入系统日历去重可撤销、自然日与精确时刻计算说明。\nv5.0：事件模板、农历标注、置顶最多3个+分类筛选、只读分享文本、提前一周/一天/当天提醒。\nv4.9：详情页大字完整日期提醒备注照片、快速新增一句话识别日期、今天/归档/重复下一次状态、分享卡片3套模板；检查更新多源防缓存。\nv4.8：检查更新换多源（国内加速源优先、原源备用），防缓存，确保能刷到新版。\nv4.7：日历每格下方显示农历小字，登记的纪念日标点和名称；日历下方显示选中日的农历与纪念日内容，点日期切换。\nv4.6：「我的」页重排（只留一个标题、横向个人信息卡与统计、账号管理两行、隐藏未开放的QQ/微信登录、工具箱/热点并排、设置改列表行；暖白底白卡、深灰正文、统一线性图标与16–20圆角，去掉大面积浅紫渐变和彩色表情）。\nv4.5：配色对比度修正（小字辅助色加深、蓝紫小字改深蓝紫，浅蓝紫只留大数字和装饰，日期提醒更清楚）。\nv4.4：添加/编辑界面简化（事件名、目标日公历农历切换、倒数本分类、置顶开关、重复点选、进阶设置折叠收纳颜色备注提醒等、大保存按钮，删掉单选框堆叠）。\nv4.3：温柔日记风试版（暖白底、蓝紫主色、淡杏辅助、白圆角卡、主视觉大卡、接下来的日子列表、圆形添加按钮；苹果式大圆角毛玻璃通透柔和阴影；底部改为倒数日/日历/我的，工具箱和热点移到我的页，功能不丢；设置删掉没用/重复项，只留真有用有反应的；v4.2已保留可回退）。\nv4.2：按新版预览重做首页（圆角卡片极淡底色边框、等宽大数字底衬、emoji角落、细进度条+进度环、分类Chip与双列封面网格）；详情页相框大数字、单位切换（天/周/月/小时）、进度环、生成分享海报；入场交错淡入、点击脉冲、按压回弹、添加按钮旋转展开、数字滚动计数；删掉桌面小部件；设置删掉震动反馈、屏幕常亮、意见反馈、隐私说明、提醒时间。\nv4.1：首页固定蓝顶栏双列白卡彩色顶条大数字底部米色日期农历条；国外新闻多源翻译重试，失败不显示英文；透明度滑杆在蓝白风下明显生效；删掉没用或点了没反应的设置项。\nv4.0：热点正文彻底清洗网页标签只留纯文本段落；国外新闻标题、摘要、正文自动翻译成中文，来源名和日期全中文，界面不出现英文；换皮肤和事件库移到设置里，首页顶部只留日历和排序；修复透明度滑杆在蓝白风下没用，现在卡片、导航、按钮实时生效。\nv3.9：热点重做（卡片带图、点开APP内详情看正文不跳浏览器，刷新真拉最新多源打散，国内中新网/科技之家+国外BBC/卫报/NPR/半岛电视台）；全APP UI精修（统一间距字阶配色圆角阴影，导航选中态、各页卡片一致）。\nv3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/科技之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
+    static final String CHANGELOG = "v8.3：主题全换：顶栏、我的页、设置、换肤、日历、弹窗、导航、启动页全部跟随当前主题/皮肤同一套配色，不再残留旧主题颜色；换肤底部「应用主题/保存为我的主题」改小按钮并排。\nv8.2：有新版必提醒：打开/回到APP必弹更新卡片；没更新前「我的」和「设置/检查更新」带红点高亮显示新版本号，点检查更新直接弹窗。\nv8.1：修复桌宠长按弹窗白底，改跟当前主题底色；排查全部弹窗，日期选择弹窗也跟主题，不再出现白底。\nv8.0：桌宠强互动：可拖动、点它说话、喂食/玩耍按钮、心情值（持久化，隔天会降，互动提升）。\nv7.9：今日桌宠卡从首页顶部挪到事件列表下方，改紧凑横条（左桌宠、中间今天日期农历、右侧最近事件），桌宠放大明显可点、长按换形象。\nv7.8：桌宠可长按从相册选图片做2D小人（圆形裁切、存本机持久化，重启还在），可恢复小猫；点它照样跳动说话。\nv7.7：今日卡加桌宠互动：点小猫会跳动并轮换说话（跟最近事件相关），今日卡底色/描边/问候/状态胶囊全部跟当前主题配色。\nv7.6：今日状态卡动态文案：按时段问候（早上好/下午好/晚上好/夜深了），按最近事件距离变文案（就是今天/明天就是/临近了/慢慢期待），今天多个事件显示个数，没有未来事件时提示添加。\nv7.5：日历农历改回简洁版：每格只显示农历日（如十九），初一显示农历月名（如冬月），选中日详情仍显示完整农历干支年月日；主页加今日提醒条（今日日期、农历与离最近事件还有几天，点进详情）。\nv7.4：日历加上农历：每格下方显示完整农历月日小字（如冬月十九，初一显示月份），选中日详情显示农历干支年月日。\nv7.3：更新弹窗再加速：启动页一打开就预查新版（不等进首页）、进首页立即用预查结果弹窗、最快源拿到新版立马弹、连接/读取超时和重试间隔再缩短。\nv7.2：首页日历改版8点：首页今日概览卡（公历/星期/农历干支/最近日子）、分类标签带数量、事件卡日期行不截断、卡片底部进度条、搜索无结果可清除筛选；日历标题带干支年与回到今天、今天描边与选中填充区分且周末弱化、左右滑动切月、选中日详情完整日期与事件倒数。修正干支年（2026年为丙午年）。\nv7.1：设置改分组列表行（外观/首页显示/日历与数据/通用，统一行高、当前值和箭头）；换肤改独立页面：当前主题预览、内置主题与主题配色双列小预览卡、自定义背景/卡片/强调色与透明度/圆角/玻璃透明度滑杆、底部固定「应用主题/保存为我的主题」。\nv7.0：颜色规范统一：全APP只用一个主题主色（按钮/大数字/选中态）、分类只用小圆点区分、背景改中性纯色、卡片白/深卡；换皮肤每套主题显示背景·卡片·主色组合预览；设置/换肤改版：分组卡片、统一行（名称左/值右/›）、换肤入口带当前主题三色点、玻璃通透度带预览与恢复、主题按浅色/深色分组。\nv6.9：布局收紧：分类标签横滑加右侧渐隐和›提示、首页改全宽事件列表不再单卡靠左、日历选中日显示当天事件卡片（没事件可点＋添加日子并预填日期）、我的页收紧间距统一图标行高并加版本检查更新行。\nv6.8：快速新增弹窗改版（一句话添加、浅底细边、右上×、识别并继续后确认页、遮罩调浅、字体跟主题）；更新提示加速：打开APP立即并行检查（不等启动页和延迟）、最快源拿到新版立马弹窗、连接/读取超时缩短、删掉慢的重定向源、重试间隔缩短。\nv6.7：修复打开APP不弹窗提醒更新：GitHub接口源地址改正确参数（?ref=main，不再乱拼时间戳）、删掉缓存严重滞后的更新源、多源并行任一源拿到新版立马弹窗、只拿到旧缓存时自动重试不再误判已是最新。\nv6.6：弹窗底色改为当前主题底色，不再是白底（含快速新增、更新弹窗和全部弹窗），和主题配色成一套。\nv6.5：修复打开APP不弹窗提醒更新：更新源改多源并行检查、国内加速源优先、短超时，谁先拿到新版谁立刻弹窗；点稍后下次打开还会提醒。\nv6.4：所有弹窗跟随主题配色（底色、卡片、主色、圆角），含快速新增和更新弹窗。\nv6.3：修复打开APP不弹窗提醒更新（更新源加GitHub官方接口防缓存、失败自动重试多次、打开和回到APP都检查，有新版必弹居中卡片）。\nv6.2：设置里删掉归档与隐藏、备份导出/导入、密码保护（应用锁）；新增17套主题（松烟青、酒红梅、靛灰蓝、焦糖棕、紫藤灰、孔雀蓝绿、樱花粉、天空蓝、抹茶绿、葡萄紫、石板灰、柠檬黄、珊瑚橙、湖水青、玫瑰红、靛青蓝、奶茶棕），低饱和深主色、白卡，在换皮肤色板预览选择。\nv6.1：更新提醒改为居中弹出小卡片，不再贴在页面顶部；点「稍后」关闭小卡片，点「立即更新」直接下载安装。\nv6.0：首页改轻快色块风（分类Chip横滑、双列柔和色块网格、图标，颜色控制在蓝/粉/绿/杏四组）；旅行事件显示为票根卡；设置可切换时间轴视图、详情页进度环可开关。\nv5.9：删除夜间模式主题（其余18套主题保留，午夜墨蓝、深海蓝深色主题不变；原来选了夜间模式的自动切回雾紫默认）。\nv5.8：再新增8套主题（梅子灰紫、陶土红、橄榄绿、雾霭蓝、柚子黄绿、墨灰极简、午夜墨蓝深色、深海蓝深色）。\nv5.7：新增6套主题（薄荷绿、莓果粉、蜂蜜金、鸢尾紫、云朵蓝、青瓷绿），白卡，在换皮肤色板预览选择。\nv5.6：设置新增苹果玻璃通透度滑杆，拖动实时改变卡片、导航、按钮毛玻璃透明度并保存。\nv5.5：删除工具箱入口及页面，我的页快捷入口只保留热点；修复自动更新提醒：打开/回到APP必查新版，有新版弹窗+顶部条提醒，不再被稍后记录挡住，更新源提速。\nv5.4：新增五套主题（雾紫默认、森林绿、暖杏橘、海盐蓝、夜间模式），在设置「换皮肤」里选择，全APP底色、主色、卡片和文字同步生效并保存。\nv5.3：打开APP自动检查新版，有新版在页面顶部显示提醒条，可点「立即更新」下载安装，或点「稍后」当天不再提醒（手动检查更新不受影响）。\nv5.2：周期算法明确（每周/每月/每年/农历每年）；每月固定日（如发薪日31号）遇到当月没有该日可选提前到月末或顺延下月1日，编辑页可选并说明，每年2月29日同理；首页排序默认按日期，可选置顶优先/最近优先/名称/新建优先。\nv5.1：单位切换加分钟、提醒30/7/1/当天/自定义、导入系统日历去重可撤销、自然日与精确时刻计算说明。\nv5.0：事件模板、农历标注、置顶最多3个+分类筛选、只读分享文本、提前一周/一天/当天提醒。\nv4.9：详情页大字完整日期提醒备注照片、快速新增一句话识别日期、今天/归档/重复下一次状态、分享卡片3套模板；检查更新多源防缓存。\nv4.8：检查更新换多源（国内加速源优先、原源备用），防缓存，确保能刷到新版。\nv4.7：日历每格下方显示农历小字，登记的纪念日标点和名称；日历下方显示选中日的农历与纪念日内容，点日期切换。\nv4.6：「我的」页重排（只留一个标题、横向个人信息卡与统计、账号管理两行、隐藏未开放的QQ/微信登录、工具箱/热点并排、设置改列表行；暖白底白卡、深灰正文、统一线性图标与16–20圆角，去掉大面积浅紫渐变和彩色表情）。\nv4.5：配色对比度修正（小字辅助色加深、蓝紫小字改深蓝紫，浅蓝紫只留大数字和装饰，日期提醒更清楚）。\nv4.4：添加/编辑界面简化（事件名、目标日公历农历切换、倒数本分类、置顶开关、重复点选、进阶设置折叠收纳颜色备注提醒等、大保存按钮，删掉单选框堆叠）。\nv4.3：温柔日记风试版（暖白底、蓝紫主色、淡杏辅助、白圆角卡、主视觉大卡、接下来的日子列表、圆形添加按钮；苹果式大圆角毛玻璃通透柔和阴影；底部改为倒数日/日历/我的，工具箱和热点移到我的页，功能不丢；设置删掉没用/重复项，只留真有用有反应的；v4.2已保留可回退）。\nv4.2：按新版预览重做首页（圆角卡片极淡底色边框、等宽大数字底衬、emoji角落、细进度条+进度环、分类Chip与双列封面网格）；详情页相框大数字、单位切换（天/周/月/小时）、进度环、生成分享海报；入场交错淡入、点击脉冲、按压回弹、添加按钮旋转展开、数字滚动计数；删掉桌面小部件；设置删掉震动反馈、屏幕常亮、意见反馈、隐私说明、提醒时间。\nv4.1：首页固定蓝顶栏双列白卡彩色顶条大数字底部米色日期农历条；国外新闻多源翻译重试，失败不显示英文；透明度滑杆在蓝白风下明显生效；删掉没用或点了没反应的设置项。\nv4.0：热点正文彻底清洗网页标签只留纯文本段落；国外新闻标题、摘要、正文自动翻译成中文，来源名和日期全中文，界面不出现英文；换皮肤和事件库移到设置里，首页顶部只留日历和排序；修复透明度滑杆在蓝白风下没用，现在卡片、导航、按钮实时生效。\nv3.9：热点重做（卡片带图、点开APP内详情看正文不跳浏览器，刷新真拉最新多源打散，国内中新网/科技之家+国外BBC/卫报/NPR/半岛电视台）；全APP UI精修（统一间距字阶配色圆角阴影，导航选中态、各页卡片一致）。\nv3.8：修复检查更新刷不出来（请求加时间戳防缓存+NoCache请求头+失败自动重试，提示更明确）。\nv3.7：去掉「更多」小软件下载区，底部导航改为倒数日/工具箱/热点/我的，界面更简洁。\nv3.5：界面按蓝白卡片风原创重排（蓝色顶栏、白色双列卡片彩色顶条大数字、底部图标导航，多个卡片统一装饰），换皮肤里可切回玻璃皮肤风、透明度照常可调；去掉倒数本页（分类并入首页筛选，数据不丢）、去掉拍照按钮；我的页只留账号+设置入口，全部设置项点进设置页才显示。\nv3.4：新增深色模式（跟随系统/浅色/深色）、字体大小（小/标准/大/特大）、震动反馈开关、屏幕常亮开关、启动页开关、清除缓存（显示占用）、关于页、意见反馈、隐私说明、分享APP给朋友。\nv3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/科技之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
 
     private final ArrayList<Event> events = new ArrayList<Event>();
     private final ArrayList<String> categories = new ArrayList<String>();
@@ -222,11 +222,45 @@ public class MainActivity extends Activity {
     private static final int[] THEME_SUB = {rgb(108,111,121), rgb(96,112,100), rgb(122,96,90), rgb(92,108,124), rgb(92,112,100), rgb(122,92,104), rgb(120,104,72), rgb(104,96,128), rgb(90,110,130), rgb(90,112,106), rgb(116,100,124), rgb(124,98,90), rgb(104,114,88), rgb(96,112,128), rgb(106,118,84), rgb(110,110,110), rgb(180,190,215), rgb(170,200,215), rgb(92,112,106), rgb(120,94,102), rgb(94,106,124), rgb(118,98,80), rgb(104,98,124), rgb(88,112,114), rgb(122,96,106), rgb(90,112,130), rgb(100,116,88), rgb(108,96,128), rgb(100,108,120), rgb(118,108,76), rgb(124,98,90), rgb(86,112,114), rgb(122,90,98), rgb(90,104,128), rgb(118,102,88)};
     private static final int[] THEME_TINT = {rgb(238,240,250), rgb(231,240,233), rgb(255,236,228), rgb(229,238,247), rgb(226,242,232), rgb(255,228,236), rgb(255,240,200), rgb(232,226,255), rgb(224,238,255), rgb(220,240,232), rgb(238,230,240), rgb(246,230,224), rgb(232,238,220), rgb(226,234,244), rgb(238,246,214), rgb(235,235,235), rgb(42,50,78), rgb(28,62,86), rgb(226,238,233), rgb(243,226,231), rgb(228,233,242), rgb(242,230,214), rgb(232,228,242), rgb(222,238,240), rgb(248,228,236), rgb(224,238,248), rgb(230,240,220), rgb(234,226,244), rgb(230,232,236), rgb(246,240,205), rgb(248,228,218), rgb(220,240,240), rgb(246,224,230), rgb(224,233,246), rgb(242,232,218)};
     private int themeIndex() { int i=getSharedPreferences("daoshuri",MODE_PRIVATE).getInt("theme_index",0); return i<0||i>=THEME_NAMES.length?0:i; }
-    private int themeBg(){return THEME_BG[themeIndex()];} private int themeBg2(){return THEME_BG2[themeIndex()];}
-    private int themePrimary(){return THEME_PRIMARY[themeIndex()];} private int themeLight(){return THEME_LIGHT[themeIndex()];}
-    private int themeCard(){return THEME_CARD[themeIndex()];} private int themeText(){return THEME_TEXT[themeIndex()];}
-    private int themeSub(){return THEME_SUB[themeIndex()];} private int themeTint(){return THEME_TINT[themeIndex()];}
-    private boolean themeNight(){int i=themeIndex(); return i==16||i==17;}
+    // v8.3: ONE effective palette for the whole app. Theme mode reads THEME_*;
+    // skin/custom/photo mode derives every role from the current skin, so top bar,
+    // 我的/设置/日历/弹窗/导航 never keep the previous theme's colors.
+    private static int mix(int a,int b,float fb){ return Color.rgb(
+        (int)(Color.red(a)+(Color.red(b)-Color.red(a))*fb),
+        (int)(Color.green(a)+(Color.green(b)-Color.green(a))*fb),
+        (int)(Color.blue(a)+(Color.blue(b)-Color.blue(a))*fb)); }
+    private static int shade(int c,float f){ return Color.rgb(
+        Math.min(255,(int)(Color.red(c)*f)),Math.min(255,(int)(Color.green(c)*f)),Math.min(255,(int)(Color.blue(c)*f))); }
+    private int themeBg(){ return blueWhite()?THEME_BG[themeIndex()]:mix(curSkin.bg1,curSkin.bg2,0.35f); }
+    private int themeBg2(){ return blueWhite()?THEME_BG2[themeIndex()]:mix(curSkin.bg2,curSkin.bg3,0.5f); }
+    private int themePrimary(){ return blueWhite()?THEME_PRIMARY[themeIndex()]:shade(curSkin.accent,0.85f); }
+    private int themeLight(){ return blueWhite()?THEME_LIGHT[themeIndex()]:mix(curSkin.accent,curSkin.bg1,0.45f); }
+    private int themeCard(){ return blueWhite()?THEME_CARD[themeIndex()]:curSkin.cardRgb; }
+    private int themeText(){ return blueWhite()?THEME_TEXT[themeIndex()]:curSkin.text; }
+    private int themeSub(){ return blueWhite()?THEME_SUB[themeIndex()]:curSkin.sub; }
+    private int themeTint(){ return blueWhite()?THEME_TINT[themeIndex()]:mix(curSkin.bg2,curSkin.cardRgb,0.45f); }
+    private boolean themeNight(){
+        if(blueWhite()){int i=themeIndex(); return i==16||i==17;}
+        int c=themePrimary(); // light primary needs dark text on it
+        return (0.299*Color.red(c)+0.587*Color.green(c)+0.114*Color.blue(c))>170;
+    }
+    // Splash uses the same effective palette: {bg,bg2,bg3,text,sub}
+    static int[] splashPalette(Context ctx){
+        android.content.SharedPreferences sp=ctx.getSharedPreferences("daoshuri",MODE_PRIVATE);
+        if(sp.getInt("ui_style",1)==1){
+            int i=sp.getInt("theme_index",0); if(i<0||i>=THEME_NAMES.length)i=0;
+            return new int[]{THEME_BG[i],THEME_BG2[i],THEME_TINT[i],THEME_TEXT[i],THEME_SUB[i]};
+        }
+        int si=sp.getInt("skin_index",0);
+        if(si==7){
+            int b1=sp.getInt("custom_bg1",SKINS[0].bg1), b2=sp.getInt("custom_bg2",SKINS[0].bg2);
+            boolean dark=(0.299*Color.red(b1)+0.587*Color.green(b1)+0.114*Color.blue(b1))<110;
+            return new int[]{b1,b2,b2,dark?rgb(245,245,247):rgb(28,28,30),dark?rgb(174,174,178):rgb(72,72,78)};
+        }
+        if(si<0||si>=SKINS.length)si=0;
+        Skin k=SKINS[si];
+        return new int[]{k.bg1,k.bg2,k.bg3,k.text,k.sub};
+    }
     // v6.6: all dialogs use theme background color (not white card)
     class ThemedBuilder extends AlertDialog.Builder {
         ThemedBuilder(Context c){ super(c); }
@@ -815,6 +849,10 @@ public class MainActivity extends Activity {
         if (skinFooter != null && frame != null) { frame.removeView(skinFooter); skinFooter = null; }
         root.removeAllViews();
         root.setPadding(dp(16), dp(16), dp(16), dp(32));
+        try{ getWindow().setStatusBarColor(themeBg()); getWindow().setNavigationBarColor(themeCard());
+            int bgc=themeBg(); boolean lightBg=(0.299*Color.red(bgc)+0.587*Color.green(bgc)+0.114*Color.blue(bgc))>150;
+            getWindow().getDecorView().setSystemUiVisibility(lightBg?View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR:0);
+        }catch(Exception ignored){}
         applyBackground();
         renderTopBar();
         renderNav();
@@ -833,13 +871,11 @@ public class MainActivity extends Activity {
     private TextView topIcon(String s, final Act act) {
         TextView t = new TextView(this);
         t.setLineSpacing(dp(2), 1.12f); t.setText(s); t.setTextSize(22);
-        t.setTextColor(blueWhite() ? themeText() : Color.WHITE);
+        t.setTextColor(themeText());
         t.setTypeface(Typeface.DEFAULT_BOLD); t.setGravity(Gravity.CENTER);
-        if (blueWhite()) {
-            GradientDrawable bg = new GradientDrawable(); bg.setShape(GradientDrawable.OVAL);
-            bg.setColor(alphaColor(themeCard())); bg.setStroke(Math.max(1, dp(1)), themeTint());
-            t.setBackground(bg);
-        }
+        GradientDrawable bg = new GradientDrawable(); bg.setShape(GradientDrawable.OVAL);
+        bg.setColor(alphaColor(themeCard())); bg.setStroke(Math.max(1, dp(1)), themeTint());
+        t.setBackground(bg);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(44), dp(44));
         lp.setMargins(dp(4), dp(6), dp(4), dp(6)); t.setLayoutParams(lp);
         t.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { act.run(); } });
@@ -849,13 +885,13 @@ public class MainActivity extends Activity {
         if (topBar == null) return;
         topBar.removeAllViews();
         topBar.setVisibility(View.VISIBLE);
-        topBar.setBackgroundColor((blueWhite() || tab == 3 || showArchive || showSettings || showSkinPage) ? themeBg() : alphaColor(themeLight()));
+        topBar.setBackgroundColor(themeBg()); // v8.3 top bar always current theme/skin
         topBar.setGravity(Gravity.CENTER_VERTICAL);
         topBar.setPadding(dp(16), dp(4), dp(12), 0);
         String[] titles = {"倒数日", "我的", "热点新闻", "我的", "日历"};
         TextView title = new TextView(this);
         title.setText(showArchive ? "归档与隐藏" : showSkinPage ? "换肤" : showSettings ? "设置" : titles[Math.max(0, Math.min(4, tab))]);
-        title.setTextSize(30); title.setTextColor((blueWhite() || tab == 3 || showArchive || showSettings || showSkinPage) ? themeText() : Color.WHITE);
+        title.setTextSize(30); title.setTextColor(themeText());
         title.setTypeface(Typeface.DEFAULT_BOLD);
         title.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f));
         title.setGravity(Gravity.CENTER_VERTICAL);
@@ -980,7 +1016,7 @@ public class MainActivity extends Activity {
         String tagText = (e.category == null || e.category.isEmpty()) ? e.name : e.category;
         TextView tag = text("  " + emojiFor(e) + " " + tagText + "  ", 13, themePrimary(), true);
         GradientDrawable tagBg = new GradientDrawable();
-        tagBg.setColor(Color.rgb(238, 240, 250)); tagBg.setCornerRadius(dp(999));
+        tagBg.setColor(themeTint()); tagBg.setCornerRadius(dp(999));
         tag.setBackground(tagBg); tag.setGravity(Gravity.CENTER);
         tag.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(30)));
         left.addView(tag);
@@ -1014,10 +1050,10 @@ public class MainActivity extends Activity {
         card.setBackground(bg); card.setElevation(dp(3));
         card.setPadding(dp(16), dp(14), dp(18), dp(14));
         boolean apricot = (index % 2 == 1);
-        TextView icon = text(emojiFor(e), 24, apricot ? Color.rgb(205, 145, 70) : themeLight(), false);
+        TextView icon = text(emojiFor(e), 24, themeLight(), false);
         icon.setGravity(Gravity.CENTER);
         GradientDrawable iconBg = new GradientDrawable();
-        iconBg.setColor(apricot ? Color.rgb(252, 240, 226) : Color.rgb(238, 240, 250));
+        iconBg.setColor(themeTint());
         iconBg.setCornerRadius(dp(18)); icon.setBackground(iconBg);
         icon.setLayoutParams(new LinearLayout.LayoutParams(dp(58), dp(58)));
         card.addView(icon);
@@ -2214,7 +2250,7 @@ public class MainActivity extends Activity {
     private GradientDrawable mineCardBg() {
         GradientDrawable d = new GradientDrawable();
         d.setColor(themeCard()); d.setCornerRadius(dp(18));
-        d.setStroke(Math.max(1, dp(1)), Color.rgb(231, 227, 218));
+        d.setStroke(Math.max(1, dp(1)), themeTint());
         return d;
     }
     private TextView mineSection(String title) {
@@ -2252,7 +2288,7 @@ public class MainActivity extends Activity {
             // A hairline inset from the left keeps grouped rows calm and aligned.
             row.setBackground(bg);
             View line = new View(this);
-            line.setBackgroundColor(Color.rgb(238, 234, 226));
+            line.setBackgroundColor(themeTint());
             LinearLayout wrap = new LinearLayout(this);
             wrap.setOrientation(LinearLayout.VERTICAL);
             wrap.addView(row);
@@ -2373,7 +2409,7 @@ public class MainActivity extends Activity {
         wrap.setOrientation(LinearLayout.VERTICAL);
         wrap.addView(row);
         View line = new View(this);
-        line.setBackgroundColor(themeNight() ? Color.rgb(58,63,78) : Color.rgb(238,234,226));
+        line.setBackgroundColor(themeTint());
         LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, Math.max(1, dp(1)));
         llp.leftMargin = dp(54); line.setLayoutParams(llp);
@@ -4175,28 +4211,27 @@ public class MainActivity extends Activity {
     private void addSkinFooter() {
         int[] pc = pendingSkinColors();
         LinearLayout footer = new LinearLayout(this);
-        footer.setOrientation(LinearLayout.VERTICAL);
+        footer.setOrientation(LinearLayout.HORIZONTAL); // v8.3 two small buttons side by side
         footer.setBackgroundColor(themeBg());
-        footer.setPadding(dp(16), dp(10), dp(16), dp(12));
+        footer.setPadding(dp(16), dp(8), dp(16), dp(10));
         Button apply = new Button(this);
-        apply.setText("应用主题"); apply.setAllCaps(false); apply.setTextSize(16);
+        apply.setText("应用主题"); apply.setAllCaps(false); apply.setTextSize(14); apply.setMinWidth(0); apply.setMinimumWidth(0); apply.setPadding(dp(6),0,dp(6),0);
         apply.setTypeface(Typeface.DEFAULT_BOLD);
         apply.setTextColor(isDark(pc[3]) ? Color.WHITE : Color.rgb(25,27,34));
         GradientDrawable ad = new GradientDrawable();
         ad.setColor(pc[3]); ad.setCornerRadius(dp(999)); apply.setBackground(ad);
-        apply.setLayoutParams(new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, dp(52)));
+        LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(0, dp(44), 1f);
+        alp.rightMargin = dp(5); apply.setLayoutParams(alp);
         apply.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { applyPendingSkin(); } });
         footer.addView(apply);
         Button save = new Button(this);
-        save.setText("保存为我的主题"); save.setAllCaps(false); save.setTextSize(15);
+        save.setText("保存为我的主题"); save.setAllCaps(false); save.setTextSize(14); save.setMinWidth(0); save.setMinimumWidth(0); save.setPadding(dp(6),0,dp(6),0);
         save.setTypeface(Typeface.DEFAULT_BOLD); save.setTextColor(themePrimary());
         GradientDrawable sd = new GradientDrawable();
         sd.setColor(themeCard()); sd.setCornerRadius(dp(999));
         sd.setStroke(Math.max(1, dp(1)), themePrimary()); save.setBackground(sd);
-        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, dp(48));
-        slp.topMargin = dp(10); save.setLayoutParams(slp);
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(0, dp(44), 1f);
+        slp.leftMargin = dp(5); save.setLayoutParams(slp);
         save.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
             saveCustomTheme(true);
             Toast.makeText(MainActivity.this, "我的主题已保存并应用", Toast.LENGTH_SHORT).show();
@@ -4216,7 +4251,7 @@ public class MainActivity extends Activity {
         if (frame != null) frame.setBackgroundColor(themeBg());
         if (bgImage != null) bgImage.setVisibility(View.GONE);
         if (bgOverlay != null) bgOverlay.setVisibility(View.GONE);
-        root.setPadding(dp(16), dp(2), dp(16), dp(190)); // room for fixed footer
+        root.setPadding(dp(16), dp(2), dp(16), dp(130)); // room for fixed footer
 
         // current / selected preview (small card, screenshot style)
         root.addView(skinSection(pendingIsCurrent() ? "当前主题" : "已选主题（点应用主题生效）"));

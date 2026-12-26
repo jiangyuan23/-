@@ -19,8 +19,9 @@ public class SplashActivity extends Activity {
             startActivity(new Intent(this, MainActivity.class)); finish(); return;
         }
         FrameLayout frame = new FrameLayout(this);
+        int[] pal = MainActivity.splashPalette(this); // v8.3 splash follows current theme/skin
         GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                new int[]{Color.rgb(219,234,254), Color.rgb(252,231,243), Color.rgb(255,237,213)});
+                new int[]{pal[0], pal[1], pal[2]});
         frame.setBackground(bg);
         String[] deco = {"🎂", "🎓", "💍", "✈️", "🎄", "🧧"};
         int[][] pos = {{60,140},{820,220},{120,1050},{780,980},{450,90},{880,620}};
@@ -42,12 +43,12 @@ public class SplashActivity extends Activity {
         center.addView(icon);
         TextView title = new TextView(this);
         title.setText("倒数日"); title.setTextSize(44); title.setTypeface(Typeface.DEFAULT_BOLD);
-        title.setTextColor(Color.rgb(28,28,30)); title.setGravity(Gravity.CENTER);
+        title.setTextColor(pal[3]); title.setGravity(Gravity.CENTER);
         title.setPadding(0, (int)(14*density), 0, 0);
         center.addView(title);
         TextView slogan = new TextView(this);
         slogan.setText("不再忘记重要的日子"); slogan.setTextSize(17);
-        slogan.setTextColor(Color.rgb(90,90,100)); slogan.setGravity(Gravity.CENTER);
+        slogan.setTextColor(pal[4]); slogan.setGravity(Gravity.CENTER);
         slogan.setPadding(0, (int)(10*density), 0, 0);
         center.addView(slogan);
         String[][] quotes = {
@@ -71,12 +72,12 @@ public class SplashActivity extends Activity {
         String[] q = quotes[Math.abs(dayIdx) % quotes.length];
         TextView quote = new TextView(this);
         quote.setText(q[0]); quote.setTextSize(16);
-        quote.setTextColor(Color.rgb(70,70,85)); quote.setGravity(Gravity.CENTER);
+        quote.setTextColor(pal[3]); quote.setGravity(Gravity.CENTER);
         quote.setPadding((int)(36*density), (int)(42*density), (int)(36*density), 0);
         center.addView(quote);
         TextView from = new TextView(this);
         from.setText(q[1]); from.setTextSize(13);
-        from.setTextColor(Color.rgb(140,140,155)); from.setGravity(Gravity.CENTER);
+        from.setTextColor(pal[4]); from.setGravity(Gravity.CENTER);
         from.setPadding(0, (int)(8*density), 0, 0);
         center.addView(from);
         frame.addView(center, new FrameLayout.LayoutParams(
