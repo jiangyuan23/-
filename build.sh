@@ -8,17 +8,17 @@ ANDROID_JAR="$SDK/platforms/android-34/android.jar"
 APP="$HOME/workspace/tools/dao-shu-ri-android"
 OUT="$APP/build"
 rm -rf "$OUT"
-mkdir -p "$OUT/classes" "$OUT/dex"
-# Compile Java (no third-party deps)
-javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$ANDROID_JAR" -d "$OUT/classes" \
-  $(find "$APP/src" -name '*.java')
-# Dex
-"$BT/d8" --lib "$ANDROID_JAR" --min-api 24 --output "$OUT/dex" $(find "$OUT/classes" -name '*.class')
-# Link manifest/resources
+mkdir -p "$OUT/classes" "$OUT/dex" "$OUT/gen"
+# Link manifest/resources first (generates R.java)
 "$BT/aapt2" compile --dir "$APP/res" -o "$OUT/res.zip"
 "$BT/aapt2" link -o "$OUT/app-unsigned.apk" -I "$ANDROID_JAR" \
-  --manifest "$APP/AndroidManifest.xml" "$OUT/res.zip" \
-  --min-sdk-version 24 --target-sdk-version 34 --version-code 9 --version-name 3.2
+  --manifest "$APP/AndroidManifest.xml" --java "$OUT/gen" "$OUT/res.zip" \
+  --min-sdk-version 24 --target-sdk-version 34 --version-code 10 --version-name 3.3
+# Compile Java (no third-party deps)
+javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$ANDROID_JAR" -d "$OUT/classes" \
+  $(find "$APP/src" "$OUT/gen" -name '*.java')
+# Dex
+"$BT/d8" --lib "$ANDROID_JAR" --min-api 24 --output "$OUT/dex" $(find "$OUT/classes" -name '*.class')
 # Add dex
 cd "$OUT/dex" && zip -q "$OUT/app-unsigned.apk" classes.dex
 # Align

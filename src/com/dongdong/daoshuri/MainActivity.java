@@ -1,6 +1,10 @@
 package com.dongdong.daoshuri;
 
 import android.app.Activity;
+import android.app.AlarmManager;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.widget.ProgressBar;
 import android.app.AlertDialog;
 import android.app.DatePickerDialog;
 import android.content.DialogInterface;
@@ -68,6 +72,9 @@ public class MainActivity extends Activity {
         int color = 0; boolean pinned = false; boolean repeatYearly = false;
         boolean memorial = false; String category = "生活";
         boolean archived = false; boolean hidden = false;
+        int repeatMode = 0; //0无 1每周 2每月 3每年 4农历每年
+        int remindDays = -1; // -1关 0当天 1提前1天
+        String bgPath = ""; long createdAt = 0;
     }
 
     private static final int[] COLORS = {
@@ -77,10 +84,10 @@ public class MainActivity extends Activity {
     private static final String[] COLOR_NAMES = {"蓝色", "橙色", "红色", "绿色", "紫色", "粉色", "天蓝", "深橙"};
     private static final String[] WEEK = {"星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"};
 
-    static final int VERSION_CODE = 9;
-    static final String VERSION_NAME = "3.2";
+    static final int VERSION_CODE = 10;
+    static final String VERSION_NAME = "3.3";
     static final String UPDATE_URL = "https://raw.githubusercontent.com/jiangyuan23/-/main/version.json";
-    static final String CHANGELOG = "v3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/IT之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
+    static final String CHANGELOG = "v3.3：参考主流倒数日APP加入设置页（Tab栏样式/倒数字体/首页卡片列表布局/排序/自动置顶/隐藏前后缀/快捷拍照/提醒时间/应用锁PIN/修改资料/账号与安全）、桌面小部件、提醒通知、每周/每月/每年/农历每年重复、置顶大卡、分享卡片图片、备份导出导入、进度条、单事件背景图、排序切换；UI精修（间距字阶圆角阴影层次）。\nv3.2：底部导航字体加大加粗、图标文字上下排布不挤压换行；透明/相册皮肤下导航加底衬、文字加描边阴影，全局文字对比度加强；新增皮肤透明度滑杆（卡片/框透明度实时预览并保存）；相册皮肤原图全分辨率中心裁剪显示，不压缩不拉伸。\nv3.1：新增本地账号注册登录（我的页：注册/登录/退出/切换账号，密码加盐哈希存本机不明文；游客数据保留，首个注册账号自动继承游客数据，之后各账号数据隔离）；QQ/微信登录按钮预留，待腾讯开放平台申请 AppID 后接入。\nv3.0 大更新：纪念日当天氛围横幅（过年红金、生日粉彩等按节日匹配）；新增热点页（中新网/IT之家实时RSS，带缓存）；新增工具箱分类（图像处理/生活服务/学习工作/影音小工具：图片压缩、格式转换、九宫格切图、水印、二维码、会员订阅、账本、礼金记账、单位/货币换算、字数统计、密码生成、番茄钟、补光灯等）。\nv2.1：卡片/按钮改透明玻璃，相册皮肤高清原图显示、遮罩更淡。\nv2.0 大更新：底部导航（倒数日/倒数本/我的）、首页双列卡片、倒数本分类（可新增）、日历视图、日期计算器、里程碑、归档与隐藏、事件库、农历显示、搜索；皮肤支持从相册选图作背景，可调遮罩浓度。\nv1.3：修复检查更新地址。\nv1.2：皮肤系统，7套内置+自定义。\nv1.1：苹果通透UI、检查更新。\nv1.0：首版。";
 
     private final ArrayList<Event> events = new ArrayList<Event>();
     private final ArrayList<String> categories = new ArrayList<String>();
@@ -99,6 +106,7 @@ public class MainActivity extends Activity {
     private int calYear, calMonth;
     private String currentAccount = ""; // empty = guest
     private static final int REQ_PICK_IMAGE = 42;
+    private int sortMode = 0; private Event pendingBgEvent; private static final String[] SORT_NAMES={"最近优先","日期顺序","名称","新建优先"};
 
     // ---- Skin ----
     static class Skin {
@@ -224,6 +232,8 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         load(); loadSkin();
+        sortMode = getSharedPreferences("daoshuri", MODE_PRIVATE).getInt("sort_mode", 0);
+        updateWidgetData(); scheduleReminders();
         Calendar t = today(); calYear = t.get(Calendar.YEAR); calMonth = t.get(Calendar.MONTH);
 
         frame = new FrameLayout(this);
@@ -240,7 +250,7 @@ public class MainActivity extends Activity {
         ScrollView scroll = new ScrollView(this);
         root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(16), dp(16), dp(16), dp(24)); // 8pt grid (mobile-app-design)
+        root.setPadding(dp(18), dp(20), dp(18), dp(28)); // 8pt grid (mobile-app-design)
         scroll.addView(root);
         main.addView(scroll, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
@@ -253,11 +263,39 @@ public class MainActivity extends Activity {
         setContentView(frame);
         applyBackground();
         render();
+        checkAppLock();
     }
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == 93 && resultCode == RESULT_OK && data != null && data.getExtras() != null) {
+            try {
+                Bitmap bm = (Bitmap) data.getExtras().get("data");
+                if (bm != null) {
+                    OutputStream out = new FileOutputStream(photoFile());
+                    bm.compress(Bitmap.CompressFormat.JPEG, 95, out); out.close();
+                    photoSkin = true;
+                    prefs().edit().putBoolean("photo_skin", true).apply();
+                    applyBackground(); render();
+                    Toast.makeText(this, "已用照片作皮肤背景", Toast.LENGTH_SHORT).show();
+                }
+            } catch (Exception ex) { Toast.makeText(this, "拍照导入失败", Toast.LENGTH_LONG).show(); }
+            return;
+        }
+        if (requestCode == 88 && resultCode == RESULT_OK && data != null && data.getData() != null && pendingBgEvent != null) {
+            try {
+                File f = new File(getFilesDir(), "event_bg_" + pendingBgEvent.id + ".jpg");
+                InputStream in = getContentResolver().openInputStream(data.getData());
+                OutputStream out = new FileOutputStream(f); byte[] buf = new byte[8192]; int n;
+                while ((n = in.read(buf)) > 0) out.write(buf, 0, n); in.close(); out.close();
+                pendingBgEvent.bgPath = f.getAbsolutePath(); save(); render();
+                Toast.makeText(this, "已设置背景图", Toast.LENGTH_SHORT).show();
+            } catch (Exception ex) { Toast.makeText(this, "背景图导入失败", Toast.LENGTH_LONG).show(); }
+            return;
+        }
+        if (requestCode == 91 && resultCode == RESULT_OK && data != null && data.getData() != null) { exportBackup(data.getData()); return; }
+        if (requestCode == 92 && resultCode == RESULT_OK && data != null && data.getData() != null) { importBackup(data.getData()); return; }
         if (requestCode == 77 && resultCode == RESULT_OK && data != null && data.getData() != null) {
             handleToolImage(data.getData()); return;
         }
@@ -361,13 +399,38 @@ public class MainActivity extends Activity {
     }
     private Calendar effectiveDate(Event e) {
         Calendar c = parseDate(e.date);
-        if (e.repeatYearly && !e.memorial) {
-            Calendar t = today();
-            int month = c.get(Calendar.MONTH), day = c.get(Calendar.DAY_OF_MONTH);
-            int year = t.get(Calendar.YEAR);
-            c.clear(); c.set(year, month, Math.min(day, maxDay(year, month)));
-            if (c.before(t)) { year++; c.clear(); c.set(year, month, Math.min(day, maxDay(year, month))); }
+        int mode = e.repeatMode;
+        if (mode == 0 && e.repeatYearly) mode = 3;
+        if (e.memorial || mode == 0) return c;
+        Calendar t = today();
+        if (mode == 1) { while (c.before(t)) c.add(Calendar.DAY_OF_MONTH, 7); return c; }
+        if (mode == 2) {
+            int day = c.get(Calendar.DAY_OF_MONTH);
+            while (c.before(t)) { c.add(Calendar.MONTH, 1); c.set(Calendar.DAY_OF_MONTH, Math.min(day, maxDay(c.get(Calendar.YEAR), c.get(Calendar.MONTH)))); }
+            return c;
         }
+        if (mode == 4) {
+            // lunar yearly: match lunar month/day of original date, scan forward
+            try {
+                android.icu.util.ChineseCalendar oc = new android.icu.util.ChineseCalendar();
+                oc.setTimeInMillis(c.getTimeInMillis());
+                int lm = oc.get(android.icu.util.Calendar.MONTH);
+                int ld = oc.get(android.icu.util.Calendar.DAY_OF_MONTH);
+                Calendar scan = (Calendar) t.clone();
+                for (int i = 0; i < 800; i++) {
+                    android.icu.util.ChineseCalendar cc = new android.icu.util.ChineseCalendar();
+                    cc.setTimeInMillis(scan.getTimeInMillis());
+                    if (cc.get(android.icu.util.Calendar.MONTH) == lm && cc.get(android.icu.util.Calendar.DAY_OF_MONTH) == ld
+                            && cc.get(android.icu.util.Calendar.IS_LEAP_MONTH) == 0) return scan;
+                    scan.add(Calendar.DAY_OF_MONTH, 1);
+                }
+            } catch (Exception ignored) {}
+            return c;
+        }
+        int month = c.get(Calendar.MONTH), day = c.get(Calendar.DAY_OF_MONTH);
+        int year = t.get(Calendar.YEAR);
+        c.clear(); c.set(year, month, Math.min(day, maxDay(year, month)));
+        if (c.before(t)) { year++; c.clear(); c.set(year, month, Math.min(day, maxDay(year, month))); }
         return c;
     }
     private long daysDiff(Event e) {
@@ -418,6 +481,10 @@ public class MainActivity extends Activity {
         }
         Collections.sort(list, new Comparator<Event>() {
             public int compare(Event a, Event b) {
+                if (a.pinned != b.pinned) return a.pinned ? -1 : 1;
+                if (sortMode == 2) return a.name.compareTo(b.name);
+                if (sortMode == 3) return a.id > b.id ? -1 : 1;
+                if (sortMode == 1) return effectiveDate(a).compareTo(effectiveDate(b));
                 long ka = sortKey(a), kb = sortKey(b);
                 if (ka != kb) return ka < kb ? -1 : 1;
                 return a.name.compareTo(b.name);
@@ -443,8 +510,11 @@ public class MainActivity extends Activity {
         // Strong frosted backing so nav stays readable over transparent/photo skins
         GradientDrawable navBg = new GradientDrawable();
         boolean darkSkin = isDark(curSkin.bg1) && isDark(curSkin.bg2);
-        navBg.setColor(photoSkin ? Color.argb(185, 255, 255, 255)
-                : Color.argb(205, Color.red(curSkin.cardRgb), Color.green(curSkin.cardRgb), Color.blue(curSkin.cardRgb)));
+        int tabStyle = prefs().getInt("tab_style", 0);
+        if (tabStyle == 1) navBg.setColor(Color.argb(40, 255, 255, 255));
+        else if (tabStyle == 2) navBg.setColor(Color.argb(235, 24, 24, 32));
+        else navBg.setColor(photoSkin ? Color.argb(215, 255, 255, 255)
+                : Color.argb(225, Color.red(curSkin.cardRgb), Color.green(curSkin.cardRgb), Color.blue(curSkin.cardRgb)));
         navBg.setStroke(Math.max(1, dp(1)), Color.argb(160, 255, 255, 255));
         navBar.setBackground(navBg);
         navBar.setPadding(dp(6), dp(6), dp(6), dp(8));
@@ -468,7 +538,7 @@ public class MainActivity extends Activity {
                 b.setShadowLayer(dp(3), 0, dp(1), Color.argb(150, 0, 0, 0));
             } else {
                 b.setBackgroundColor(Color.TRANSPARENT);
-                b.setTextColor(photoSkin ? rgb(28, 28, 30) : curSkin.text);
+                b.setTextColor(prefs().getInt("tab_style", 0) == 2 ? Color.WHITE : (photoSkin ? rgb(28, 28, 30) : curSkin.text));
                 b.setShadowLayer(dp(3), 0, dp(1), darkSkin && !photoSkin
                         ? Color.argb(180, 0, 0, 0) : Color.argb(photoSkin ? 235 : 150, 255, 255, 255));
             }
@@ -486,7 +556,7 @@ public class MainActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        TextView t = text(title, 32, curSkin.text, true); t.setLetterSpacing(-0.01f);
+        TextView t = text(title, 34, curSkin.text, true); t.setLetterSpacing(-0.01f);
         t.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
         row.addView(t);
         if (showAdd) {
@@ -542,6 +612,8 @@ public class MainActivity extends Activity {
         skinBtn.setLayoutParams(lpWeight()); trow.addView(skinBtn);
         Button libBtn = btn("🧰 事件库", false, new Act() { public void run() { showEventLibrary(); } });
         libBtn.setLayoutParams(lpWeight()); trow.addView(libBtn);
+        Button sortBtn = btn("⇅ " + SORT_NAMES[sortMode], false, new Act() { public void run() { sortMode = (sortMode + 1) % 4; getSharedPreferences("daoshuri", MODE_PRIVATE).edit().putInt("sort_mode", sortMode).apply(); render(); } });
+        sortBtn.setLayoutParams(lpWeight()); trow.addView(sortBtn);
         trow.setLayoutParams(lpMatch(12));
         root.addView(trow);
 
@@ -553,6 +625,22 @@ public class MainActivity extends Activity {
             empty.setGravity(Gravity.CENTER);
             empty.setPadding(0, dp(30), 0, dp(30));
             root.addView(empty);
+            return;
+        }
+        // pinned / nearest big card
+        Event big = null;
+        for (Event e : list) if (e.pinned) { big = e; break; }
+        if (big == null && !list.isEmpty() && prefs().getBoolean("auto_pin", true)) big = list.get(0);
+        if (big != null) root.addView(bigCard(big));
+        if (prefs().getBoolean("quick_photo", true)) {
+            Button qp = btn("📷 快捷拍照（拍一张作皮肤背景）", false, new Act() { public void run() {
+                Intent i = new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE);
+                try { startActivityForResult(i, 93); } catch (Exception ex) { Toast.makeText(MainActivity.this, "无法打开相机", Toast.LENGTH_LONG).show(); }
+            }});
+            qp.setLayoutParams(lpMatch(12)); root.addView(qp);
+        }
+        if (prefs().getInt("home_layout", 0) == 1) {
+            for (Event e : list) root.addView(listRow(e));
             return;
         }
         // two-column grid
@@ -576,11 +664,11 @@ public class MainActivity extends Activity {
         int color = COLORS[Math.abs(e.color) % COLORS.length];
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(glass(18));
-        card.setElevation(dp(3));
+        card.setBackground(glass(22));
+        card.setElevation(dp(5));
         card.setLayoutParams(lpWeight());
 
-        String verb = d == 0 ? "就是今天" : (d > 0 ? "还有" : "已经");
+        String verb = prefs().getBoolean("hide_affix", false) ? "" : (d == 0 ? "就是今天" : (d > 0 ? "还有" : "已经"));
         TextView top = text((e.pinned ? "📌 " : "") + e.name + (d == 0 ? "" : verb), 15, Color.WHITE, true);
         top.setGravity(Gravity.CENTER);
         top.setPadding(dp(6), dp(8), dp(6), dp(8));
@@ -591,7 +679,7 @@ public class MainActivity extends Activity {
         top.setBackground(td);
         card.addView(top);
 
-        TextView num = text(String.valueOf(Math.abs(d)), 52, curSkin.text, true); num.setLetterSpacing(-0.02f);
+        TextView num = text(String.valueOf(Math.abs(d)), 52, curSkin.text, true); num.setLetterSpacing(-0.02f); num.setTypeface(numTypeface());
         num.setGravity(Gravity.CENTER);
         num.setPadding(0, dp(10), 0, 0);
         card.addView(num);
@@ -609,6 +697,23 @@ public class MainActivity extends Activity {
         lunar.setPadding(dp(4), 0, dp(4), dp(12));
         card.addView(lunar);
 
+        int pct = progressPct(e);
+        if (pct >= 0) {
+            ProgressBar pb = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+            pb.setMax(100); pb.setProgress(pct);
+            LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(6));
+            plp.setMargins(dp(12), 0, dp(12), dp(4)); pb.setLayoutParams(plp);
+            card.addView(pb);
+            TextView pt = text("已过 " + pct + "%", 11, curSkin.sub, false);
+            pt.setGravity(Gravity.CENTER); pt.setPadding(0, 0, 0, dp(10));
+            card.addView(pt);
+        }
+        if (e.bgPath != null && !e.bgPath.isEmpty()) {
+            try {
+                Bitmap bm = BitmapFactory.decodeFile(e.bgPath);
+                if (bm != null) { BitmapDrawable bd = new BitmapDrawable(getResources(), bm); bd.setAlpha(90); card.setBackground(bd); }
+            } catch (Exception ignored) {}
+        }
         card.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { showEditor(e); }
         });
@@ -870,13 +975,13 @@ public class MainActivity extends Activity {
         profile.setBackground(glass(20));
         profile.setPadding(dp(18), dp(20), dp(18), dp(20));
         profile.setLayoutParams(lpMatch(14));
-        String displayName = currentAccount.isEmpty() ? "东东" : currentAccount;
+        String displayName = currentAccount.isEmpty() ? prefs().getString("display_name", "东东") : currentAccount;
         TextView avatar = text(displayName.substring(0, 1), 30, Color.WHITE, true);
         avatar.setGravity(Gravity.CENTER);
         avatar.setBackground(rounded(curSkin.accent, 36));
         avatar.setLayoutParams(new LinearLayout.LayoutParams(dp(72), dp(72)));
         profile.addView(avatar);
-        TextView name = text(currentAccount.isEmpty() ? "东东（游客）" : currentAccount, 20, curSkin.text, true);
+        TextView name = text(currentAccount.isEmpty() ? displayName + "（游客）" : currentAccount, 20, curSkin.text, true);
         name.setPadding(0, dp(10), 0, 0);
         profile.addView(name);
         TextView info = text((currentAccount.isEmpty() ? "游客模式 · " : "本地账号 · ") + "共 " + countIn(null) + " 个日子 · " + categories.size() + " 个倒数本 · 皮肤：" + skinName(), 13, curSkin.sub, false);
@@ -899,7 +1004,21 @@ public class MainActivity extends Activity {
             public void run() { showArchive = true; render(); }
         });
         arch.setLayoutParams(lpMatch(10)); root.addView(arch);
+        Button exp = btn("💾 备份导出（JSON文件）", false, new Act() { public void run() {
+            Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT); i.setType("application/json");
+            i.putExtra(Intent.EXTRA_TITLE, "倒数日备份.json"); i.addCategory(Intent.CATEGORY_OPENABLE);
+            try { startActivityForResult(i, 91); } catch (Exception ex) { Toast.makeText(MainActivity.this, "无法打开文件选择", Toast.LENGTH_LONG).show(); }
+        }});
+        exp.setLayoutParams(lpMatch(10)); root.addView(exp);
+        Button imp = btn("📥 备份导入", false, new Act() { public void run() {
+            Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT); i.setType("*/*"); i.addCategory(Intent.CATEGORY_OPENABLE);
+            try { startActivityForResult(i, 92); } catch (Exception ex) { Toast.makeText(MainActivity.this, "无法打开文件选择", Toast.LENGTH_LONG).show(); }
+        }});
+        imp.setLayoutParams(lpMatch(10)); root.addView(imp);
+        TextView widgetTip = text("桌面小部件：长按桌面 → 小部件 → 倒数日，显示最近的日子", 12, curSkin.sub, false);
+        widgetTip.setGravity(Gravity.CENTER); widgetTip.setLayoutParams(lpMatch(10)); root.addView(widgetTip);
 
+        renderSettings();
         TextView ver = text("当前版本 v" + VERSION_NAME, 13, curSkin.sub, false);
         ver.setGravity(Gravity.CENTER);
         ver.setPadding(0, dp(10), 0, dp(6));
@@ -1889,6 +2008,25 @@ public class MainActivity extends Activity {
         final CheckBox memorialBox = check("纪念日模式（数已过多少天）", e.memorial); form.addView(memorialBox);
         final CheckBox archivedBox = check("归档（不在首页显示）", e.archived); form.addView(archivedBox);
         final CheckBox hiddenBox = check("隐藏", e.hidden); form.addView(hiddenBox);
+        form.addView(text("重复周期", 14, Color.GRAY, false));
+        final RadioGroup repGroup = new RadioGroup(this); repGroup.setOrientation(RadioGroup.HORIZONTAL);
+        String[] repNames = {"不重复", "每周", "每月", "每年", "农历每年"};
+        int curMode = e.repeatMode == 0 && e.repeatYearly ? 3 : e.repeatMode;
+        for (int i = 0; i < repNames.length; i++) { RadioButton rb = new RadioButton(this); rb.setText(repNames[i]); rb.setId(i + 300); if (i == curMode) rb.setChecked(true); repGroup.addView(rb); }
+        form.addView(repGroup);
+        form.addView(text("提醒通知（需允许通知权限）", 14, Color.GRAY, false));
+        final RadioGroup remGroup = new RadioGroup(this); remGroup.setOrientation(RadioGroup.HORIZONTAL);
+        String[] remNames = {"关闭", "当天", "提前1天"};
+        for (int i = 0; i < remNames.length; i++) { RadioButton rb = new RadioButton(this); rb.setText(remNames[i]); rb.setId(i + 400); if (i == e.remindDays + 1) rb.setChecked(true); remGroup.addView(rb); }
+        form.addView(remGroup);
+        if (!isNew) {
+            Button bgBtn = new Button(this); bgBtn.setText("🖼 设置这个日子的背景图"); styleButton(bgBtn, false);
+            bgBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { pendingBgEvent = e; pickEventBg(); } });
+            form.addView(bgBtn);
+            Button shareBtn = new Button(this); shareBtn.setText("📤 生成分享卡片图片"); styleButton(shareBtn, true);
+            shareBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { shareCard(e); } });
+            form.addView(shareBtn);
+        }
 
         ScrollView sv = new ScrollView(this);
         sv.addView(form);
@@ -1913,6 +2051,13 @@ public class MainActivity extends Activity {
                 e.memorial = memorialBox.isChecked();
                 e.archived = archivedBox.isChecked();
                 e.hidden = hiddenBox.isChecked();
+                int rm = repGroup.getCheckedRadioButtonId();
+                e.repeatMode = rm >= 300 ? rm - 300 : 0;
+                e.repeatYearly = e.repeatMode == 3;
+                int rd = remGroup.getCheckedRadioButtonId();
+                e.remindDays = rd >= 400 ? rd - 401 : -1;
+                if (e.createdAt == 0) e.createdAt = System.currentTimeMillis();
+                if (e.remindDays >= 0) requestNotifPermission();
                 if (e.pinned) for (Event o : events) if (o != e) o.pinned = false;
                 if (isNew) events.add(e);
                 save(); render();
@@ -2158,6 +2303,337 @@ public class MainActivity extends Activity {
         return wrap;
     }
 
+
+    // ---- v3.3 helpers ----
+    private int progressPct(Event e) {
+        long d = daysDiff(e);
+        if (d <= 0) return d == 0 ? 100 : -1;
+        long start;
+        if (e.createdAt > 0) start = e.createdAt;
+        else start = today().getTimeInMillis() - 30L * 86400000L;
+        long end = effectiveDate(e).getTimeInMillis();
+        if (end <= start) return -1;
+        long now = today().getTimeInMillis();
+        int pct = (int) ((now - start) * 100 / (end - start));
+        return Math.max(0, Math.min(99, pct));
+    }
+    private View listRow(final Event e) {
+        long d = daysDiff(e);
+        int color = COLORS[Math.abs(e.color) % COLORS.length];
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL); row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setBackground(glass(18)); row.setElevation(dp(3));
+        row.setPadding(dp(16), dp(14), dp(16), dp(14)); row.setLayoutParams(lpMatch(10));
+        LinearLayout left = new LinearLayout(this); left.setOrientation(LinearLayout.VERTICAL);
+        left.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        left.addView(text((e.pinned ? "📌 " : "") + e.name, 17, curSkin.text, true));
+        left.addView(text(fmtShort(effectiveDate(e)) + " · " + e.category, 12, curSkin.sub, false));
+        row.addView(left);
+        TextView num = text((d == 0 ? "今天" : Math.abs(d) + "天"), 26, color, true);
+        num.setTypeface(numTypeface()); row.addView(num);
+        row.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showEditor(e); } });
+        return row;
+    }
+    private View bigCard(final Event e) {
+        long d = daysDiff(e);
+        int color = COLORS[Math.abs(e.color) % COLORS.length];
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackground(glass(24)); card.setElevation(dp(6));
+        card.setPadding(dp(20), dp(18), dp(20), dp(18));
+        card.setLayoutParams(lpMatch(14));
+        TextView label = text((e.pinned ? "📌 置顶 · " : "⭐ 最近 · ") + e.category, 13, color, true);
+        card.addView(label);
+        TextView name = text(e.name + (d == 0 ? " 就是今天" : d > 0 ? " 还有" : " 已经"), 22, curSkin.text, true);
+        name.setPadding(0, dp(6), 0, 0); card.addView(name);
+        TextView num = text(Math.abs(d) + " 天", 56, color, true); num.setLetterSpacing(-0.02f); num.setTypeface(numTypeface());
+        card.addView(num);
+        card.addView(text(fmtShort(effectiveDate(e)) + " · " + lunarStr(effectiveDate(e)), 13, curSkin.sub, false));
+        int pct = progressPct(e);
+        if (pct >= 0) {
+            ProgressBar pb = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+            pb.setMax(100); pb.setProgress(pct);
+            LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(8));
+            plp.setMargins(0, dp(12), 0, dp(4)); pb.setLayoutParams(plp); card.addView(pb);
+            card.addView(text("进度已过 " + pct + "%", 12, curSkin.sub, false));
+        }
+        card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showEditor(e); } });
+        return card;
+    }
+    private void pickEventBg() {
+        Intent i = new Intent(Intent.ACTION_PICK);
+        i.setType("image/*");
+        try { startActivityForResult(Intent.createChooser(i, "选择背景图"), 88); }
+        catch (Exception ex) { Toast.makeText(this, "无法打开相册", Toast.LENGTH_LONG).show(); }
+    }
+    private void requestNotifPermission() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            try { requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 55); } catch (Exception ignored) {}
+        }
+    }
+    private void scheduleReminders() {
+        try {
+            AlarmManager am = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+            if (am == null) return;
+            for (Event e : events) {
+                Intent i = new Intent(this, ReminderReceiver.class);
+                i.putExtra("title", e.name);
+                long d = daysDiff(e);
+                i.putExtra("text", d == 0 ? "就是今天，别忘了" : "还有 " + d + " 天");
+                PendingIntent pi = PendingIntent.getBroadcast(this, (int) (e.id % 100000),
+                        i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                if (e.remindDays < 0 || e.archived || e.hidden) { am.cancel(pi); continue; }
+                Calendar c = effectiveDate(e);
+                c.add(Calendar.DAY_OF_MONTH, -e.remindDays);
+                c.set(Calendar.HOUR_OF_DAY, prefs().getInt("remind_hour", 9)); c.set(Calendar.MINUTE, 0); c.set(Calendar.SECOND, 0);
+                if (c.getTimeInMillis() > System.currentTimeMillis()) {
+                    try { am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, c.getTimeInMillis(), pi); }
+                    catch (Exception ex) { am.set(AlarmManager.RTC_WAKEUP, c.getTimeInMillis(), pi); }
+                }
+            }
+        } catch (Exception ignored) {}
+    }
+    private void updateWidgetData() {
+        try {
+            Event best = null; long bestD = Long.MAX_VALUE;
+            for (Event e : events) {
+                if (e.archived || e.hidden) continue;
+                long d = daysDiff(e);
+                if (e.pinned) { best = e; bestD = d; break; }
+                if (d >= 0 && d < bestD) { bestD = d; best = e; }
+            }
+            String title = best == null ? "倒数日" : best.name + (bestD == 0 ? " 就是今天" : " 还有");
+            String num = best == null ? "—" : String.valueOf(Math.abs(bestD)) + " 天";
+            String date = best == null ? "打开添加日子" : fmtShort(effectiveDate(best));
+            getSharedPreferences("daoshuri", MODE_PRIVATE).edit()
+                    .putString("widget_title", title).putString("widget_num", num).putString("widget_date", date).apply();
+            Intent i = new Intent(this, CountdownWidget.class);
+            i.setAction(android.appwidget.AppWidgetManager.ACTION_APPWIDGET_UPDATE);
+            int[] ids = android.appwidget.AppWidgetManager.getInstance(this)
+                    .getAppWidgetIds(new android.content.ComponentName(this, CountdownWidget.class));
+            i.putExtra(android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_IDS, ids);
+            sendBroadcast(i);
+        } catch (Exception ignored) {}
+    }
+    private void shareCard(Event e) {
+        try {
+            int W = 1080, H = 1350;
+            Bitmap bm = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888);
+            Canvas cv = new Canvas(bm);
+            int color = COLORS[Math.abs(e.color) % COLORS.length];
+            Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+            p.setColor(color); cv.drawRect(0, 0, W, H, p);
+            p.setColor(Color.argb(70, 255, 255, 255)); cv.drawCircle(W - 120, 180, 320, p);
+            cv.drawCircle(80, H - 160, 260, p);
+            long d = daysDiff(e);
+            p.setColor(Color.WHITE); p.setTextAlign(Paint.Align.CENTER);
+            p.setTypeface(Typeface.DEFAULT_BOLD); p.setTextSize(64);
+            cv.drawText(e.name + (d == 0 ? " 就是今天" : d > 0 ? " 还有" : " 已经"), W / 2, 360, p);
+            p.setTextSize(300); cv.drawText(String.valueOf(Math.abs(d)), W / 2, 720, p);
+            p.setTextSize(72); cv.drawText("天", W / 2, 830, p);
+            p.setTextSize(48); p.setTypeface(Typeface.DEFAULT);
+            cv.drawText(fmtShort(effectiveDate(e)), W / 2, 980, p);
+            cv.drawText(lunarStr(effectiveDate(e)), W / 2, 1060, p);
+            p.setTextSize(42); cv.drawText("— 倒数日 —", W / 2, 1240, p);
+            ContentValues values = new ContentValues();
+            values.put(MediaStore.Images.Media.DISPLAY_NAME, "倒数日-" + e.name + ".png");
+            values.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
+            if (Build.VERSION.SDK_INT >= 29) values.put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/倒数日");
+            Uri uri = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
+            OutputStream out = getContentResolver().openOutputStream(uri);
+            bm.compress(Bitmap.CompressFormat.PNG, 100, out); out.close();
+            Intent share = new Intent(Intent.ACTION_SEND);
+            share.setType("image/png"); share.putExtra(Intent.EXTRA_STREAM, uri);
+            share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivity(Intent.createChooser(share, "分享卡片"));
+            Toast.makeText(this, "分享卡片已保存到相册", Toast.LENGTH_SHORT).show();
+        } catch (Exception ex) { Toast.makeText(this, "生成分享卡片失败", Toast.LENGTH_LONG).show(); }
+    }
+    private void exportBackup(Uri uri) {
+        try {
+            JSONObject rootObj = new JSONObject();
+            JSONArray arr = new JSONArray();
+            for (Event e : events) {
+                JSONObject o = new JSONObject();
+                o.put("id", e.id); o.put("name", e.name); o.put("date", e.date); o.put("note", e.note);
+                o.put("color", e.color); o.put("pinned", e.pinned); o.put("repeatYearly", e.repeatYearly);
+                o.put("memorial", e.memorial); o.put("category", e.category);
+                o.put("archived", e.archived); o.put("hidden", e.hidden);
+                o.put("repeatMode", e.repeatMode); o.put("remindDays", e.remindDays); o.put("createdAt", e.createdAt);
+                arr.put(o);
+            }
+            rootObj.put("events", arr);
+            JSONArray cats = new JSONArray(); for (String c : categories) cats.put(c);
+            rootObj.put("categories", cats);
+            OutputStream out = getContentResolver().openOutputStream(uri);
+            out.write(rootObj.toString(2).getBytes("UTF-8")); out.close();
+            Toast.makeText(this, "备份已导出", Toast.LENGTH_SHORT).show();
+        } catch (Exception ex) { Toast.makeText(this, "导出失败", Toast.LENGTH_LONG).show(); }
+    }
+    private void importBackup(Uri uri) {
+        try {
+            InputStream in = getContentResolver().openInputStream(uri);
+            BufferedReader r = new BufferedReader(new InputStreamReader(in, "UTF-8"));
+            StringBuilder sb = new StringBuilder(); String line;
+            while ((line = r.readLine()) != null) sb.append(line);
+            r.close();
+            JSONObject rootObj = new JSONObject(sb.toString());
+            JSONArray arr = rootObj.optJSONArray("events");
+            if (arr == null) throw new Exception("bad");
+            int added = 0;
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject o = arr.getJSONObject(i);
+                Event e = new Event();
+                e.id = o.optLong("id", System.currentTimeMillis() + i);
+                boolean dup = false;
+                for (Event x : events) if (x.id == e.id) { dup = true; break; }
+                if (dup) e.id = System.currentTimeMillis() + i * 7 + 1;
+                e.name = o.optString("name", ""); e.date = o.optString("date", "");
+                if (e.name.isEmpty() || e.date.isEmpty()) continue;
+                e.note = o.optString("note", ""); e.color = o.optInt("color", 0);
+                e.pinned = false; e.repeatYearly = o.optBoolean("repeatYearly", false);
+                e.memorial = o.optBoolean("memorial", false); e.category = o.optString("category", "生活");
+                e.archived = o.optBoolean("archived", false); e.hidden = o.optBoolean("hidden", false);
+                e.repeatMode = o.optInt("repeatMode", e.repeatYearly ? 3 : 0);
+                e.remindDays = o.optInt("remindDays", -1); e.createdAt = o.optLong("createdAt", 0);
+                if (!categories.contains(e.category)) categories.add(e.category);
+                events.add(e); added++;
+            }
+            save(); render();
+            Toast.makeText(this, "已导入 " + added + " 个日子", Toast.LENGTH_SHORT).show();
+        } catch (Exception ex) { Toast.makeText(this, "导入失败，文件不对", Toast.LENGTH_LONG).show(); }
+    }
+
+
+    // ---- settings (v3.3) ----
+    private SharedPreferences prefs() { return getSharedPreferences("daoshuri", MODE_PRIVATE); }
+    private Typeface numTypeface() {
+        int f = prefs().getInt("num_font", 0);
+        if (f == 1) return Typeface.create(Typeface.SERIF, Typeface.BOLD);
+        if (f == 2) return Typeface.create(Typeface.MONOSPACE, Typeface.BOLD);
+        if (f == 3) return Typeface.create("sans-serif-light", Typeface.NORMAL);
+        return Typeface.DEFAULT_BOLD;
+    }
+    private Button settingRow(String label, String value, final Act act) {
+        Button b = btn(label + "　›　" + value, false, act);
+        b.setGravity(Gravity.CENTER_VERTICAL | Gravity.LEFT);
+        b.setPadding(dp(16), dp(6), dp(16), dp(6));
+        b.setLayoutParams(lpMatch(8));
+        return b;
+    }
+    private void chooseSetting(final String title, final String[] options, final String key, final int def) {
+        new AlertDialog.Builder(this).setTitle(title)
+                .setSingleChoiceItems(options, prefs().getInt(key, def), new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) {
+                        prefs().edit().putInt(key, w).apply(); d.dismiss(); render();
+                    }
+                }).setNegativeButton("取消", null).show();
+    }
+    private void toggleSetting(String key, boolean def) {
+        prefs().edit().putBoolean(key, !prefs().getBoolean(key, def)).apply(); render();
+    }
+    private void renderSettings() {
+        TextView h = text("⚙️ 设置", 20, curSkin.text, true);
+        h.setPadding(0, dp(14), 0, dp(10)); root.addView(h);
+        final String[] tabStyles = {"白色底部", "透明", "深色"};
+        root.addView(settingRow("Tab栏样式", tabStyles[prefs().getInt("tab_style", 0)], new Act() {
+            public void run() { chooseSetting("Tab栏样式", tabStyles, "tab_style", 0); } }));
+        final String[] fonts = {"默认粗体", "宋体衬线", "等宽数字", "细体轻盈"};
+        root.addView(settingRow("倒数字体", fonts[prefs().getInt("num_font", 0)], new Act() {
+            public void run() { chooseSetting("倒数字体", fonts, "num_font", 0); } }));
+        final String[] layouts = {"卡片模式", "列表模式"};
+        root.addView(settingRow("首页布局", layouts[prefs().getInt("home_layout", 0)], new Act() {
+            public void run() { chooseSetting("首页布局", layouts, "home_layout", 0); } }));
+        root.addView(settingRow("排序方式", SORT_NAMES[sortMode], new Act() {
+            public void run() {
+                new AlertDialog.Builder(MainActivity.this).setTitle("排序方式")
+                        .setSingleChoiceItems(SORT_NAMES, sortMode, new DialogInterface.OnClickListener() {
+                            public void onClick(DialogInterface d, int w) {
+                                sortMode = w; prefs().edit().putInt("sort_mode", w).apply(); d.dismiss(); render();
+                            }
+                        }).setNegativeButton("取消", null).show();
+            } }));
+        root.addView(settingRow("自动置顶近期事件", prefs().getBoolean("auto_pin", true) ? "开" : "关", new Act() {
+            public void run() { toggleSetting("auto_pin", true); } }));
+        root.addView(settingRow("隐藏「还有/已经」前后缀", prefs().getBoolean("hide_affix", false) ? "开" : "关", new Act() {
+            public void run() { toggleSetting("hide_affix", false); } }));
+        root.addView(settingRow("首页快捷拍照按钮", prefs().getBoolean("quick_photo", true) ? "开" : "关", new Act() {
+            public void run() { toggleSetting("quick_photo", true); } }));
+        final String[] hours = {"早上8点", "早上9点", "中午12点", "晚上8点"};
+        final int[] hourVals = {8, 9, 12, 20};
+        int curHour = prefs().getInt("remind_hour", 9); int hi = 1;
+        for (int i = 0; i < hourVals.length; i++) if (hourVals[i] == curHour) hi = i;
+        final int hourIdx = hi;
+        root.addView(settingRow("提醒时间", hours[hourIdx], new Act() {
+            public void run() {
+                new AlertDialog.Builder(MainActivity.this).setTitle("提醒时间")
+                        .setSingleChoiceItems(hours, hourIdx, new DialogInterface.OnClickListener() {
+                            public void onClick(DialogInterface d, int w) {
+                                prefs().edit().putInt("remind_hour", hourVals[w]).apply();
+                                scheduleReminders(); d.dismiss(); render();
+                            }
+                        }).setNegativeButton("取消", null).show();
+            } }));
+        root.addView(settingRow("修改资料（显示昵称）", prefs().getString("display_name", "东东"), new Act() {
+            public void run() { editDisplayName(); } }));
+        root.addView(settingRow("账号与安全", currentAccount.isEmpty() ? "游客" : currentAccount, new Act() {
+            public void run() { showAccountSecurity(); } }));
+        boolean lockOn = !prefs().getString("app_lock_pin", "").isEmpty();
+        root.addView(settingRow("密码保护（应用锁PIN）", lockOn ? "已开启" : "未开启", new Act() {
+            public void run() { setupAppLock(); } }));
+    }
+    private void editDisplayName() {
+        final EditText input = new EditText(this);
+        input.setText(prefs().getString("display_name", "东东"));
+        new AlertDialog.Builder(this).setTitle("修改资料").setView(input)
+                .setPositiveButton("保存", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) {
+                        String v = input.getText().toString().trim();
+                        if (!v.isEmpty()) { prefs().edit().putString("display_name", v).apply(); render(); }
+                    }
+                }).setNegativeButton("取消", null).show();
+    }
+    private void showAccountSecurity() {
+        String msg = currentAccount.isEmpty()
+                ? "当前是游客模式。在上方注册/登录本地账号后，数据按账号隔离；QQ/微信登录待腾讯开放平台申请后接入。"
+                : "当前账号：" + currentAccount + "\n密码以加盐哈希存在本机。退出登录在上方账号区。";
+        new AlertDialog.Builder(this).setTitle("账号与安全").setMessage(msg)
+                .setPositiveButton("知道了", null).show();
+    }
+    private void setupAppLock() {
+        final EditText input = new EditText(this);
+        input.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
+        input.setHint("设置4-6位PIN，留空保存则关闭");
+        new AlertDialog.Builder(this).setTitle("应用锁PIN").setMessage("开启后每次打开APP需输入PIN。忘记PIN只能清除APP数据，请记好。")
+                .setView(input)
+                .setPositiveButton("保存", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) {
+                        String v = input.getText().toString().trim();
+                        if (v.isEmpty()) { prefs().edit().remove("app_lock_pin").apply(); Toast.makeText(MainActivity.this, "应用锁已关闭", Toast.LENGTH_SHORT).show(); }
+                        else if (v.length() < 4) Toast.makeText(MainActivity.this, "PIN至少4位", Toast.LENGTH_SHORT).show();
+                        else { prefs().edit().putString("app_lock_pin", sha256Hex("lock:" + v)).apply(); Toast.makeText(MainActivity.this, "应用锁已开启", Toast.LENGTH_SHORT).show(); }
+                        render();
+                    }
+                }).setNegativeButton("取消", null).show();
+    }
+    private void checkAppLock() {
+        final String pin = prefs().getString("app_lock_pin", "");
+        if (pin.isEmpty()) return;
+        final EditText input = new EditText(this);
+        input.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
+        input.setHint("输入PIN解锁");
+        AlertDialog dlg = new AlertDialog.Builder(this).setTitle("🔒 请输入PIN").setView(input)
+                .setCancelable(false)
+                .setPositiveButton("解锁", null).create();
+        dlg.show();
+        dlg.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                if (sha256Hex("lock:" + input.getText().toString().trim()).equals(pin)) dlg.dismiss();
+                else Toast.makeText(MainActivity.this, "PIN不对", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
     // ---- persistence ----
     private void load() {
         events.clear(); categories.clear();
@@ -2186,6 +2662,10 @@ public class MainActivity extends Activity {
                 e.category = o.optString("category", "生活");
                 e.archived = o.optBoolean("archived", false);
                 e.hidden = o.optBoolean("hidden", false);
+                e.repeatMode = o.optInt("repeatMode", e.repeatYearly ? 3 : 0);
+                e.remindDays = o.optInt("remindDays", -1);
+                e.bgPath = o.optString("bgPath", "");
+                e.createdAt = o.optLong("createdAt", 0);
                 if (!categories.contains(e.category)) categories.add(e.category);
                 events.add(e);
             }
@@ -2209,11 +2689,14 @@ public class MainActivity extends Activity {
                 o.put("pinned", e.pinned); o.put("repeatYearly", e.repeatYearly);
                 o.put("memorial", e.memorial); o.put("category", e.category);
                 o.put("archived", e.archived); o.put("hidden", e.hidden);
+                o.put("repeatMode", e.repeatMode); o.put("remindDays", e.remindDays);
+                o.put("bgPath", e.bgPath); o.put("createdAt", e.createdAt);
                 arr.put(o);
             }
             getSharedPreferences("daoshuri", MODE_PRIVATE).edit()
                     .putString(dataPrefix() + "events", arr.toString()).apply();
             saveCategories();
+            updateWidgetData(); scheduleReminders();
         } catch (Exception ex) {
             Toast.makeText(this, "保存失败", Toast.LENGTH_SHORT).show();
         }
