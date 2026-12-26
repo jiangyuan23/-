@@ -382,7 +382,7 @@ public class MainActivity extends Activity {
             b.setTextColor(primary ? Color.WHITE : BW_BLUE);
             b.setTypeface(Typeface.DEFAULT_BOLD);
             b.setShadowLayer(0, 0, 0, 0);
-            b.setAllCaps(false); b.setElevation(dp(1)); b.setMinHeight(dp(48));
+            b.setAllCaps(false); b.setElevation(dp(1)); b.setMinHeight(dp(48)); if (Build.VERSION.SDK_INT >= 23) b.setForeground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(Color.argb(60,43,108,196)), null, null));
             return;
         }
         GradientDrawable d = new GradientDrawable();
@@ -625,7 +625,7 @@ public class MainActivity extends Activity {
         for (int i = 0; i < 4; i++) {
             final int idx = i;
             Button b = new Button(this);
-            b.setText(icons[i] + "\n" + labels[i]);
+            b.setText(icons[i] + "\n" + labels[i]); b.setContentDescription(labels[i]);
             b.setAllCaps(false);
             b.setTextSize(blueWhite() ? 13 : 15);
             b.setTypeface(Typeface.DEFAULT_BOLD);
