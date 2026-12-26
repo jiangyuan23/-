@@ -1,6 +1,6 @@
 {
-  "versionCode": 47,
-  "versionName": "7.0",
-  "changelog": "v7.0：布局收紧（分类横滑提示、首页全宽列表、日历当天事件/＋添加日子、我的页收紧）；颜色规范（单主色、分类小圆点、中性背景、主题组合预览）；设置/换肤改版（分组、统一行、换肤三色点、玻璃预览恢复、主题浅/深分组）。",
+  "versionCode": 48,
+  "versionName": "7.1",
+  "changelog": "v7.1：设置改分组列表行（外观/首页显示/日历与数据/通用）；换肤改独立页面：当前主题预览、内置主题与主题配色双列小预览卡、自定义背景/卡片/强调色与透明度/圆角/玻璃透明度滑杆、底部固定应用主题/保存为我的主题。",
   "download_url": "https://gh-proxy.com/https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
