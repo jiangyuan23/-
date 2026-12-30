@@ -1,0 +1,6 @@
+{
+  "versionCode": 5,
+  "versionName": "3.2",
+  "changelog": "v3.2：新增内置更新：启动自动检查、设置里可手动检查更新，有新版居中弹窗，点立即更新自动下载安装。\nv3.1：快捷操作改轻量一排（浅蓝圆底线性图标+居中标签），电话改通话，字体固定无衬线。\nv3.0：极简音频控制台，通用蓝牙音频设备助手，音箱/耳机同一套界面。",
+  "download_url": "https://gh-proxy.org/https://raw.githubusercontent.com/jiangyuan23/-/main/xiaoyun/xiaoyun.apk.b64"
+}
