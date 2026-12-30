@@ -1,6 +1,7 @@
 {
-  "versionCode": 7,
-  "versionName": "3.4",
-  "changelog": "v3.4：新增四套主题颜色（深青蓝默认/清爽科技蓝/暖沙铜/深夜薄荷），设置里点「主题颜色」切换，持久保存、全页生效。\nv3.3：设备列表分组紧凑行，未连接不显示音量音波。",
-  "download_url": "https://gh-proxy.org/https://raw.githubusercontent.com/jiangyuan23/-/main/xiaoyun/xiaoyun.apk.b64"
+  "versionCode": 8,
+  "versionName": "3.5",
+  "changelog": "v3.5：主题增至八套（深青蓝默认/清爽科技蓝/暖沙铜/深夜薄荷/雾紫/樱粉/森绿/石墨橙），设置里点「主题颜色」切换，持久保存、全页生效；更新下载加哈希校验，代理旧包自动跳源。\nv3.4：新增主题切换。",
+  "download_url": "https://gh-proxy.org/https://raw.githubusercontent.com/jiangyuan23/-/main/xiaoyun/xiaoyun.apk.b64",
+  "apk_sha256": "67316f6359881f8df3101c1708d19dde8492fbd3a8898f4ebd8d43eb09ef4d28"
 }
