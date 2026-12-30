@@ -1,7 +1,7 @@
 {
-  "versionCode": 8,
-  "versionName": "3.5",
-  "changelog": "v3.5：主题增至八套（深青蓝默认/清爽科技蓝/暖沙铜/深夜薄荷/雾紫/樱粉/森绿/石墨橙），设置里点「主题颜色」切换，持久保存、全页生效；更新下载加哈希校验，代理旧包自动跳源。\nv3.4：新增主题切换。",
+  "versionCode": 9,
+  "versionName": "3.6",
+  "changelog": "v3.6：新增音效与降噪（均衡器预设/自定义频段、低音增强、虚拟环绕、响度增强、录音降噪、回声消除，连接后显示、实时生效）；实时控制播放/暂停/上一首/下一首，连接/电量/播放状态实时刷新。耳机硬件降噪/通透需原厂App。",
   "download_url": "https://gh-proxy.org/https://raw.githubusercontent.com/jiangyuan23/-/main/xiaoyun/xiaoyun.apk.b64",
-  "apk_sha256": "67316f6359881f8df3101c1708d19dde8492fbd3a8898f4ebd8d43eb09ef4d28"
+  "apk_sha256": "19235b36c69b994ea353c52fef745b6175aa6cd6bd4d9ef55973cf8bcb7c2884"
 }
