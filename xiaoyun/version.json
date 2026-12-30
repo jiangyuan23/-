@@ -1,6 +1,6 @@
 {
-  "versionCode": 6,
-  "versionName": "3.3",
-  "changelog": "v3.3：设备列表重排（已连接/已配对/附近设备分组置顶、68dp紧凑行、MAC收进详情）；未连接不显示音量和音波，扫描状态与空结果文案；语音区一张卡、快捷操作轻量一排；全套只一种青蓝主色，绿色只表示连接正常。\nv3.2：新增内置更新。",
+  "versionCode": 7,
+  "versionName": "3.4",
+  "changelog": "v3.4：新增四套主题颜色（深青蓝默认/清爽科技蓝/暖沙铜/深夜薄荷），设置里点「主题颜色」切换，持久保存、全页生效。\nv3.3：设备列表分组紧凑行，未连接不显示音量音波。",
   "download_url": "https://gh-proxy.org/https://raw.githubusercontent.com/jiangyuan23/-/main/xiaoyun/xiaoyun.apk.b64"
 }
