@@ -1,6 +1,6 @@
 {
-  "versionCode": 68,
-  "versionName": "8.11",
-  "changelog": "v8.11：修复更新不弹窗，新增镜像更新源、放宽超时、前台每20秒自动再查；含v8.10农历生日修复。",
+  "versionCode": 69,
+  "versionName": "8.12",
+  "changelog": "v8.12：修复更新后还是旧版反复提示：安装包版本号同步，下载后验包版本防旧缓存；含农历生日修复。",
   "download_url": "https://gh-proxy.org/https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
