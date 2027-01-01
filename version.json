@@ -1,6 +1,6 @@
 {
-  "versionCode": 67,
-  "versionName": "8.10",
-  "changelog": "v8.10：修复农历生日倒数，点农历自动按农历每年算，腊月廿五下次2027年2月1日。",
+  "versionCode": 68,
+  "versionName": "8.11",
+  "changelog": "v8.11：修复更新不弹窗，新增镜像更新源、放宽超时、前台每20秒自动再查；含v8.10农历生日修复。",
   "download_url": "https://gh-proxy.org/https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
