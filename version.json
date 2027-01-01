@@ -1,6 +1,6 @@
 {
-  "versionCode": 66,
-  "versionName": "8.9",
-  "changelog": "v8.9：换肤页删掉「保存为我的主题」，「应用主题」居中小按钮字体变小；更新高亮只留「检查更新」，设置行和底部「我的」不再高亮。",
+  "versionCode": 67,
+  "versionName": "8.10",
+  "changelog": "v8.10：修复农历生日倒数，点农历自动按农历每年算，腊月廿五下次2027年2月1日。",
   "download_url": "https://gh-proxy.org/https://raw.githubusercontent.com/jiangyuan23/-/main/dao-shu-ri.apk.b64"
 }
